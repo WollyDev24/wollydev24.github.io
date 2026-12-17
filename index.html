@@ -396,6 +396,61 @@
       transform: scale(0.96);
     }
 
+    .top-bar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .snow-toggle {
+      pointer-events: auto;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      border-radius: 24px;
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        color var(--md-spring-fast-effects),
+        border-radius var(--md-spring-std-fast-spatial),
+        transform var(--md-spring-std-fast-spatial);
+    }
+
+    .snow-toggle[hidden] {
+      display: none;
+    }
+
+    .snow-toggle .m3-icon {
+      font-size: 20px;
+    }
+
+    .snow-toggle:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .snow-toggle[aria-pressed="true"] {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-radius: 16px;
+    }
+
+    .snow-toggle[aria-pressed="true"]:hover {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .snow-toggle:active {
+      transform: scale(0.95);
+    }
+
     /* ── Hero Bento (12-col full width) ─────────────────────────── */
     .hero-bento {
       display: grid;
@@ -1515,11 +1570,6 @@
         scroll-behavior: auto;
       }
 
-      #snow-layer,
-      .card-snow-pile {
-        display: none;
-      }
-
       .blob {
         animation: none;
       }
@@ -1645,6 +1695,17 @@
     <symbol id="ic-bolt" viewBox="0 0 24 24">
       <path fill="currentColor" stroke="none" d="M13.2 2.5L5 13H11.5L10.3 21.5L19 11H12.5L13.2 2.5Z" />
     </symbol>
+    <symbol id="ic-snow" viewBox="0 0 24 24">
+      <line x1="12" y1="2.5" x2="12" y2="21.5" />
+      <line x1="3.8" y1="7.2" x2="20.2" y2="16.8" />
+      <line x1="20.2" y1="7.2" x2="3.8" y2="16.8" />
+      <polyline points="9.5 4.8 12 7.2 14.5 4.8" />
+      <polyline points="9.5 19.2 12 16.8 14.5 19.2" />
+      <polyline points="4.8 10.6 7.8 9.6 6.8 6.6" />
+      <polyline points="19.2 13.4 16.2 14.4 17.2 17.4" />
+      <polyline points="17.2 6.6 16.2 9.6 19.2 10.6" />
+      <polyline points="6.8 17.4 7.8 14.4 4.8 13.4" />
+    </symbol>
   </svg>
 
   <!-- Drifting Blobs & Starry Background -->
@@ -1665,24 +1726,30 @@
         <span>WollyDev24</span>
       </a>
 
-      <nav class="nav-pill" aria-label="Primary navigation">
-        <a class="nav-item" href="#work" data-nav="work">
-          <svg class="m3-icon" aria-hidden="true"><use href="#ic-grid"></use></svg>
-          <span>Work</span>
-        </a>
-        <a class="nav-item" href="#craft" data-nav="craft">
-          <svg class="m3-icon fill" aria-hidden="true"><use href="#ic-spark"></use></svg>
-          <span>Craft</span>
-        </a>
-        <a class="nav-item" href="#about" data-nav="about">
-          <svg class="m3-icon" aria-hidden="true"><use href="#ic-person"></use></svg>
-          <span>About</span>
-        </a>
-        <a class="nav-item" href="blog">
-          <svg class="m3-icon" aria-hidden="true"><use href="#ic-article"></use></svg>
-          <span>Blog</span>
-        </a>
-      </nav>
+      <div class="top-bar-actions">
+        <nav class="nav-pill" aria-label="Primary navigation">
+          <a class="nav-item" href="#work" data-nav="work">
+            <svg class="m3-icon" aria-hidden="true"><use href="#ic-grid"></use></svg>
+            <span>Work</span>
+          </a>
+          <a class="nav-item" href="#craft" data-nav="craft">
+            <svg class="m3-icon fill" aria-hidden="true"><use href="#ic-spark"></use></svg>
+            <span>Craft</span>
+          </a>
+          <a class="nav-item" href="#about" data-nav="about">
+            <svg class="m3-icon" aria-hidden="true"><use href="#ic-person"></use></svg>
+            <span>About</span>
+          </a>
+          <a class="nav-item" href="blog">
+            <svg class="m3-icon" aria-hidden="true"><use href="#ic-article"></use></svg>
+            <span>Blog</span>
+          </a>
+        </nav>
+
+        <button type="button" class="snow-toggle" id="snow-toggle" aria-pressed="true" aria-label="Turn snow off" title="Snow: on" hidden>
+          <svg class="m3-icon" aria-hidden="true"><use href="#ic-snow"></use></svg>
+        </button>
+      </div>
     </header>
 
     <main>
@@ -2873,25 +2940,36 @@
         return (date || new Date()).getMonth() === 11;
       }
 
-      var motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-      if (!isSnowSeason() || motionMq.matches) return;
+      if (!isSnowSeason()) return;
 
-      var canvas = document.createElement('canvas');
-      canvas.id = 'snow-layer';
-      canvas.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(canvas);
-
-      var ctx = canvas.getContext('2d');
-      if (!ctx) {
-        canvas.remove();
-        return;
-      }
-
+      var STORAGE_KEY = 'wolly-snow-enabled';
       var BINS = 48;
       var PILE_H = 16;
       var CARD_SELECTOR =
         '.hero-primary, .avatar-card, .metrics-card, .project-card, .craft-card, .about-card, .focus-card';
 
+      var motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var toggleBtn = document.getElementById('snow-toggle');
+
+      function readStoredPreference() {
+        try {
+          return localStorage.getItem(STORAGE_KEY);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeStoredPreference(enabled) {
+        try {
+          localStorage.setItem(STORAGE_KEY, enabled ? '1' : '0');
+        } catch (e) {}
+      }
+
+      var savedPref = readStoredPreference();
+      var snowEnabled = savedPref === '0' ? false : (savedPref === '1' ? true : !motionMq.matches);
+
+      var canvas = null;
+      var ctx = null;
       var width = 0;
       var height = 0;
       var dpr = 1;
@@ -2904,7 +2982,8 @@
       var lastSeasonCheck = Date.now();
       var lastColorCheck = 0;
       var primaryColor = '#aac7ff';
-      var destroyed = false;
+      var running = false;
+      var seasonEnded = false;
 
       function clamp(val, min, max) {
         return Math.max(min, Math.min(max, val));
@@ -3039,7 +3118,7 @@
       }
 
       function resize() {
-        if (destroyed) return;
+        if (!running || !canvas || !ctx) return;
         width = window.innerWidth || document.documentElement.clientWidth || 1280;
         height = window.innerHeight || document.documentElement.clientHeight || 800;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3050,27 +3129,79 @@
         cacheCardRadii();
       }
 
-      function destroy() {
-        if (destroyed) return;
-        destroyed = true;
+      function stopSnow() {
         if (rafId) {
           cancelAnimationFrame(rafId);
           rafId = 0;
         }
         window.removeEventListener('resize', resize);
         document.removeEventListener('visibilitychange', onVisibilityChange);
-        if (motionMq.removeEventListener) {
-          motionMq.removeEventListener('change', onMotionChange);
-        } else if (motionMq.removeListener) {
-          motionMq.removeListener(onMotionChange);
-        }
         for (var i = 0; i < cards.length; i++) {
           cards[i].el.classList.remove('card-snow-host');
           if (cards[i].pileCanvas.parentNode) {
             cards[i].pileCanvas.parentNode.removeChild(cards[i].pileCanvas);
           }
         }
-        if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+        cards = [];
+        flakes = [];
+        if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+        canvas = null;
+        ctx = null;
+        running = false;
+        lastTs = 0;
+      }
+
+      function startSnow() {
+        if (running || seasonEnded || !isSnowSeason()) return;
+        canvas = document.createElement('canvas');
+        canvas.id = 'snow-layer';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(canvas);
+
+        ctx = canvas.getContext('2d');
+        if (!ctx) {
+          canvas.remove();
+          canvas = null;
+          return;
+        }
+
+        running = true;
+        lastTs = 0;
+        lastSeasonCheck = Date.now();
+        lastColorCheck = 0;
+        initCards();
+        refreshPrimaryColor();
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        document.addEventListener('visibilitychange', onVisibilityChange);
+
+        if (!document.hidden) {
+          rafId = requestAnimationFrame(frame);
+        }
+      }
+
+      function syncToggleUi() {
+        if (!toggleBtn) return;
+        toggleBtn.hidden = seasonEnded;
+        toggleBtn.setAttribute('aria-pressed', snowEnabled ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', snowEnabled ? 'Turn snow off' : 'Turn snow on');
+        toggleBtn.title = snowEnabled ? 'Snow: on' : 'Snow: off';
+      }
+
+      function endSeason() {
+        if (seasonEnded) return;
+        seasonEnded = true;
+        snowEnabled = false;
+        stopSnow();
+        if (toggleBtn) {
+          toggleBtn.hidden = true;
+          toggleBtn.removeEventListener('click', onToggleClick);
+        }
+        if (motionMq.removeEventListener) {
+          motionMq.removeEventListener('change', onMotionChange);
+        } else if (motionMq.removeListener) {
+          motionMq.removeListener(onMotionChange);
+        }
       }
 
       function measureVisibleCards() {
@@ -3197,13 +3328,13 @@
 
       function frame(ts) {
         rafId = 0;
-        if (destroyed || document.hidden) return;
+        if (!running || !ctx || document.hidden) return;
 
         var now = Date.now();
         if (now - lastSeasonCheck >= 60000) {
           lastSeasonCheck = now;
           if (!isSnowSeason(new Date(now))) {
-            destroy();
+            endSeason();
             return;
           }
         }
@@ -3275,7 +3406,7 @@
       }
 
       function onVisibilityChange() {
-        if (destroyed) return;
+        if (!running) return;
         if (document.hidden) {
           if (rafId) {
             cancelAnimationFrame(rafId);
@@ -3285,7 +3416,7 @@
           return;
         }
         if (!isSnowSeason()) {
-          destroy();
+          endSeason();
           return;
         }
         if (!rafId) {
@@ -3295,22 +3426,38 @@
       }
 
       function onMotionChange() {
-        if (motionMq.matches) destroy();
+        if (motionMq.matches && readStoredPreference() !== '1') {
+          snowEnabled = false;
+          stopSnow();
+          syncToggleUi();
+        }
       }
 
-      initCards();
-      refreshPrimaryColor();
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
-      document.addEventListener('visibilitychange', onVisibilityChange);
+      function onToggleClick() {
+        if (seasonEnded) return;
+        if (!isSnowSeason()) {
+          endSeason();
+          return;
+        }
+        snowEnabled = !snowEnabled;
+        writeStoredPreference(snowEnabled);
+        syncToggleUi();
+        if (snowEnabled) startSnow();
+        else stopSnow();
+      }
+
+      syncToggleUi();
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', onToggleClick);
+      }
       if (motionMq.addEventListener) {
         motionMq.addEventListener('change', onMotionChange);
       } else if (motionMq.addListener) {
         motionMq.addListener(onMotionChange);
       }
 
-      if (!document.hidden) {
-        rafId = requestAnimationFrame(frame);
+      if (snowEnabled) {
+        startSnow();
       }
     })();
   </script>
