@@ -1,0 +1,1598 @@
+/* ztOS for Samsung Galaxy S8 (dreamlte) — Windows Phone 8.1 / Metro Stylesheet */
+
+@font-face {
+  font-family: "Selawik";
+  src: url("fonts/selawik/selawkl.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Selawik";
+  src: url("fonts/selawik/selawksl.ttf") format("truetype");
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Selawik";
+  src: url("fonts/selawik/selawk.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Selawik";
+  src: url("fonts/selawik/selawksb.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Selawik";
+  src: url("fonts/selawik/selawkb.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #000000;
+  --surface: #111111;
+  --surface-2: #1c1c1c;
+  --ink: #ffffff;
+  --muted: rgba(255, 255, 255, 0.65);
+  --subtle: rgba(255, 255, 255, 0.42);
+  --hairline: rgba(255, 255, 255, 0.22);
+  --hairline-soft: rgba(255, 255, 255, 0.12);
+  --accent: #0050ef;
+  --accent-ink: #ffffff;
+  --accent-text: #4d8dff;
+  --warn: #f0a30a;
+  --font: "Selawik", "Segoe WP", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --ease-metro: cubic-bezier(0.16, 1, 0.3, 1);
+  --topbar-h: 52px;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f2f2f2;
+  --surface-2: #e4e4e4;
+  --ink: #000000;
+  --muted: rgba(0, 0, 0, 0.65);
+  --subtle: rgba(0, 0, 0, 0.42);
+  --hairline: rgba(0, 0, 0, 0.22);
+  --hairline-soft: rgba(0, 0, 0, 0.1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--topbar-h) + 64px);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+code, pre {
+  font-family: var(--mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+}
+
+/* ---- Top Metro Command Bar ---- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--topbar-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.topbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.brand-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.14rem 0.45rem;
+  border: 1px solid var(--hairline);
+  color: var(--muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  transition: background-color 120ms linear, color 120ms linear, border-color 120ms linear;
+  white-space: nowrap;
+}
+
+.cmd-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.cmd-btn.accent-jump {
+  padding: 0.35rem 0.55rem;
+}
+
+.accent-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.cmd-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  color: var(--muted);
+  transition: color 120ms linear;
+}
+
+.cmd-link:hover {
+  color: var(--ink);
+}
+
+/* ---- Metro Buttons ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: background-color 140ms linear, color 140ms linear, border-color 140ms linear, transform 100ms ease-out;
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn.outline:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--hairline);
+}
+
+.btn.ghost:hover {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+/* ---- Hero + Interactive WP8.1 Start Screen ---- */
+
+.hero {
+  padding: clamp(1rem, 2.5vh, 2rem) 0 clamp(1rem, 2.5vh, 2rem);
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) auto;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-text);
+  margin-bottom: 0.75rem;
+}
+
+.hero-title {
+  font-size: clamp(2.85rem, 6.2vw, 5.1rem);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.1rem;
+}
+
+.hero-sub {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 350;
+  color: var(--muted);
+  max-width: 50ch;
+  margin: 0 0 1.65rem;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+  border-left: 1px solid var(--hairline-soft);
+}
+
+.spec-cell {
+  padding: 0.75rem 0.9rem;
+  border-right: 1px solid var(--hairline-soft);
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.spec-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.spec-val {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+/* ---- Galaxy S8 (dreamlte) WP8.1 Phone Bezel & Live Tiles ---- */
+
+.phone-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.phone-caption {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* Galaxy S8 (SM-G950F, Midnight Black): 18.5:9 Infinity Display with curved
+ * edges, rounded aluminium frame, thin top bezel with iris scanner, earpiece,
+ * proximity sensors and front camera; Bixby + volume left, power right. */
+.s8-device {
+  --u: min(56px, calc((100vw - 2rem - 64px) / 6));
+  --g: 5px;
+  --bezel-x: 8px;
+  position: relative;
+  width: calc(var(--u) * 6 + var(--g) * 5 + 12px + var(--bezel-x) * 2);
+  padding: 40px var(--bezel-x) 30px;
+  border-radius: 52px;
+  background: linear-gradient(160deg, #1c1c1f 0%, #0b0b0c 45%, #141416 100%);
+  box-shadow:
+    inset 0 0 0 1.5px #3a3a3f,
+    inset 0 0 0 4px #0a0a0b,
+    inset 0 1px 6px rgba(255, 255, 255, 0.08),
+    0 30px 70px rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .s8-device {
+  box-shadow:
+    inset 0 0 0 1.5px #3a3a3f,
+    inset 0 0 0 4px #0a0a0b,
+    inset 0 1px 6px rgba(255, 255, 255, 0.08),
+    0 24px 55px rgba(0, 0, 0, 0.28);
+}
+
+/* side keys */
+.s8-key {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2a2a2e, #141416);
+}
+.s8-key.vol    { left: -3px;  top: 17%; height: 11%; }
+.s8-key.bixby  { left: -3px;  top: 31%; height: 6%; }
+.s8-key.power  { right: -3px; top: 23%; height: 8%; }
+
+/* top bezel: iris LED + iris camera | earpiece | proximity + front camera */
+.s8-earpiece {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.s8-speaker {
+  width: 58px;
+  height: 5px;
+  border-radius: 3px;
+  background: #050505;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.07), 0 0 0 1px #222226;
+}
+
+.s8-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #070708;
+  box-shadow: 0 0 0 1px #222226;
+}
+
+.s8-dot.iris-led { background: #2a0b0b; }
+
+.s8-cam {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2b3d5c 0%, #0b1220 55%, #050505 100%);
+  box-shadow: 0 0 0 1px #26262b;
+}
+
+.s8-screen {
+  position: relative;
+  aspect-ratio: 1440 / 2960;
+  background: #000000;
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* the Infinity Display's curved left/right edges */
+.s8-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(255, 255, 255, 0.07) 0, rgba(0, 0, 0, 0.35) 1.6%, transparent 4.5%,
+    transparent 95.5%, rgba(0, 0, 0, 0.35) 98.4%, rgba(255, 255, 255, 0.07) 100%);
+  z-index: 5;
+}
+
+:root[data-theme="light"] .s8-screen.sync-theme {
+  background: #ffffff;
+  color: #000000;
+}
+
+.wp-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  opacity: 0.9;
+}
+
+.wp-status-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wp-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 9px;
+}
+
+.wp-bars span {
+  width: 2px;
+  background: currentColor;
+}
+.wp-bars span:nth-child(1) { height: 3px; }
+.wp-bars span:nth-child(2) { height: 5px; }
+.wp-bars span:nth-child(3) { height: 7px; }
+.wp-bars span:nth-child(4) { height: 9px; }
+
+.start-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(6, var(--u));
+  grid-auto-rows: var(--u);
+  align-content: start;
+  gap: var(--g);
+  padding: 6px 6px 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.start-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* WP8.1's "all apps" arrow under the tiles */
+.all-apps {
+  grid-column: 5 / span 2;
+  justify-self: end;
+  align-self: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  display: grid;
+  place-items: center;
+  opacity: 0.85;
+}
+
+/* Tile Sizing */
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  text-align: left;
+  color: #ffffff;
+  transform: perspective(650px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--scale, 1));
+  transition: transform 180ms var(--ease-metro);
+  transform-style: preserve-3d;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tile-small {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.tile-medium {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.tile-wide {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+/* absolute, not 100% sized: inside a <button>, Chromium wraps the content in
+ * a shrink-to-fit anonymous box, so percentage sizes collapse to 0 */
+.tile-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 700ms var(--ease-metro);
+}
+
+.tile.is-flipped .tile-inner {
+  transform: rotateX(180deg);
+}
+
+.tile-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--tile-bg, var(--accent));
+  color: var(--tile-fg, #ffffff);
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.tile-back {
+  transform: rotateX(180deg);
+  padding: 8px 9px;
+}
+
+.tile-small .tile-face {
+  padding: 4px;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile-small .tile-title {
+  display: none;
+}
+
+.tile-accent { --tile-bg: var(--accent); --tile-fg: var(--accent-ink); }
+.tile-steel  { --tile-bg: #647687; }
+.tile-teal   { --tile-bg: #00aba9; }
+.tile-emerald{ --tile-bg: #008a00; }
+.tile-indigo { --tile-bg: #6a00ff; }
+.tile-green  { --tile-bg: #60a917; }
+.tile-magenta{ --tile-bg: #d80073; }
+.tile-crimson{ --tile-bg: #a20025; }
+.tile-orange { --tile-bg: #fa6800; }
+.tile-cyan   { --tile-bg: #1ba1e2; }
+
+.tile-icon {
+  width: 32px;
+  height: 32px;
+  opacity: 0.96;
+}
+
+.tile-small .tile-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.tile-wide-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: auto 0;
+}
+
+.tile-big {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.tile-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.86;
+}
+
+.tile-title {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.tile-back-head {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.tile-back-body {
+  font-size: 13px;
+  font-weight: 350;
+  line-height: 1.25;
+}
+
+.tile-photo {
+  padding: 0;
+  background-size: cover;
+  background-position: center top;
+}
+
+.tile-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.1) 55%);
+}
+
+.tile-photo .tile-title {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 6px 8px;
+  color: #ffffff;
+}
+
+.wp-navbar {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  justify-items: center;
+  height: 42px;
+  padding: 0 14px 4px;
+  background: #000000;
+  color: #ffffff;
+}
+
+.wp-nav-btn {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  opacity: 0.82;
+  transition: opacity 120ms linear, background-color 120ms linear;
+}
+
+.wp-nav-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Sticky Metro Pivot Navigation ---- */
+
+.pivot-bar {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 35;
+  background: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pivot-list {
+  display: flex;
+  gap: clamp(1.1rem, 3vw, 2.25rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.75rem 0;
+}
+
+.pivot-list::-webkit-scrollbar {
+  display: none;
+}
+
+.pivot-link {
+  font-size: clamp(1.15rem, 2.1vw, 1.55rem);
+  font-weight: 300;
+  text-transform: lowercase;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  opacity: 0.42;
+  white-space: nowrap;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid transparent;
+  transition: opacity 150ms linear, border-color 150ms linear;
+}
+
+.pivot-link:hover {
+  opacity: 0.82;
+}
+
+.pivot-link[aria-current="true"] {
+  opacity: 1;
+  font-weight: 400;
+  border-bottom-color: var(--accent);
+}
+
+/* ---- Sections & Metro Panorama Typography ---- */
+
+.section {
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.section-head {
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.section-title {
+  font-size: clamp(2.4rem, 5.5vw, 4.25rem);
+  font-weight: 300;
+  text-transform: lowercase;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.75rem;
+}
+
+.section-lead {
+  font-size: 1.05rem;
+  font-weight: 350;
+  color: var(--muted);
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* ---- Overview Feature Blocks ---- */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.metro-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--hairline-soft);
+  border-top: 3px solid var(--accent);
+  padding: 1.35rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.metro-card h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 300;
+  text-transform: lowercase;
+  letter-spacing: -0.015em;
+}
+
+.metro-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.notice-bar {
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  padding: 1.1rem 1.35rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.notice-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.5rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.notice-bar p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* ---- Hardware Matrix ---- */
+
+.hw-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  border: 1px solid var(--hairline);
+  color: var(--muted);
+  transition: background-color 120ms linear, color 120ms linear, border-color 120ms linear;
+}
+
+.filter-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.hw-count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.hw-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.hw-item {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--hairline-soft);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hw-item[hidden] {
+  display: none;
+}
+
+.hw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hw-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.hw-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.18rem 0.5rem;
+}
+
+.hw-badge.works {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.hw-badge.partial {
+  background: var(--warn);
+  color: #000000;
+}
+
+.hw-badge.not-started {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--hairline);
+}
+
+.hw-cat {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+
+.hw-notes {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0.15rem 0 0;
+}
+
+/* ---- Screenshots Gallery & Lightbox ---- */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.shot-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline-soft);
+  padding: 0.65rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: border-color 140ms linear, transform 140ms var(--ease-metro);
+}
+
+.shot-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.shot-frame {
+  background: #000000;
+  border: 1px solid var(--hairline-soft);
+  aspect-ratio: 1440 / 2960;
+  overflow: hidden;
+}
+
+.shot-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shot-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: lowercase;
+}
+
+.shot-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.94);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lb-title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  text-transform: lowercase;
+}
+
+.lb-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.lb-stage img {
+  max-height: calc(100dvh - 170px);
+  max-width: min(86vw, 440px);
+  width: auto;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.lb-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.wp-circle-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  transition: background-color 120ms linear, color 120ms linear, border-color 120ms linear;
+}
+
+.wp-circle-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---- Install Tabs & Commands ---- */
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 1.75rem;
+}
+
+.tab-btn {
+  font-size: 1.45rem;
+  font-weight: 300;
+  text-transform: lowercase;
+  padding: 0.45rem 0 0.6rem;
+  opacity: 0.45;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  transition: opacity 140ms linear, border-color 140ms linear;
+}
+
+.tab-btn:hover {
+  opacity: 0.85;
+}
+
+.tab-btn[aria-selected="true"] {
+  opacity: 1;
+  font-weight: 400;
+  border-bottom-color: var(--accent);
+}
+
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.step-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--hairline-soft);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.step-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+}
+
+.step-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  text-transform: lowercase;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.code-wrap {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  margin-top: 0.35rem;
+}
+
+.code-wrap pre {
+  margin: 0;
+  padding: 0.9rem 4.5rem 0.9rem 1rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  color: var(--ink);
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  transition: background-color 120ms linear, color 120ms linear;
+}
+
+.copy-btn:hover, .copy-btn.copied {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.quirks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.quirk {
+  background: var(--surface);
+  border-left: 3px solid var(--warn);
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.quirk strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---- Apps & Waydroid ---- */
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.metro-tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline-soft);
+}
+
+/* ---- WP8.1 Start + Theme Personalization ---- */
+
+.theme-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--hairline-soft);
+  padding: 1.5rem;
+}
+
+.theme-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--hairline);
+}
+
+.mode-opt {
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  background: transparent;
+  color: var(--muted);
+  transition: background-color 120ms linear, color 120ms linear;
+}
+
+.mode-opt[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.accent-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.swatch {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border: 2px solid transparent;
+  position: relative;
+  transition: transform 120ms ease-out;
+}
+
+.swatch:hover {
+  transform: scale(1.08);
+}
+
+.swatch[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.swatch-name {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.swatch-name strong {
+  color: var(--ink);
+  text-transform: lowercase;
+}
+
+/* ---- Footer ---- */
+
+.footer {
+  padding: 2.5rem 0 3.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.35rem;
+}
+
+.footer-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1040px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hw-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .apps-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 1.25rem 0 1.75rem;
+  }
+  .hero-grid {
+    gap: 1.5rem;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 8.5vw, 2.6rem);
+    margin-bottom: 0.75rem;
+  }
+  .hero-sub {
+    font-size: 0.96rem;
+    margin-bottom: 1.15rem;
+  }
+  .hero-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    margin-bottom: 1.35rem;
+  }
+  .hero-cta .btn {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.88rem;
+  }
+  .hero-cta .btn:first-child {
+    grid-column: 1 / -1;
+  }
+  .spec-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .spec-cell {
+    padding: 0.6rem 0.7rem;
+  }
+  .spec-val {
+    font-size: 0.88rem;
+  }
+
+  /* On phones, render Start tiles natively edge-to-edge without an outer phone bezel */
+  .s8-key,
+  .s8-earpiece,
+  .wp-statusbar,
+  .wp-navbar,
+  .s8-screen::after,
+  .phone-caption {
+    display: none;
+  }
+  .s8-device,
+  :root[data-theme="light"] .s8-device {
+    --g: 6px;
+    --u: min(64px, calc((100vw - 2rem - 30px) / 6));
+    width: 100%;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink);
+  }
+  .s8-screen,
+  :root[data-theme="light"] .s8-screen.sync-theme {
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    overflow: visible;
+  }
+  .start-grid {
+    width: 100%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: var(--u);
+    padding: 0;
+    overflow: visible;
+  }
+  .tile-face,
+  .tile-back {
+    padding: 6px 7px;
+  }
+  .tile-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .tile-small .tile-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .tile-big {
+    font-size: 19px;
+  }
+  .tile-kicker {
+    font-size: 10px;
+  }
+  .tile-title {
+    font-size: 11px;
+  }
+
+  .pivot-list {
+    padding: 0.55rem 0;
+    gap: 1rem;
+  }
+  .pivot-link {
+    font-size: 1.25rem;
+  }
+  .section {
+    padding: 2.25rem 0;
+  }
+  .section-head {
+    margin-bottom: 1.25rem;
+  }
+  .section-title {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    margin-bottom: 0.5rem;
+  }
+  .section-lead {
+    font-size: 0.95rem;
+  }
+
+  .feature-grid,
+  .step-grid,
+  .quirks-grid,
+  .theme-panel,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metro-card,
+  .step-card,
+  .theme-panel {
+    padding: 1rem;
+  }
+  .notice-bar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.95rem 1rem;
+  }
+
+  /* WP8.1 Settings-style Hardware list & scrollable filter pills */
+  .filter-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+  .filter-group::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .hw-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--hairline-soft);
+  }
+  .hw-item {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--hairline-soft);
+    padding: 0.75rem 0;
+  }
+
+  /* Horizontal swipe gallery on phones */
+  .gallery-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+  .gallery-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .shot-card {
+    flex: 0 0 64vw;
+    max-width: 240px;
+    scroll-snap-align: start;
+  }
+
+  .tablist {
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+  .tab-btn {
+    font-size: 1.2rem;
+  }
+  .code-wrap pre {
+    padding: 2.35rem 0.85rem 0.85rem;
+  }
+  .accent-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .cmd-link {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-tag {
+    display: none;
+  }
+  .topbar-inner {
+    gap: 0.5rem;
+  }
+  .cmd-btn {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tile, .tile-inner, .shot-card {
+    transition: none;
+  }
+  .tile.is-flipped .tile-inner {
+    transform: none;
+  }
+}

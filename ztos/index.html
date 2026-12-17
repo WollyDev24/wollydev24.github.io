@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ztOS for Samsung Galaxy S8 (dreamlte) — Windows Phone 8.1-style Linux OS</title>
+  <meta name="description" content="ztOS for Samsung Galaxy S8 (SM-G950F / dreamlte): an open-source Arch Linux ARM phone OS running mainline Linux 7.3 and the OpenGL-accelerated ztMETRO shell in the style of Windows Phone 8.1.">
+  <link rel="canonical" href="https://wolly.is-a.dev/ztos/">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ztOS (dreamlte)">
+  <meta property="og:title" content="ztOS for Samsung Galaxy S8 (dreamlte) — Windows Phone 8.1 on Mainline Linux">
+  <meta property="og:description" content="Arch Linux ARM + mainline Linux 7.3 + OpenGL ES 2 ztMETRO shell tailored for the Exynos 8895 Samsung Galaxy S8 (SM-G950F).">
+  <meta property="og:url" content="https://wolly.is-a.dev/ztos/">
+  <meta property="og:image" content="https://wolly.is-a.dev/ztos/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+
+  <!-- Top Metro Command Bar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="ztOS dreamlte home">
+        <svg class="brand-mark" viewBox="0 0 74 70" aria-hidden="true">
+          <polygon fill="currentColor" points="46.47 10.87 0 18.23 0 65.35 46.47 10.87"/>
+          <polygon fill="currentColor" points="73.65 68.49 23.23 61.63 73.64 0 73.65 68.49"/>
+        </svg>
+        <span>ztOS</span>
+        <span class="brand-tag">dreamlte · SM-G950F</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="cmd-link" href="https://github.com/WollyDev24/ztOS" target="_blank" rel="noopener">github</a>
+        <a class="cmd-link" href="https://sourceforge.net/projects/ztos-s8/files/dreamlte/" target="_blank" rel="noopener">downloads</a>
+        <button id="theme-toggle" class="cmd-btn" type="button" aria-pressed="false" title="Toggle Dark / Light Metro background">bg: dark</button>
+        <a class="cmd-btn accent-jump" href="#theme" title="Customize Windows Phone accent color">
+          <span class="accent-dot" aria-hidden="true"></span>
+          <span>accent</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Interactive Windows Phone 8.1 Start Screen -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Samsung Galaxy S8 · SM-G950F · Exynos 8895</span>
+          <h1 class="hero-title">Windows Phone 8.1,<br>reborn on mainline Linux.</h1>
+          <p class="hero-sub">
+            ztOS pairs Arch Linux ARM and mainline Linux 7.3 with <strong>ztMETRO</strong> — an OpenGL ES 2 compositor,
+            lock screen, live tiles, on-screen keyboard, and native Metro app suite built specifically for the Exynos 8895
+            Galaxy S8 (<code>dreamlte</code>).
+          </p>
+          <div class="hero-cta">
+            <a class="btn" href="https://sourceforge.net/projects/ztos-s8/files/dreamlte/" target="_blank" rel="noopener">download dreamlte zip</a>
+            <a class="btn outline" href="#install">install guide</a>
+            <a class="btn ghost" href="https://github.com/WollyDev24/ztOS" target="_blank" rel="noopener">source on github</a>
+          </div>
+          <div class="spec-strip" aria-label="Device specifications">
+            <div class="spec-cell">
+              <span class="spec-label">release</span>
+              <span class="spec-val">0.2.3-BETA-1.3</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">device</span>
+              <span class="spec-val">SM-G950F (dreamlte)</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">soc / gpu</span>
+              <span class="spec-val">Exynos 8895 · G71 MP20</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">display</span>
+              <span class="spec-val">5.8" 1440×2960 AMOLED</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Galaxy S8 Windows Phone 8.1 Bezel -->
+        <div class="phone-stage">
+          <div class="s8-device" role="region" aria-label="Interactive Windows Phone 8.1 Start screen on Galaxy S8">
+            <span class="s8-key vol" aria-hidden="true"></span>
+            <span class="s8-key bixby" aria-hidden="true"></span>
+            <span class="s8-key power" aria-hidden="true"></span>
+            <div class="s8-earpiece" aria-hidden="true">
+              <span class="s8-dot iris-led"></span>
+              <span class="s8-dot"></span>
+              <span class="s8-speaker"></span>
+              <span class="s8-dot"></span>
+              <span class="s8-cam"></span>
+            </div>
+            <div class="s8-screen">
+              <div class="wp-statusbar">
+                <div class="wp-status-left">
+                  <span class="wp-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                  <span>Exynos 8895</span>
+                </div>
+                <span id="wp-clock">20:45</span>
+              </div>
+
+              <div class="start-grid">
+                <!-- Row 1-2: Wide Download (4x2) + Medium Version (2x2) -->
+                <a class="tile tile-wide tile-accent" data-flip-tile href="https://sourceforge.net/projects/ztos-s8/files/dreamlte/" target="_blank" rel="noopener">
+                  <div class="tile-inner">
+                    <div class="tile-face">
+                      <div class="tile-wide-hero">
+                        <div>
+                          <div class="tile-big">get ztOS</div>
+                          <div class="tile-kicker">SourceForge · dreamlte builds</div>
+                        </div>
+                        <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/>
+                        </svg>
+                      </div>
+                      <div class="tile-title">Download</div>
+                    </div>
+                    <div class="tile-face tile-back">
+                      <div class="tile-back-head">prebuilt images</div>
+                      <div class="tile-back-body">ztos-dreamlte.zip + boot.img with SHA-256</div>
+                      <div class="tile-title">TWRP flashable</div>
+                    </div>
+                  </div>
+                </a>
+
+                <button class="tile tile-medium tile-steel" type="button" data-flip-tile data-target="#overview">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <span class="tile-big" style="margin:auto 0;font-size:22px;">BETA-1.3</span>
+                      <span class="tile-title">ztOS 0.2.3</span>
+                    </span>
+                    <span class="tile-face tile-back">
+                      <span class="tile-back-head">base</span>
+                      <span class="tile-back-body">Arch Linux ARM · kernel 7.3</span>
+                      <span class="tile-title">Overview</span>
+                    </span>
+                  </span>
+                </button>
+
+                <!-- Row 3-4: Wide dreamlte (4x2) + 4 Small tiles (Camera, Wi-Fi, Audio, USB) -->
+                <button class="tile tile-wide tile-accent" type="button" data-flip-tile data-target="#hardware">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <span class="tile-wide-hero">
+                        <span>
+                          <span class="tile-big" style="display:block;">dreamlte</span>
+                          <span class="tile-kicker" style="display:block;">Samsung Galaxy S8 · SM-G950F</span>
+                        </span>
+                        <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                          <rect x="6" y="2" width="12" height="20"/>
+                          <line x1="10" y1="5" x2="14" y2="5"/>
+                        </svg>
+                      </span>
+                      <span class="tile-title">Device layer</span>
+                    </span>
+                    <span class="tile-face tile-back">
+                      <span class="tile-back-head">hardware</span>
+                      <span class="tile-back-body">S6SY761 touch · Panfrost · MAX77865</span>
+                      <span class="tile-title">Exynos 8895</span>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="tile tile-small tile-teal" type="button" data-target="#hardware" title="Camera &amp; Torch (s5k3h1 + white:torch)">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M4 7h4l2-2h4l2 2h4v12H4z"/>
+                        <circle cx="12" cy="13" r="3"/>
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="tile tile-small tile-accent" type="button" data-target="#hardware" title="Wi-Fi BCM4361">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M2 9a15 15 0 0 1 20 0M5.5 13a10 10 0 0 1 13 0M9 17a5 5 0 0 1 6 0"/>
+                        <circle cx="12" cy="20" r="1" fill="currentColor"/>
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="tile tile-small tile-emerald" type="button" data-target="#hardware" title="ABOX Audio S16LE">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M11 5L6 9H3v6h3l5 4V5zM16 8.5a5 5 0 0 1 0 7"/>
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="tile tile-small tile-indigo" type="button" data-target="#apps" title="USB Mirror (ztscrcpy)">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M12 3v14M8 7l4-4 4 4M7 13v2h10v-2"/>
+                        <circle cx="12" cy="19" r="2"/>
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+
+                <!-- Row 5-6: 3 Medium tiles (Waydroid, Hardware, Gallery photo) -->
+                <button class="tile tile-medium tile-green" type="button" data-flip-tile data-target="#apps">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="4" y="6" width="16" height="12"/>
+                        <path d="M8 6V3m8 3V3"/>
+                      </svg>
+                      <span class="tile-title">Waydroid</span>
+                    </span>
+                    <span class="tile-face tile-back">
+                      <span class="tile-back-head">android</span>
+                      <span class="tile-back-body">Fullscreen · 45s idle halt</span>
+                      <span class="tile-title">On demand</span>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="tile tile-medium tile-accent" type="button" data-flip-tile data-target="#hardware">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <span class="tile-big" style="margin:auto 0;">12/17</span>
+                      <span class="tile-title">Hardware</span>
+                    </span>
+                    <span class="tile-face tile-back">
+                      <span class="tile-back-head">status</span>
+                      <span class="tile-back-body">Wi-Fi, BT, GPU, PWM, Audio</span>
+                      <span class="tile-title">Matrix</span>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="tile tile-medium tile-magenta" type="button" data-target="#gallery">
+                  <span class="tile-inner">
+                    <span class="tile-face tile-photo" style="background-image:url('screenshots/dream2lte/start.png');">
+                      <span class="tile-title">Screenshots</span>
+                    </span>
+                  </span>
+                </button>
+
+                <!-- Row 7-8: Wide Install (4x2) + Medium Theme (2x2) -->
+                <button class="tile tile-wide tile-crimson" type="button" data-flip-tile data-target="#install">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <span class="tile-wide-hero">
+                        <span>
+                          <span class="tile-big" style="display:block;">TWRP install</span>
+                          <span class="tile-kicker" style="display:block;">Keep TWRP · Never touch EFS</span>
+                        </span>
+                        <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4 17l6-6-6-6M12 19h8"/>
+                        </svg>
+                      </span>
+                      <span class="tile-title">Flash or build</span>
+                    </span>
+                    <span class="tile-face tile-back">
+                      <span class="tile-back-head">installer</span>
+                      <span class="tile-back-body">boot.img + ztos-dreamlte.zip</span>
+                      <span class="tile-title">Guide below</span>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="tile tile-medium tile-orange" type="button" data-flip-tile data-target="#theme">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="3" y="3" width="8" height="8"/>
+                        <rect x="13" y="3" width="8" height="8"/>
+                        <rect x="3" y="13" width="8" height="8"/>
+                        <rect x="13" y="13" width="8" height="8"/>
+                      </svg>
+                      <span class="tile-title">Start + Theme</span>
+                    </span>
+                    <span class="tile-face tile-back">
+                      <span class="tile-back-head">personalize</span>
+                      <span class="tile-back-body">20 authentic ztMETRO accents</span>
+                      <span class="tile-title">Try colors</span>
+                    </span>
+                  </span>
+                </button>
+
+                <!-- Row 9-10: Updates, Store, Files (2x2 each) -->
+                <button class="tile tile-medium tile-accent" type="button" data-target="#install">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>
+                      </svg>
+                      <span class="tile-title">Updates</span>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="tile tile-medium tile-emerald" type="button" data-target="#apps">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M4 8h16l-1.5 12h-13zM9 8V6a3 3 0 0 1 6 0v2"/>
+                      </svg>
+                      <span class="tile-title">App Store</span>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="tile tile-medium tile-cyan" type="button" data-target="#apps">
+                  <span class="tile-inner">
+                    <span class="tile-face">
+                      <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M3 6h7l2 2h9v11H3z"/>
+                      </svg>
+                      <span class="tile-title">Files</span>
+                    </span>
+                  </span>
+                </button>
+
+                <a class="all-apps" href="#apps" aria-label="All apps">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Authentic WP8.1 Bottom Nav Bar -->
+              <div class="wp-navbar" aria-label="Simulated navigation bar">
+                <a class="wp-nav-btn" href="#top" title="Back to top" aria-label="Back to top">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M15 6l-6 6 6 6"/>
+                  </svg>
+                </a>
+                <a class="wp-nav-btn" href="#overview" title="Start / Overview" aria-label="Overview">
+                  <svg width="17" height="17" viewBox="0 0 74 70" aria-hidden="true">
+                    <polygon fill="currentColor" points="46.47 10.87 0 18.23 0 65.35 46.47 10.87"/>
+                    <polygon fill="currentColor" points="73.65 68.49 23.23 61.63 73.64 0 73.65 68.49"/>
+                  </svg>
+                </a>
+                <a class="wp-nav-btn" href="#theme" title="Theme settings" aria-label="Jump to theme settings">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6"/>
+                    <path d="M16 16l4 4"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <span class="phone-caption">hover or tap any live tile to explore · try accent colors below</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Metro Pivot Navigation -->
+    <nav class="pivot-bar" aria-label="Page sections">
+      <div class="wrap pivot-list">
+        <a class="pivot-link" href="#overview" aria-current="true">overview</a>
+        <a class="pivot-link" href="#hardware">hardware</a>
+        <a class="pivot-link" href="#gallery">screenshots</a>
+        <a class="pivot-link" href="#install">install</a>
+        <a class="pivot-link" href="#apps">apps &amp; waydroid</a>
+        <a class="pivot-link" href="#theme">start+theme</a>
+      </div>
+    </nav>
+
+    <!-- Section 1: Overview -->
+    <section id="overview" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">01 · architecture</span>
+          <h2 class="section-title">overview</h2>
+          <p class="section-lead">
+            Built around the ztOS Generic System Image (<code>0.2.3</code>) and the dedicated <code>samsung-dreamlte</code>
+            device layer on top of mainline Linux <code>7.3</code> and <code>proshiv85-byte/dream2lte-mainline</code>.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="metro-card">
+            <h3>ztmetro shell</h3>
+            <p>Custom wlroots 0.20 Wayland compositor written in C with OpenGL ES 2 quads, 3D turnstile transitions, live tiles, action center, and on-screen keyboard.</p>
+          </article>
+          <article class="metro-card">
+            <h3>dreamlte kernel</h3>
+            <p>Mainline <code>7.3</code> with dedicated <code>exynos8895-dreamlte.dtb</code>, Samsung <code>S6SY761</code> touch, Murata <code>BCM4361</code> PCIe PHY timing fix, and MAX77865 haptics/LED.</p>
+          </article>
+          <article class="metro-card">
+            <h3>arch linux arm</h3>
+            <p>Full <code>aarch64</code> Linux userspace, pacman package management, PipeWire audio, USB NCM networking on <code>172.16.42.1</code>, and built-in TurboJPEG screen mirroring.</p>
+          </article>
+          <article class="metro-card">
+            <h3>ztosial layer</h3>
+            <p>Hardware capabilities exposed cleanly through <code>ztos-iald</code> (Power1, Perf1, Display1, Sleep1, Haptics1, Lights1, AudioDevice1) so GSI apps adapt natively.</p>
+          </article>
+        </div>
+
+        <div class="notice-bar" role="note">
+          <span class="notice-badge">important</span>
+          <p>
+            <strong>Model compatibility:</strong> Only the Exynos Galaxy S8 (<strong>SM-G950F</strong>, and likely G950FD/N) is supported.
+            US Snapdragon models (SM-G950U/U1/W) cannot boot this port. Back up <code>BOOT</code>, <code>RECOVERY</code>, and <code>EFS</code>
+            in TWRP before flashing — ztOS only mounts <code>EFS</code> read-only to read your Bluetooth address and never writes to it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Hardware Matrix -->
+    <section id="hardware" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">02 · exynos 8895 bring-up</span>
+          <h2 class="section-title">hardware status</h2>
+          <p class="section-lead">
+            Live bring-up status for the Samsung Galaxy S8 (<code>SM-G950F / dreamlte</code>). Filter by subsystem state below.
+          </p>
+        </div>
+
+        <div class="hw-controls">
+          <div class="filter-group" role="group" aria-label="Filter hardware by status">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">all (17)</button>
+            <button class="filter-btn" type="button" data-filter="works" aria-pressed="false">works (12)</button>
+            <button class="filter-btn" type="button" data-filter="partial" aria-pressed="false">partial (1)</button>
+            <button class="filter-btn" type="button" data-filter="not-started" aria-pressed="false">not started (4)</button>
+          </div>
+          <span id="hw-count" class="hw-count">showing 17 of 17 subsystems</span>
+        </div>
+
+        <div id="hw-grid" class="hw-grid">
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">boot</span>
+            <div class="hw-top"><span class="hw-name">UFS Internal Boot</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes">Mainline kernel in <code>BOOT</code>, Arch rootfs in <code>USERDATA</code>; keeps TWRP intact in <code>RECOVERY</code>.</p>
+          </div>
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">display</span>
+            <div class="hw-top"><span class="hw-name">5.8" Super AMOLED</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes">Full <code>1440×2960</code> panel @ 60 Hz with <code>2.5x</code> UI scale and backlight control.</p>
+          </div>
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">input</span>
+            <div class="hw-top"><span class="hw-name">Touch &amp; Hardware Keys</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes"><code>dreamlte</code> Samsung <code>S6SY761</code> touchscreen, power &amp; volume keys, plus touch dead-spot calibration.</p>
+          </div>
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">graphics</span>
+            <div class="hw-top"><span class="hw-name">Mali-G71 MP20 GPU</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes">Hardware 3D via Panfrost + Mesa OpenGL ES 2 for ztMETRO and Qt/Wayland apps.</p>
+          </div>
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">cpu</span>
+            <div class="hw-top"><span class="hw-name">8-Core Exynos 8895</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes">Dynamic frequency scaling managed by <code>zrnperfd</code> with touch boost and idle caps.</p>
+          </div>
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">haptics</span>
+            <div class="hw-top"><span class="hw-name">Vibration Motor</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes"><code>MAX77865</code> PMIC PWM haptic driver wired to ztMETRO touch &amp; nav feedback.</p>
+          </div>
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">led</span>
+            <div class="hw-top"><span class="hw-name">Notification RGB LED</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes"><code>MAX77865</code> RGB channels (<code>red/green/blue:status</code>) for notifications &amp; charging.</p>
+          </div>
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">power</span>
+            <div class="hw-top"><span class="hw-name">Battery &amp; Charger</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes"><code>max17042</code> fuel gauge, <code>max77865</code> charger telemetry, and <code>s2idle</code> SoC sleep.</p>
+          </div>
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">network</span>
+            <div class="hw-top"><span class="hw-name">Wi-Fi (BCM4361)</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes">Fixed PCIe PHY deassert ordering for <code>dreamlte</code>; vendor firmware copied automatically on first boot.</p>
+          </div>
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">network</span>
+            <div class="hw-top"><span class="hw-name">Bluetooth</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes">Hardware BDADDR parsed safely from read-only <code>EFS</code> mount at startup.</p>
+          </div>
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">connectivity</span>
+            <div class="hw-top"><span class="hw-name">USB NCM &amp; ztscrcpy</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes">SSH at <code>172.16.42.1</code> plus built-in GPU-downscaled TurboJPEG screen mirroring over USB.</p>
+          </div>
+          <div class="hw-item" data-status="works">
+            <span class="hw-cat">audio</span>
+            <div class="hw-top"><span class="hw-name">Speaker &amp; 3.5mm Jack</span><span class="hw-badge works">works</span></div>
+            <p class="hw-notes">Samsung <code>ABOX</code> audio via PipeWire pinned cleanly to <code>S16LE</code>.</p>
+          </div>
+          <div class="hw-item" data-status="partial">
+            <span class="hw-cat">imaging</span>
+            <div class="hw-top"><span class="hw-name">Cameras &amp; Torch</span><span class="hw-badge partial">partial</span></div>
+            <p class="hw-notes">Front <code>s5k3h1</code> sensor (<code>/dev/video2</code>) &amp; <code>white:torch</code> flash LED work on <code>dreamlte</code>; rear <code>S5K2L2</code> not ported yet.</p>
+          </div>
+          <div class="hw-item" data-status="not-started">
+            <span class="hw-cat">audio</span>
+            <div class="hw-top"><span class="hw-name">Earpiece &amp; Microphones</span><span class="hw-badge not-started">not started</span></div>
+            <p class="hw-notes">In-call earpiece routing and mic capture routes are still pending.</p>
+          </div>
+          <div class="hw-item" data-status="not-started">
+            <span class="hw-cat">cellular</span>
+            <div class="hw-top"><span class="hw-name">Modem, Calls &amp; SMS</span><span class="hw-badge not-started">not started</span></div>
+            <p class="hw-notes">Requires running <code>cbd</code> safely against a read-only copy of <code>EFS</code>.</p>
+          </div>
+          <div class="hw-item" data-status="not-started">
+            <span class="hw-cat">sensors</span>
+            <div class="hw-top"><span class="hw-name">Light &amp; Motion Hub</span><span class="hw-badge not-started">not started</span></div>
+            <p class="hw-notes">Full sensor hub driver not ported yet; basic accelerometer node exposed.</p>
+          </div>
+          <div class="hw-item" data-status="not-started">
+            <span class="hw-cat">security</span>
+            <div class="hw-top"><span class="hw-name">Fingerprint, NFC &amp; GPS</span><span class="hw-badge not-started">not started</span></div>
+            <p class="hw-notes">Fingerprint relies on TrustZone Kinibi TEE; NFC &amp; GNSS remain unported.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Screenshots Gallery -->
+    <section id="gallery" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">03 · visual tour</span>
+          <h2 class="section-title">screenshots</h2>
+          <p class="section-lead">
+            Captured directly from ztMETRO running on sibling Exynos 8895 hardware (<code>dreamlte</code> / <code>dream2lte</code> share the exact same 1440×2960 resolution and UI). Tap any screen to inspect full-size.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="shot-card" type="button" data-shot="screenshots/dream2lte/start.png" data-title="start screen" data-alt="ztMETRO Start screen showing Windows Phone 8.1 style live tiles">
+            <span class="shot-frame"><img src="screenshots/dream2lte/start.png" alt="ztMETRO Start screen with live tiles" loading="lazy"></span>
+            <span class="shot-title">start</span>
+            <span class="shot-desc">live tiles &amp; 3D press lean</span>
+          </button>
+          <button class="shot-card" type="button" data-shot="screenshots/dream2lte/app-list.png" data-title="app list" data-alt="ztMETRO alphabetical app list with instant search">
+            <span class="shot-frame"><img src="screenshots/dream2lte/app-list.png" alt="ztMETRO alphabetical app list" loading="lazy"></span>
+            <span class="shot-title">app list</span>
+            <span class="shot-desc">alphabetical jump &amp; search</span>
+          </button>
+          <button class="shot-card" type="button" data-shot="screenshots/dream2lte/action-center.png" data-title="action center" data-alt="ztMETRO pull-down action center with quick toggles and notifications">
+            <span class="shot-frame"><img src="screenshots/dream2lte/action-center.png" alt="ztMETRO action center toggles" loading="lazy"></span>
+            <span class="shot-title">action center</span>
+            <span class="shot-desc">quick toggles &amp; toast log</span>
+          </button>
+          <button class="shot-card" type="button" data-shot="screenshots/dream2lte/bluetooth.png" data-title="settings: bluetooth" data-alt="ztOS Settings Bluetooth page">
+            <span class="shot-frame"><img src="screenshots/dream2lte/bluetooth.png" alt="ztOS Bluetooth settings page" loading="lazy"></span>
+            <span class="shot-title">bluetooth</span>
+            <span class="shot-desc">native Metro settings UI</span>
+          </button>
+          <button class="shot-card" type="button" data-shot="screenshots/dream2lte/about.png" data-title="settings: about" data-alt="ztOS About screen showing device information">
+            <span class="shot-frame"><img src="screenshots/dream2lte/about.png" alt="ztOS About phone screen" loading="lazy"></span>
+            <span class="shot-title">about phone</span>
+            <span class="shot-desc">ztOSIAL hardware telemetry</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Install Guide -->
+    <section id="install" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">04 · getting started</span>
+          <h2 class="section-title">install</h2>
+          <p class="section-lead">
+            Flash a prebuilt TWRP release from SourceForge or compile the mainline boot image and flashable zip yourself using <code>tools.sh</code>.
+          </p>
+        </div>
+
+        <div class="tablist" role="tablist" aria-label="Installation method">
+          <button id="tab-twrp" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-twrp">flash prebuilt (twrp)</button>
+          <button id="tab-build" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-build">build from source</button>
+        </div>
+
+        <div id="panel-twrp" role="tabpanel" aria-labelledby="tab-twrp">
+          <div class="step-grid">
+            <article class="step-card">
+              <span class="step-num">step 01 · backup</span>
+              <h3>keep twrp &amp; back up efs</h3>
+              <p>Boot TWRP on your SM-G950F and take a full backup of <code>BOOT</code>, <code>RECOVERY</code>, and <code>EFS</code> onto external SD or your PC before touching partitions.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">step 02 · download</span>
+              <h3>grab dreamlte release files</h3>
+              <p>Download <code>ztos-dreamlte.zip</code> and <code>ztos-dreamlte-boot.img</code> (plus matching <code>.sha256</code> checksums) from the SourceForge project.</p>
+              <a class="btn" href="https://sourceforge.net/projects/ztos-s8/files/dreamlte/" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.25rem;">open sourceforge files</a>
+            </article>
+            <article class="step-card">
+              <span class="step-num">step 03 · flash in twrp</span>
+              <h3>install zip or sideload</h3>
+              <p>Flash <code>ztos-dreamlte.zip</code> via TWRP's <strong>Install Zip</strong> (supports both clean install and in-place upgrade) or sideload over USB:</p>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">copy</button>
+                <pre><code>adb sideload ztos-dreamlte.zip</code></pre>
+              </div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">step 04 · first boot</span>
+              <h3>wait for firmware copy &amp; usb ssh</h3>
+              <p>On first boot, ztOS copies Wi-Fi/audio firmware from <code>VENDOR</code> and reboots once automatically. Once up, connect over USB at <code>172.16.42.1</code> (user <code>ztos</code>):</p>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">copy</button>
+                <pre><code>ssh ztos@172.16.42.1
+./scripts/s8p-mirror.sh   # live screen mirror over USB</code></pre>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div id="panel-build" role="tabpanel" aria-labelledby="tab-build" hidden>
+          <div class="step-grid">
+            <article class="step-card">
+              <span class="step-num">step 01 · clone</span>
+              <h3>clone ztos &amp; mainline kernel</h3>
+              <p>Clone WollyDev24/ztOS and check out the pinned <code>dream2lte-mainline</code> kernel base inside <code>third_party/</code>:</p>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">copy</button>
+                <pre><code>git clone https://github.com/WollyDev24/ztOS.git
+cd ztOS
+git clone https://github.com/proshiv85-byte/dream2lte-mainline third_party/dream2lte-mainline
+git -C third_party/dream2lte-mainline checkout 01355fe5e10c2be963154aeddc28d20fef0e9e12</code></pre>
+              </div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">step 02 · boot image</span>
+              <h3>build dreamlte kernel &amp; modules</h3>
+              <p>Build the Exynos 8895 mainline kernel, <code>exynos8895-dreamlte.dtb</code>, modules, and <code>boot.img</code> (with <code>--dev-recovery</code> USB/SSH debug if desired):</p>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">copy</button>
+                <pre><code>./tools.sh kernel dreamlte --dev-recovery
+# or directly:
+devices/samsung-dreamlte/kernel/build-boot.sh --dev-recovery</code></pre>
+              </div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">step 03 · rootfs &amp; twrp zip</span>
+              <h3>package ztos-dreamlte.zip</h3>
+              <p>Build the Arch Linux ARM rootfs, prebuilt apps (Welcome, Updates, Music), and TWRP installer zip into <code>build/ztos/dreamlte/ztos-dreamlte.zip</code>:</p>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">copy</button>
+                <pre><code>./tools.sh build dreamlte
+# or directly:
+./installer/ztos build --target dreamlte</code></pre>
+              </div>
+            </article>
+            <article class="step-card">
+              <span class="step-num">step 04 · live shell dev</span>
+              <h3>push ztmetro changes over usb</h3>
+              <p>Developing UI or compositor tweaks? Push and rebuild <code>ztmetro</code> right on the phone over USB Ethernet:</p>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button">copy</button>
+                <pre><code>./tools.sh push --shell-only --start</code></pre>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="quirks-grid" aria-label="Known quirks">
+          <div class="quirk"><strong>Keep TWRP in RECOVERY:</strong> <code>ztos-d2l-firmware</code> extracts stock CPU frequency calibration from TWRP's recovery partition, and it's your safety net if a kernel fails.</div>
+          <div class="quirk"><strong>Audio pinned to S16LE:</strong> PipeWire forces <code>S16LE</code> on the Exynos ABOX card; forcing 32-bit PCM causes harsh distortion.</div>
+          <div class="quirk"><strong>Reboot for new modules:</strong> Never <code>rmmod</code> live kernel driver modules on Exynos — always reboot instead.</div>
+          <div class="quirk"><strong>Beta software disclaimer:</strong> ztOS is in active beta. Test cautiously, keep backups, and report bugs on GitHub Issues.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Apps & Waydroid -->
+    <section id="apps" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">05 · ecosystem</span>
+          <h2 class="section-title">apps &amp; waydroid</h2>
+          <p class="section-lead">
+            Native C/ZrnMetroCore apps, Python + Qt apps powered by <code>ztos-sdk</code>, on-demand app downloads, and optional fullscreen Android via Waydroid.
+          </p>
+        </div>
+
+        <div class="apps-grid">
+          <article class="metro-card">
+            <h3>built-in metro suite</h3>
+            <p>Everything needed out of the box, styled to match Windows Phone 8.1 motion and typography:</p>
+            <div class="tag-row">
+              <span class="metro-tag">Settings</span>
+              <span class="metro-tag">App Store (ztstore)</span>
+              <span class="metro-tag">Updates</span>
+              <span class="metro-tag">Camera</span>
+              <span class="metro-tag">Gallery</span>
+              <span class="metro-tag">Files</span>
+              <span class="metro-tag">Music</span>
+              <span class="metro-tag">People</span>
+            </div>
+          </article>
+
+          <article class="metro-card">
+            <h3>on-demand apps</h3>
+            <p>Install heavy apps on demand via <strong>App Store</strong> or <code>ztos-apps</code> CLI from the <code>apps-latest</code> release channel without inflating the flash zip:</p>
+            <div class="tag-row">
+              <span class="metro-tag">Discord</span>
+              <span class="metro-tag">Telegram</span>
+              <span class="metro-tag">YouTube</span>
+              <span class="metro-tag">KDE Connect</span>
+            </div>
+            <a class="cmd-btn" href="https://github.com/WollyDev24/ztOS/releases/tag/apps-latest" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:0.5rem;">view apps-latest release</a>
+          </article>
+
+          <article class="metro-card">
+            <h3>fullscreen waydroid</h3>
+            <p>Android container stays off at boot and halts automatically 45 s after closing. When launched, Waydroid runs fullscreen (<code>360×740</code> logical / <code>1440×2960</code>) with CPU cgroup priority; swipe up from the bottom edge to exit back to Start.</p>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button">copy</button>
+              <pre><code>sudo ztos-waydroid-install</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Start + Theme Personalization -->
+    <section id="theme" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">06 · settings → start+theme</span>
+          <h2 class="section-title">start+theme</h2>
+          <p class="section-lead">
+            Test all 20 authentic <code>ztMETRO</code> accent colors and background modes from Windows Phone 8.1 right here — every live tile, highlight, and accent border updates immediately.
+          </p>
+        </div>
+
+        <div class="theme-panel">
+          <div>
+            <span class="theme-label">background</span>
+            <div class="mode-switch" role="group" aria-label="Background theme">
+              <button class="mode-opt" type="button" data-theme-opt="dark" aria-pressed="true">dark</button>
+              <button class="mode-opt" type="button" data-theme-opt="light" aria-pressed="false">light</button>
+            </div>
+            <p class="hw-notes" style="margin-top:0.9rem;">
+              Windows Phone defaults to true <code>#000000</code> dark mode for AMOLED battery savings on the Galaxy S8 display.
+            </p>
+          </div>
+
+          <div>
+            <span class="theme-label">accent color (ztmetro palette)</span>
+            <div id="accent-grid" class="accent-grid" role="group" aria-label="Accent color swatches"></div>
+            <div class="swatch-name">active accent: <strong id="accent-name">cobalt (#0050ef)</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p style="margin-top:0;">
+          <strong>ztOS for Samsung Galaxy S8 (dreamlte)</strong> — Fork maintained by
+          <a href="https://github.com/WollyDev24/ztOS" target="_blank" rel="noopener">WollyDev24</a> on top of
+          <a href="https://github.com/homecharlygit/ztOS" target="_blank" rel="noopener">homecharlygit/ztOS</a>,
+          <a href="https://github.com/Zerone-Laboratories/ztOS" target="_blank" rel="noopener">Zerone Laboratories</a> (ztOS / ztMETRO / ztOSIAL),
+          and <a href="https://github.com/proshiv85-byte/dream2lte-mainline" target="_blank" rel="noopener">proshiv85-byte/dream2lte-mainline</a>.
+        </p>
+        <p style="margin-bottom:0;">
+          Licensed under GPL-3.0 (ztOSIAL LGPL-2.1-or-later). Provided as-is; flashing custom system images is at your own risk.
+        </p>
+      </div>
+      <div class="footer-links" style="align-content:start;">
+        <a href="https://github.com/WollyDev24/ztOS" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://sourceforge.net/projects/ztos-s8/files/dreamlte/" target="_blank" rel="noopener">SourceForge Downloads</a>
+        <a href="https://github.com/WollyDev24/ztOS/releases/tag/apps-latest" target="_blank" rel="noopener">App Releases</a>
+        <a href="https://github.com/WollyDev24/ztOS/issues" target="_blank" rel="noopener">Report Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen WP8.1 Screenshot Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lb-top">
+      <h3 id="lb-title" class="lb-title">screenshot</h3>
+      <button id="lb-close" class="wp-circle-btn" type="button" aria-label="Close screenshot">✕</button>
+    </div>
+    <div class="lb-stage">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <div class="lb-controls">
+      <button id="lb-prev" class="wp-circle-btn" type="button" aria-label="Previous screenshot">←</button>
+      <button id="lb-next" class="wp-circle-btn" type="button" aria-label="Next screenshot">→</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=8" defer></script>
+</body>
+</html>
