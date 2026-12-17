@@ -5,1138 +5,3313 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>WollyDev24</title>
   <meta name="description" content="Kustom Creator, App Developer and Designer from Germany." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@8..144,75..125,300..800&family=Roboto+Mono:wght@400;500;600&display=swap" />
+  <script>
+    (function () {
+      try {
+        var cachedRaw = localStorage.getItem('wolly-m3e-avatar-palette');
+        if (cachedRaw) {
+          var cached = JSON.parse(cachedRaw);
+          if (cached && typeof cached === 'object') {
+            Object.keys(cached).forEach(function (key) {
+              if (key.indexOf('--md-sys-color-') === 0 && typeof cached[key] === 'string') {
+                document.documentElement.style.setProperty(key, cached[key]);
+              }
+            });
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    /* ============================================================
-       WollyDev24 — Violet Glass · Split layout
-    ============================================================ */
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    @font-face {
-      font-family: 'Material Symbols Rounded';
-      font-style: normal; font-weight: 100 700;
-      src: url('fonts/material-symbols-rounded.woff2') format('woff2-variations'),
-           url('fonts/material-symbols-rounded.woff2') format('woff2');
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    .msr {
-      font-family: 'Material Symbols Rounded', sans-serif;
-      font-weight: normal; font-style: normal; line-height: 1;
-      letter-spacing: normal; text-transform: none;
-      display: inline-block; white-space: nowrap;
-      direction: ltr; -webkit-font-smoothing: antialiased;
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+
+    .m3-icon {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
       user-select: none;
     }
-    .msr.filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
 
-    /* ── Tokens ────────────────────────────────────────────────── */
-    :root {
-      --bg:            #0B0810;
-      --violet:        #a855f7;
-      --violet-dim:    #7c3aed;
-      --pink:          #ec4899;
-      --text:          #f1edfb;
-      --text-muted:    #9d93b4;
-      --glass-bg:      rgba(255,255,255,0.04);
-      --glass-border:  rgba(255,255,255,0.09);
-      --glass-hover:   rgba(255,255,255,0.08);
-      --sidebar-w:     380px;
-      --blur:          blur(20px) saturate(160%);
-      --radius-lg:     20px;
-      --radius-pill:   999px;
+    .m3-icon.fill {
+      fill: currentColor;
+      stroke: none;
     }
 
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    /* ── M3 Expressive Tokens (Shape, Motion, Type, Color) ──────── */
+    :root {
+      color-scheme: dark;
+
+      /* Shape scale (§4.1) */
+      --md-sys-shape-none: 0px;
+      --md-sys-shape-xs: 4px;
+      --md-sys-shape-sm: 8px;
+      --md-sys-shape-md: 12px;
+      --md-sys-shape-lg: 16px;
+      --md-sys-shape-xl: 28px;
+      --md-sys-shape-xl-inc: 32px;
+      --md-sys-shape-xxl: 48px;
+      --md-sys-shape-full: 9999px;
+
+      /* Official web spring conversions (§6.4) */
+      --md-spring-std-fast-spatial: 280ms cubic-bezier(0.27, 1.06, 0.18, 1.00);
+      --md-spring-fast-spatial: 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90);
+      --md-spring-default-spatial: 500ms cubic-bezier(0.38, 1.21, 0.22, 1.00);
+      --md-spring-slow-spatial: 650ms cubic-bezier(0.39, 1.29, 0.35, 0.98);
+      --md-spring-fast-effects: 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00);
+      --md-spring-default-effects: 200ms cubic-bezier(0.34, 0.80, 0.34, 1.00);
+      --md-spring-slow-effects: 300ms cubic-bezier(0.34, 0.88, 0.34, 1.00);
+
+      /* Typography */
+      --md-font-sans: "Google Sans Flex", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --md-font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Fallback dark M3 color tokens (overridden dynamically from GitHub avatar) */
+      --md-sys-color-surface: #0F131C;
+      --md-sys-color-surface-container-lowest: #0A0D14;
+      --md-sys-color-surface-container-low: #171B26;
+      --md-sys-color-surface-container: #1C202B;
+      --md-sys-color-surface-container-high: #262B38;
+      --md-sys-color-surface-container-highest: #313644;
+      --md-sys-color-on-surface: #E3E5F2;
+      --md-sys-color-on-surface-variant: #C3C6D9;
+      --md-sys-color-outline: #8D90A2;
+      --md-sys-color-outline-variant: #434656;
+      --md-sys-color-primary: #B0C6FF;
+      --md-sys-color-on-primary: #0E2D6A;
+      --md-sys-color-primary-container: #294483;
+      --md-sys-color-on-primary-container: #D9E2FF;
+      --md-sys-color-secondary: #C0C6DC;
+      --md-sys-color-on-secondary: #2A3042;
+      --md-sys-color-secondary-container: #404659;
+      --md-sys-color-on-secondary-container: #DCE2F9;
+      --md-sys-color-tertiary: #E2BBDF;
+      --md-sys-color-on-tertiary: #422743;
+      --md-sys-color-tertiary-container: #5B3D5B;
+      --md-sys-color-on-tertiary-container: #FFD7FA;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--md-sys-color-surface);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
 
     body {
-      font-family: "Google Sans Flex", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      font-family: var(--md-font-sans);
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      overflow: hidden;          /* let each panel scroll independently */
-      height: 100vh;
-    }
-
-    a { color: var(--violet); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* ── Fixed background ──────────────────────────────────────── */
-    #bg {
-      position: fixed; inset: 0; z-index: 0;
-      pointer-events: none; overflow: hidden;
-    }
-    .blob {
-      position: absolute; border-radius: 50%;
-      filter: blur(100px); pointer-events: none;
-      animation: drift var(--dur,20s) var(--delay,0s) infinite ease-in-out alternate;
-    }
-    .blob-a { width:660px;height:660px; background:#6d28d9; opacity:.20; top:-200px; left:-180px; --dur:22s; --delay:0s; }
-    .blob-b { width:500px;height:500px; background:#a855f7; opacity:.14; top:40%; right:-160px; --dur:26s; --delay:-8s; }
-    .blob-c { width:420px;height:420px; background:#7c3aed; opacity:.17; bottom:-100px; left:28%; --dur:19s; --delay:-4s; }
-    .blob-d { width:300px;height:300px; background:#ec4899; opacity:.09; top:55%; left:45%; --dur:28s; --delay:-12s; }
-    @keyframes drift {
-      0%   { transform: translate(0,0) scale(1); }
-      100% { transform: translate(50px,35px) scale(1.18); }
-    }
-    .star {
-      position: absolute; border-radius: 50%; background:#fff; opacity:0;
-      animation: twinkle var(--dur,4s) var(--delay,0s) infinite ease-in-out;
-    }
-    @keyframes twinkle {
-      0%,100% { opacity:0; transform:scale(.5); }
-      50%      { opacity:var(--op,.4); transform:scale(1); }
-    }
-
-    /* ── Split wrapper ─────────────────────────────────────────── */
-    .split {
-      position: relative; z-index: 1;
-      display: flex;
-      height: 100vh;
-    }
-
-    /* ── LEFT — fixed sidebar ──────────────────────────────────── */
-    .sidebar {
-      width: var(--sidebar-w);
-      flex-shrink: 0;
-      height: 100vh;
-      position: sticky; top: 0;          /* stays in place */
-      overflow-y: auto;
       overflow-x: hidden;
-      padding: 52px 40px 48px;
-      display: flex; flex-direction: column; gap: 32px;
-      border-right: 1px solid var(--glass-border);
-      background: rgba(11,8,16,0.55);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
+      min-height: 100vh;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      transition: background-color var(--md-spring-default-effects), color var(--md-spring-default-effects);
     }
-    /* thin violet line on right edge */
-    .sidebar::after {
-      content:'';
-      position: absolute; top:0; right:-1px; bottom:0; width:1px;
-      background: linear-gradient(180deg, transparent, rgba(168,85,247,.4) 40%, rgba(168,85,247,.4) 60%, transparent);
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    a, button {
+      color: inherit;
+      text-decoration: none;
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--md-sys-color-primary);
+      outline-offset: 3px;
+    }
+
+    .svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
       pointer-events: none;
     }
 
-    /* avatar */
-    .av-wrap {
-      position: relative; width: 88px; height: 88px;
-      animation: floatIn .9s cubic-bezier(.22,1,.36,1) both;
-    }
-    .av-inner {
-      width: 88px; height: 88px; border-radius: 50%;
-      background: linear-gradient(145deg, #1e1433, #2d1f4a);
-      border: 1px solid rgba(168,85,247,.35);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 0 1px rgba(168,85,247,.12), 0 0 32px rgba(168,85,247,.28), 0 14px 40px rgba(0,0,0,.5);
-    }
-    @keyframes floatIn {
-      from { opacity:0; transform:scale(.7) rotate(-6deg); }
-      to   { opacity:1; transform:scale(1) rotate(0); }
+    /* ── Drifting Blobs & Starry Background (solid colors + blur) ── */
+    #bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
     }
 
-    /* identity */
-    .sb-eyebrow {
-      font-size: 11px; font-weight: 700; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--violet);
-      animation: fadeUp .6s .05s both;
-    }
-    .sb-name {
-      font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
-      animation: fadeUp .6s .12s both;
-    }
-    .sb-name .grad {
-      background: linear-gradient(120deg, var(--violet) 20%, var(--pink) 80%);
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .sb-bio {
-      font-size: 14px; color: var(--text-muted); line-height: 1.75;
-      animation: fadeUp .6s .18s both;
-    }
-    .sb-bio strong { color: var(--text); font-weight: 600; }
-
-    @keyframes fadeUp {
-      from { opacity:0; transform:translateY(18px); }
-      to   { opacity:1; transform:translateY(0); }
+    .blob-wrap,
+    #stars-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
     }
 
-    /* tags */
-    .tag-row {
-      display: flex; flex-wrap: wrap; gap: 7px;
-      animation: fadeUp .6s .24s both;
-    }
-    .tag {
-      font-size: 11.5px; font-weight: 500;
-      padding: 4px 12px; border-radius: var(--radius-pill);
-      border: 1px solid rgba(168,85,247,.28);
-      background: rgba(168,85,247,.08);
-      color: var(--text-muted);
-      transition: border-color .2s, color .2s, background .2s;
-    }
-    .tag:hover {
-      border-color: rgba(168,85,247,.55); color: var(--text);
-      background: rgba(168,85,247,.16);
+    .blob-wrap {
+      will-change: transform;
     }
 
-    /* sidebar nav */
-    .sb-nav {
-      display: flex; flex-direction: column; gap: 2px;
-      animation: fadeUp .6s .3s both;
-    }
-    .sb-nav-link {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 14px; font-weight: 500; padding: 10px 14px;
-      border-radius: 12px; color: var(--text-muted);
-      transition: color .2s, background .2s;
-    }
-    .sb-nav-link .msr { font-size: 18px; }
-    .sb-nav-link:hover { color: var(--text); background: var(--glass-hover); text-decoration: none; }
-    .sb-nav-link.active { color: var(--violet); background: rgba(168,85,247,.12); animation: navPulse 3s ease-in-out infinite; }
-    @keyframes navPulse {
-      0%,100% { background: rgba(168,85,247,.12); }
-      50%      { background: rgba(168,85,247,.22); }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      will-change: transform;
+      transition: background-color var(--md-spring-slow-effects);
+      animation: drift var(--dur, 20s) var(--delay, 0s) infinite ease-in-out alternate;
     }
 
-    /* CTA buttons */
-    .sb-ctas {
-      display: flex; flex-direction: column; gap: 10px;
-      animation: fadeUp .6s .36s both;
-    }
-    .cta {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      padding: 12px 20px; border-radius: var(--radius-pill);
-      font-size: 14px; font-weight: 600;
-      text-decoration: none; cursor: pointer;
-      transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s, background .2s;
-    }
-    .cta:hover { transform: translateY(-2px) scale(1.02); text-decoration: none; }
-    .cta.primary {
-      background: linear-gradient(130deg, var(--violet-dim), var(--violet));
-      color: #fff; box-shadow: 0 6px 24px rgba(168,85,247,.4);
-    }
-    .cta.primary:hover { box-shadow: 0 10px 36px rgba(168,85,247,.6); }
-    .cta.ghost {
-      background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text);
-    }
-    .cta.ghost:hover { background: var(--glass-hover); }
-
-    /* footer links at bottom */
-    .sb-footer {
-      margin-top: auto;
-      animation: fadeUp .6s .42s both;
-    }
-    .sb-footer-links { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .sb-footer-link {
-      font-size: 12px; font-weight: 500;
-      padding: 5px 13px; border-radius: var(--radius-pill);
-      color: var(--text-muted); border: 1px solid var(--glass-border);
-      background: var(--glass-bg);
-      transition: color .2s, border-color .2s, background .2s;
-    }
-    .sb-footer-link:hover {
-      color: var(--text); border-color: rgba(168,85,247,.4);
-      background: rgba(168,85,247,.1); text-decoration: none;
-    }
-    .sb-copy { font-size: 11px; color: var(--text-muted); opacity: .6; }
-    .sb-top-row { display: flex; align-items: flex-start; justify-content: flex-start; }
-
-    /* ── Cursor glow ────────────────────────────────────────────── */
-    #cursor-glow {
-      position: fixed; width: 340px; height: 340px;
-      border-radius: 50%; pointer-events: none; z-index: 0;
-      background: radial-gradient(circle, rgba(168,85,247,.13) 0%, transparent 70%);
-      transform: translate(-50%,-50%);
-      transition: opacity .4s;
+    .blob-a {
+      width: 660px;
+      height: 660px;
+      background-color: var(--md-sys-color-primary-container);
+      opacity: 0.42;
+      top: -200px;
+      left: -180px;
+      --dur: 22s;
+      --delay: 0s;
     }
 
-    /* ── Rising particles ───────────────────────────────────────── */
-    .particle {
-      position: fixed; border-radius: 50%;
-      background: var(--violet); pointer-events: none; z-index: 0;
-      animation: rise var(--rdur,8s) var(--rdelay,0s) infinite linear;
+    .blob-b {
+      width: 500px;
+      height: 500px;
+      background-color: var(--md-sys-color-primary);
+      opacity: 0.22;
+      top: 40%;
+      right: -160px;
+      --dur: 26s;
+      --delay: -8s;
+    }
+
+    .blob-c {
+      width: 420px;
+      height: 420px;
+      background-color: var(--md-sys-color-tertiary-container);
+      opacity: 0.40;
+      bottom: -100px;
+      left: 28%;
+      --dur: 19s;
+      --delay: -4s;
+    }
+
+    .blob-d {
+      width: 300px;
+      height: 300px;
+      background-color: var(--md-sys-color-tertiary);
+      opacity: 0.18;
+      top: 55%;
+      left: 45%;
+      --dur: 28s;
+      --delay: -12s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(50px, 35px) scale(1.18); }
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background-color: #ffffff;
       opacity: 0;
-    }
-    @keyframes rise {
-      0%   { transform: translateY(0)   scale(1);   opacity: 0; }
-      10%  { opacity: var(--rop, .35); }
-      90%  { opacity: var(--rop, .35); }
-      100% { transform: translateY(-100vh) scale(.4); opacity: 0; }
+      animation: twinkle var(--dur, 4s) var(--delay, 0s) infinite ease-in-out;
     }
 
-    /* ── RIGHT — scrollable main content ──────────────────────── */
-    .main {
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      50% {
+        opacity: var(--op, 0.4);
+        transform: scale(1);
+      }
+    }
+
+    #snow-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .card-snow-host {
+      position: relative;
+    }
+
+    .card-snow-pile {
+      position: absolute;
+      top: -12px;
+      left: 0;
+      width: 100%;
+      height: 16px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ── Full-Width Page Shell (4dp grid) ────────────────────────── */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 0 clamp(38px, 4.2vw, 52px) 0 clamp(16px, 3vw, 40px);
+    }
+
+    /* ── Sticky Floating Top App Bar (Elevation 0) ──────────────── */
+    .top-bar {
+      position: sticky;
+      top: 16px;
+      z-index: 30;
+      margin-top: 16px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .brand-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 8px 18px 8px 12px;
+      border-radius: 24px;
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        color var(--md-spring-fast-effects),
+        border-radius var(--md-spring-std-fast-spatial),
+        transform var(--md-spring-std-fast-spatial);
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--md-sys-shape-full);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition:
+        background-color var(--md-spring-default-effects),
+        color var(--md-spring-default-effects),
+        transform var(--md-spring-default-spatial);
+    }
+
+    .brand-pill:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+    }
+
+    .brand-pill:hover .brand-mark {
+      transform: rotate(24deg) scale(1.06);
+    }
+
+    .brand-pill:active {
+      border-radius: var(--md-sys-shape-lg);
+      transform: scale(0.97);
+    }
+
+    /* Center pill nav */
+    .nav-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--md-sys-shape-full);
+      background-color: var(--md-sys-color-surface-container);
+      transition: background-color var(--md-spring-default-effects);
+    }
+
+    .nav-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+      font-variation-settings: 'opsz' 20, 'wdth' 100, 'wght' 500;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        color var(--md-spring-fast-effects),
+        border-radius var(--md-spring-std-fast-spatial),
+        transform var(--md-spring-std-fast-spatial);
+    }
+
+    .nav-item .m3-icon {
+      font-size: 20px;
+    }
+
+    .nav-item:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-item.active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-variation-settings: 'opsz' 20, 'wdth' 100, 'wght' 650;
+    }
+
+    .nav-item:active {
+      border-radius: var(--md-sys-shape-md);
+      transform: scale(0.96);
+    }
+
+    /* ── Hero Bento (12-col full width) ─────────────────────────── */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .hero-primary {
+      grid-column: span 8;
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-xxl);
+      padding: clamp(28px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      transition: background-color var(--md-spring-default-effects);
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 8px 16px;
+      border-radius: var(--md-sys-shape-full);
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition:
+        background-color var(--md-spring-default-effects),
+        color var(--md-spring-default-effects);
+    }
+
+    .eyebrow-pill.secondary {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .eyebrow-pill .m3-icon {
+      font-size: 18px;
+    }
+
+    .hero-display {
+      font-size: clamp(38px, 5.2vw, 68px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      font-variation-settings: 'opsz' 72, 'wdth' 106, 'wght' 720;
+      color: var(--md-sys-color-on-surface);
+      margin-top: 20px;
+    }
+
+    .hero-display .accent-name {
+      color: var(--md-sys-color-primary);
+      transition: color var(--md-spring-default-effects);
+    }
+
+    .hero-body {
+      font-size: clamp(16px, 1.3vw, 18px);
+      line-height: 1.6;
+      color: var(--md-sys-color-on-surface-variant);
+      max-width: 60ch;
+      margin-top: 20px;
+    }
+
+    .hero-body strong {
+      color: var(--md-sys-color-on-surface);
+      font-weight: 600;
+    }
+
+    /* M3E Connected Button Group (§7.1) */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .m3-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      font-variation-settings: 'opsz' 20, 'wdth' 100, 'wght' 600;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        color var(--md-spring-fast-effects),
+        border-radius var(--md-spring-std-fast-spatial),
+        transform var(--md-spring-std-fast-spatial);
+    }
+
+    .m3-btn .m3-icon {
+      font-size: 20px;
+    }
+
+    .btn-group .m3-btn:first-child {
+      border-top-left-radius: 24px;
+      border-bottom-left-radius: 24px;
+    }
+
+    .btn-group .m3-btn:last-child {
+      border-top-right-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+
+    .m3-btn.filled {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .m3-btn.tonal {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .m3-btn:hover {
+      border-radius: 24px;
+    }
+
+    .m3-btn.filled:hover {
+      transform: translateY(-1px);
+    }
+
+    .m3-btn.tonal:hover {
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .m3-btn:active {
+      border-radius: 14px !important;
+      transform: scale(0.96);
+    }
+
+    /* Right Hero Bento Stack */
+    .hero-side {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .avatar-card {
       flex: 1;
-      height: 100vh;
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding: 64px 56px 80px;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-radius: var(--md-sys-shape-xl-inc);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      transition:
+        background-color var(--md-spring-default-effects),
+        color var(--md-spring-default-effects),
+        border-radius var(--md-spring-default-spatial);
     }
 
-    /* ── Section ───────────────────────────────────────────────── */
-    .section { margin-bottom: 96px; }
+    .avatar-scallop-wrap {
+      width: 140px;
+      height: 140px;
+      transition: transform var(--md-spring-slow-spatial);
+    }
 
-    .section-label {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 11px; font-weight: 700; letter-spacing: .14em;
-      text-transform: uppercase; color: var(--violet); margin-bottom: 16px;
+    .avatar-card:hover .avatar-scallop-wrap {
+      transform: rotate(18deg) scale(1.05);
     }
-    .section-label::before {
-      content:''; display:block; width:18px; height:1.5px;
-      background: var(--violet); border-radius:2px;
+
+    .avatar-scallop {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+      clip-path: url(#m3-scallop-clip);
+      background-color: var(--md-sys-color-surface-container);
     }
+
+    .avatar-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .avatar-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .avatar-sub {
+      font-family: var(--md-font-mono);
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .metrics-card {
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+      border-radius: var(--md-sys-shape-xl);
+      padding: 24px 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      transition:
+        background-color var(--md-spring-default-effects),
+        color var(--md-spring-default-effects);
+    }
+
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px 8px;
+      border-left: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .metric-cell:first-child {
+      border-left: none;
+    }
+
+    .metric-num {
+      font-size: clamp(24px, 2.2vw, 32px);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variation-settings: 'opsz' 36, 'wdth' 108, 'wght' 760;
+    }
+
+    .metric-label {
+      font-family: var(--md-font-mono);
+      font-size: 11px;
+      line-height: 1.3;
+      opacity: 0.88;
+    }
+
+    /* ── Selected Work Section ──────────────────────────────────── */
+    .work-section {
+      margin-top: 48px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 0 4px;
+    }
+
     .section-title {
-      font-size: clamp(26px, 3.5vw, 40px);
-      font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
-      margin-bottom: 8px;
+      font-size: clamp(28px, 3vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      font-variation-settings: 'opsz' 36, 'wdth' 104, 'wght' 700;
+      color: var(--md-sys-color-on-surface);
     }
-    .section-desc { font-size: 15px; color: var(--text-muted); margin-bottom: 40px; }
 
-    /* ── Project cards ─────────────────────────────────────────── */
+    .section-sub {
+      font-size: 16px;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 6px;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 6px 16px;
+      border-radius: var(--md-sys-shape-full);
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-family: var(--md-font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      transition:
+        background-color var(--md-spring-default-effects),
+        color var(--md-spring-default-effects);
+    }
+
+    .work-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 16px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: 10px;
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        color var(--md-spring-fast-effects),
+        border-color var(--md-spring-fast-effects),
+        border-radius var(--md-spring-std-fast-spatial),
+        transform var(--md-spring-std-fast-spatial);
+    }
+
+    .filter-chip:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      border-radius: 20px;
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: transparent;
+      border-radius: 20px;
+    }
+
+    .filter-chip:active {
+      border-radius: var(--md-sys-shape-md);
+      transform: scale(0.96);
+    }
+
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-    .project-card {
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 28px 26px;
-      border-radius: var(--radius-lg);
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-      text-decoration: none; color: var(--text);
-      position: relative; overflow: hidden;
-      transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s, box-shadow .3s, background .3s;
-    }
-    .project-card::before {
-      content:''; position:absolute; inset:0;
-      background: linear-gradient(130deg, transparent 40%, rgba(168,85,247,.07) 60%, transparent 80%);
-      transform: translateX(-100%); transition: transform .55s ease;
-    }
-    .project-card:hover::before { transform: translateX(100%); }
-    .project-card:hover {
-      text-decoration: none; transform: translateY(-5px);
-      border-color: rgba(168,85,247,.38); background: rgba(255,255,255,.065);
-      box-shadow: 0 20px 52px rgba(0,0,0,.45), 0 0 0 1px rgba(168,85,247,.18);
-    }
-    .project-num {
-      font-size: 10.5px; font-weight: 700; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--violet); margin-bottom: 20px;
-    }
-    .project-icon {
-      width: 48px; height: 48px; border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px; margin-bottom: 16px;
-      border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.05);
-      transition: transform .3s cubic-bezier(.22,1,.36,1);
-    }
-    .project-card:hover .project-icon { transform: scale(1.12) rotate(-4deg); }
-    .icon-v { background:rgba(168,85,247,.14); border-color:rgba(168,85,247,.24); }
-    .icon-p { background:rgba(236,72,153,.12); border-color:rgba(236,72,153,.22); }
-    .icon-b { background:rgba(99,102,241,.14); border-color:rgba(99,102,241,.24); }
-    .icon-c { background:rgba(20,184,166,.11); border-color:rgba(20,184,166,.22); }
-    .project-name { font-size: 18px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 6px; }
-    .project-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
-    .project-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-top: 24px; padding-top: 18px;
-      border-top: 1px solid rgba(255,255,255,.07);
-    }
-    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-    .project-tag {
-      font-size: 11px; font-weight: 500; padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(168,85,247,.11); border: 1px solid rgba(168,85,247,.22);
-      color: rgba(168,85,247,.9);
-    }
-    .project-arrow {
-      width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
-      background: rgba(168,85,247,.14); border: 1px solid rgba(168,85,247,.24);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--violet); font-size: 16px;
-      transition: background .2s, transform .25s;
-    }
-    .project-card:hover .project-arrow { background: rgba(168,85,247,.28); transform: translate(2px,-2px); }
-
-
-    /* ── About ─────────────────────────────────────────────────── */
-    .about-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;
-    }
-    .about-text p { color: var(--text-muted); font-size: 15px; line-height: 1.8; margin-bottom: 14px; }
-    .about-text p strong { color: var(--text); font-weight: 600; }
-    .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .skill-item {
-      padding: 16px 18px; border-radius: 14px;
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-      transition: border-color .2s, transform .25s cubic-bezier(.22,1,.36,1);
-    }
-    .skill-item:hover { border-color: rgba(168,85,247,.4); transform: translateY(-3px); }
-    .skill-name { font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
-    .skill-level { font-size: 11.5px; color: var(--text-muted); }
-
-    /* ── Divider ───────────────────────────────────────────────── */
-    .divider {
-      height: 1px; border: none; margin-bottom: 96px;
-      background: linear-gradient(90deg, transparent, rgba(168,85,247,.35) 40%, rgba(168,85,247,.35) 60%, transparent);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
     }
 
-    /* ── Animations ────────────────────────────────────────────── */
-
-    /* avatar: gentle float bob */
-    .av-wrap {
-      animation: floatIn .9s cubic-bezier(.22,1,.36,1) both, floatBob 5s 1s ease-in-out infinite;
-    }
-    @keyframes floatBob {
-      0%,100% { transform: translateY(0); }
-      50%      { transform: translateY(-7px); }
-    }
-
-    /* avatar: pulsing glow */
-    .av-inner {
-      animation: avatarGlow 4s 1s ease-in-out infinite;
-    }
-    @keyframes avatarGlow {
-      0%,100% { box-shadow: 0 0 0 1px rgba(168,85,247,.12), 0 0 32px rgba(168,85,247,.28), 0 14px 40px rgba(0,0,0,.5); }
-      50%      { box-shadow: 0 0 0 1px rgba(168,85,247,.22), 0 0 52px rgba(168,85,247,.48), 0 14px 40px rgba(0,0,0,.5); }
-    }
-
-    /* animated gradient on name */
-    .grad {
-      background: linear-gradient(120deg, var(--violet), var(--pink), var(--violet));
-      background-size: 200% auto;
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: gradShift 4s linear infinite;
-    }
-    @keyframes gradShift {
-      0%   { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
-
-    /* section label: slide in from left */
-    .section-label {
-      animation: none; /* handled by reveal */
-    }
-    .reveal.in .section-label {
-      animation: slideFromLeft .5s cubic-bezier(.22,1,.36,1) both;
-    }
-    @keyframes slideFromLeft {
-      from { opacity:0; transform: translateX(-18px); }
-      to   { opacity:1; transform: translateX(0); }
-    }
-
-    /* project card: animated glowing border on hover via ::after */
-    .project-card::after {
-      content:''; position:absolute; inset:-1px; border-radius: var(--radius-lg);
-      background: linear-gradient(130deg, var(--violet), var(--pink), var(--violet));
-      background-size: 200% 200%;
-      opacity: 0; z-index: -1;
-      transition: opacity .35s;
-      animation: borderSpin 3s linear infinite paused;
-    }
-    .project-card:hover::after { opacity: 1; animation-play-state: running; }
-    @keyframes borderSpin {
-      0%   { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-    /* cover inner so only border shows */
-    .project-card:hover { background: var(--bg) !important; }
-
-    /* project card: scale up on reveal */
-    .project-card {
-      transform-origin: center bottom;
-    }
-    .project-card.reveal {
-      opacity:0; transform: translateY(28px) scale(.97);
-    }
-    .project-card.reveal.in {
-      opacity:1; transform: translateY(0) scale(1);
-    }
-
-    /* skill items: pop in */
-    .skill-item {
-      opacity: 0; transform: scale(.93) translateY(12px);
-      transition: opacity .45s cubic-bezier(.22,1,.36,1),
-                  transform .45s cubic-bezier(.22,1,.36,1),
-                  border-color .2s;
-    }
-    .skill-item.in { opacity:1; transform: none; }
-    .skill-item:hover { border-color: rgba(168,85,247,.4); transform: translateY(-3px) !important; }
-
-    /* tags: wave entrance */
-    .tag {
-      opacity: 0; transform: translateY(10px) scale(.9);
-      animation: none;
-      transition: border-color .2s, color .2s, background .2s,
-                  opacity .4s cubic-bezier(.22,1,.36,1),
-                  transform .4s cubic-bezier(.22,1,.36,1);
-    }
-    .tag.in { opacity:1; transform: none; }
-    .tag:hover {
-      border-color: rgba(168,85,247,.55); color: var(--text);
-      background: rgba(168,85,247,.16);
-    }
-
-    /* sidebar nav links: fade in staggered */
-    .sb-nav-link {
-      opacity: 0; transform: translateX(-12px);
-      transition: color .2s, background .2s,
-                  opacity .4s cubic-bezier(.22,1,.36,1),
-                  transform .4s cubic-bezier(.22,1,.36,1);
-    }
-    .sb-nav-link.in { opacity:1; transform: none; }
-
-    /* footer links */
-    .sb-footer { opacity:0; transform: translateY(10px);
-      transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1); }
-    .sb-footer.in { opacity:1; transform:none; }
-
-    /* project card hover: lift + glow border */
-    .project-card:hover {
-      text-decoration: none; transform: translateY(-7px) scale(1.01);
-      border-color: rgba(168,85,247,.38); background: rgba(255,255,255,.065);
-      box-shadow: 0 24px 60px rgba(0,0,0,.5),
-                  0 0 0 1px rgba(168,85,247,.2),
-                  0 0 32px rgba(168,85,247,.12);
-    }
-
-    /* project icon: bounce on card hover */
-    .project-card:hover .project-icon {
-      transform: scale(1.15) rotate(-6deg);
-      transition: transform .35s cubic-bezier(.34,1.56,.64,1); /* spring */
-    }
-
-    /* divider: shimmer sweep */
-    .divider {
-      position: relative; overflow: hidden;
-    }
-    .divider::after {
-      content: '';
-      position: absolute; top:0; left:-60%;
-      width: 40%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(168,85,247,.7), transparent);
-      animation: shimmer 4s 2s ease-in-out infinite;
-    }
-    @keyframes shimmer {
-      0%   { left: -60%; }
-      100% { left: 120%; }
-    }
-
-    /* ── Reduce motion overrides ────────────────────────────────── */
-    @media (prefers-reduced-motion: reduce) {
-      .av-wrap, .av-inner, .grad, .divider::after { animation: none; }
-      .tag, .sb-nav-link, .skill-item, .sb-footer { opacity:1; transform:none; transition:none; }
-    }
-    .reveal {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
-    }
-    .reveal.in { opacity: 1; transform: none; }
-
-    /* ── Mobile footer ──────────────────────────────────────────── */
-    .mobile-footer {
+    .project-card.is-filtered-out {
       display: none;
-      text-align: center;
-      padding: 32px 0 16px;
-      border-top: 1px solid var(--glass-border);
+    }
+
+    .project-card {
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-xl);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      border: 1px solid transparent;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        border-color var(--md-spring-fast-effects),
+        border-radius var(--md-spring-default-spatial),
+        transform var(--md-spring-default-spatial);
+    }
+
+    .project-card:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-outline-variant);
+      border-radius: 36px;
+      transform: translateY(-4px);
+    }
+
+    .project-card:active {
+      border-radius: 20px;
+      transform: scale(0.98);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .shape-badge {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--md-spring-default-spatial);
+    }
+
+    .project-card:hover .shape-badge {
+      transform: rotate(-10deg) scale(1.08);
+    }
+
+    .shape-badge .shape-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .shape-badge .m3-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 28px;
+    }
+
+    .shape-badge.role-primary { color: var(--md-sys-color-on-primary-container); }
+    .shape-badge.role-primary .shape-bg { fill: var(--md-sys-color-primary-container); }
+
+    .shape-badge.role-tertiary { color: var(--md-sys-color-on-tertiary-container); }
+    .shape-badge.role-tertiary .shape-bg { fill: var(--md-sys-color-tertiary-container); }
+
+    .shape-badge.role-secondary { color: var(--md-sys-color-on-secondary-container); }
+    .shape-badge.role-secondary .shape-bg { fill: var(--md-sys-color-secondary-container); }
+
+    .card-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--md-sys-shape-full);
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        color var(--md-spring-fast-effects),
+        border-radius var(--md-spring-fast-spatial),
+        transform var(--md-spring-fast-spatial);
+    }
+
+    .card-arrow .m3-icon {
+      font-size: 24px;
+    }
+
+    .project-card:hover .card-arrow {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      transform: translate(2px, -2px);
+    }
+
+    .project-kicker {
+      font-family: var(--md-font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--md-sys-color-primary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .project-name {
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variation-settings: 'opsz' 24, 'wdth' 102, 'wght' 650;
+      color: var(--md-sys-color-on-surface);
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .m3-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: var(--md-sys-shape-sm);
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 12px;
+      font-weight: 500;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        color var(--md-spring-fast-effects);
+    }
+
+    .project-card:hover .m3-chip {
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    /* ── Areas of Craft Bento ───────────────────────────────────── */
+    .craft-section {
       margin-top: 48px;
-    }
-    .mobile-footer-links {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-      margin-bottom: 14px;
+      scroll-margin-top: 84px;
     }
 
-    /* ── Mobile bottom tab bar ──────────────────────────────────── */
-    .mob-nav {
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .craft-card {
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-xl-inc);
+      padding: clamp(24px, 3vw, 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border: 1px solid transparent;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        border-color var(--md-spring-fast-effects),
+        border-radius var(--md-spring-default-spatial),
+        transform var(--md-spring-default-spatial);
+    }
+
+    .craft-card:hover {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-outline-variant);
+      border-radius: 36px;
+      transform: translateY(-3px);
+    }
+
+    .craft-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--md-sys-shape-lg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+      transition:
+        background-color var(--md-spring-default-effects),
+        color var(--md-spring-default-effects),
+        transform var(--md-spring-default-spatial);
+    }
+
+    .craft-card:hover .craft-icon {
+      transform: scale(1.06) rotate(-6deg);
+    }
+
+    .craft-icon.role-primary {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .craft-icon.role-tertiary {
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .craft-icon.role-secondary {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .craft-title {
+      font-size: 20px;
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      font-variation-settings: 'opsz' 24, 'wdth' 102, 'wght' 650;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .craft-desc {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ── About & Focus Bento (12-col full width) ────────────────── */
+    .about-bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+      scroll-margin-top: 84px;
+    }
+
+    .about-card,
+    .focus-card {
+      grid-column: span 6;
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-xl-inc);
+      padding: clamp(24px, 3.2vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: background-color var(--md-spring-default-effects);
+    }
+
+    .card-headline {
+      font-size: clamp(24px, 2.4vw, 30px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variation-settings: 'opsz' 32, 'wdth' 102, 'wght' 680;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .about-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 62ch;
+    }
+
+    .about-prose p {
+      font-size: 16px;
+      line-height: 1.68;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .about-prose strong {
+      color: var(--md-sys-color-on-surface);
+      font-weight: 600;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .skill-tile {
+      background-color: var(--md-sys-color-surface-container-high);
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        border-radius var(--md-spring-std-fast-spatial),
+        transform var(--md-spring-std-fast-spatial);
+    }
+
+    .skill-tile:hover {
+      background-color: var(--md-sys-color-surface-container-highest);
+      border-radius: var(--md-sys-shape-xl);
+      transform: translateY(-2px);
+    }
+
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--md-sys-shape-md);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 22px;
+      transition:
+        background-color var(--md-spring-default-effects),
+        color var(--md-spring-default-effects);
+    }
+
+    .skill-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.3;
+    }
+
+    .skill-level {
+      font-size: 12.5px;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* ── Footer Container ───────────────────────────────────────── */
+    .site-footer {
+      margin: 48px 0 32px;
+      padding: 20px 28px;
+      border-radius: var(--md-sys-shape-xl);
+      background-color: var(--md-sys-color-surface-container);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background-color var(--md-spring-default-effects);
+    }
+
+    .footer-copy {
+      font-size: 13.5px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* ── Custom M3E Wavy Scroll Indicator ───────────────────────── */
+    .m3e-scrollbar {
+      position: fixed;
+      top: 20px;
+      bottom: 20px;
+      right: 8px;
+      width: 22px;
+      z-index: 35;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      opacity: 1;
+      border-radius: var(--md-sys-shape-full);
+      transition: opacity var(--md-spring-default-effects);
+    }
+
+    .m3e-scrollbar:focus-visible {
+      outline: 2px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
+    }
+
+    .m3e-scrollbar.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .m3e-scrollbar.is-dragging {
+      cursor: grabbing;
+    }
+
+    #m3e-scroll-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    #m3e-scroll-track {
+      stroke: var(--md-sys-color-surface-container-highest);
+      stroke-width: 4;
+      stroke-linecap: round;
+      transition:
+        stroke var(--md-spring-default-effects),
+        opacity var(--md-spring-fast-effects);
+    }
+
+    #m3e-scroll-stop {
+      fill: var(--md-sys-color-primary);
+      transition:
+        fill var(--md-spring-default-effects),
+        opacity var(--md-spring-fast-effects);
+    }
+
+    #m3e-scroll-wave {
+      fill: none;
+      stroke: var(--md-sys-color-primary);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition:
+        stroke var(--md-spring-default-effects),
+        stroke-width var(--md-spring-fast-spatial);
+    }
+
+    .m3e-scrollbar:hover #m3e-scroll-wave,
+    .m3e-scrollbar.is-dragging #m3e-scroll-wave {
+      stroke-width: 5;
+    }
+
+    /* ── Compact Mobile Docked Navigation Bar (<= 768px) ────────── */
+    .mobile-nav {
       display: none;
-      position: fixed; bottom: 0; left: 0; right: 0;
-      z-index: 300;
-      padding: 8px 16px;
-      padding-bottom: calc(8px + env(safe-area-inset-bottom));
-      background: rgba(11,8,16,0.85);
-      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-      border-top: 1px solid var(--glass-border);
-      flex-direction: row; justify-content: space-around; align-items: stretch;
-    }
-    .mob-nav-item {
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      flex: 1; padding: 8px 4px; border-radius: 14px;
-      color: var(--text-muted); text-decoration: none;
-      transition: color .2s, background .2s;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .mob-nav-item:hover { text-decoration: none; }
-    .mob-nav-item:active { background: var(--glass-hover); }
-    .mob-nav-item.active { color: var(--violet); }
-    .mob-nav-icon { font-size: 22px; }
-    .mob-nav-label { font-size: 10.5px; font-weight: 600; letter-spacing: .02em; }
-
-    @media (max-width: 820px) {
-      .mob-nav { display: flex; }
-      .mobile-footer { display: block; }
-      /* extra bottom padding so content clears the tab bar */
-      .main { padding-bottom: calc(80px + env(safe-area-inset-bottom)) !important; }
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background-color: var(--md-sys-color-surface-container);
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+      justify-content: space-around;
+      align-items: stretch;
+      gap: 8px;
+      transition: background-color var(--md-spring-default-effects);
     }
 
-    /* ── Responsive ────────────────────────────────────────────── */
+    .mobile-nav-item {
+      flex: 1;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border-radius: var(--md-sys-shape-lg);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 12px;
+      font-weight: 500;
+      transition:
+        color var(--md-spring-fast-effects),
+        background-color var(--md-spring-fast-effects);
+    }
 
-    /* ── Tablet (≤1024px) ──────────────────────────────────────── */
+    .mobile-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 32px;
+      border-radius: var(--md-sys-shape-full);
+      transition:
+        background-color var(--md-spring-fast-effects),
+        color var(--md-spring-fast-effects),
+        transform var(--md-spring-fast-spatial);
+    }
+
+    .mobile-nav-pill .m3-icon {
+      font-size: 22px;
+    }
+
+    .mobile-nav-item.active {
+      color: var(--md-sys-color-on-surface);
+      font-weight: 600;
+    }
+
+    .mobile-nav-item.active .mobile-nav-pill {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    /* ── Responsive Breakpoints (§8.1) ──────────────────────────── */
+    @media (max-width: 1279px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 1024px) {
-      :root { --sidebar-w: 300px; }
-      .main { padding: 52px 36px 64px; }
-      .projects-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    /* ── Mobile landscape / small tablet (≤820px) ──────────────── */
-    @media (max-width: 820px) {
-      /* restore normal page scroll */
-      body { overflow: auto; overflow-x: hidden; height: auto; }
-      .split { flex-direction: column; height: auto; }
-
-      /* sidebar becomes a compact header */
-      .sidebar {
-        width: 100%; height: auto; position: static;
-        border-right: none; border-bottom: 1px solid var(--glass-border);
-        padding: 28px 24px 24px;
-        gap: 20px;
+      .hero-primary {
+        grid-column: span 12;
       }
-      .sidebar::after { display: none; }
 
-      /* avatar + theme toggle row */
-      .sb-top-row { align-items: center; }
-      .av-wrap { width: 72px; height: 72px; }
-      .av-inner { width: 72px; height: 72px; }
-
-      /* nav becomes a scrollable pill row */
-      .sb-nav {
-        flex-direction: row; flex-wrap: nowrap;
-        gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-        scrollbar-width: none; padding-bottom: 2px;
+      .hero-side {
+        grid-column: span 12;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .sb-nav::-webkit-scrollbar { display: none; }
-      .sb-nav-link { white-space: nowrap; flex-shrink: 0; }
 
-      /* tags wrap naturally */
-      .tag-row { gap: 6px; }
-
-      /* hide footer in sidebar — it's in the main content on mobile */
-      .sb-footer { display: none; }
-
-      /* main content */
-      .main { height: auto; overflow: visible; padding: 40px 24px 100px; }
-      .projects-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
-      .about-grid { grid-template-columns: 1fr; gap: 20px; }
+      .about-card,
+      .focus-card {
+        grid-column: span 12;
+      }
     }
 
-    /* ── Mobile portrait (≤560px) ──────────────────────────────── */
-    @media (max-width: 560px) {
-      .sidebar { padding: 24px 18px 20px; gap: 16px; }
-
-      /* avatar smaller */
-      .av-wrap { width: 62px; height: 62px; }
-      .av-inner { width: 62px; height: 62px; }
-
-      /* name size */
-      .sb-name { font-size: 22px; }
-      .sb-bio { font-size: 13px; }
-
-      /* single column projects */
-      .projects-grid { grid-template-columns: 1fr; gap: 12px; }
-      .project-card { padding: 22px 20px; }
-
-      /* skill grid 2-col stays fine */
-      .skill-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .skill-item { padding: 14px 14px; }
-
-      .main { padding: 32px 16px 100px; }
-      .section-title { font-size: 26px; }
-
-      /* bigger touch targets on nav */
-      .sb-nav-link { padding: 10px 16px; font-size: 14px; }
-
-      /* tags slightly smaller */
-      .tag { font-size: 11px; padding: 4px 10px; }
+    @media (max-width: 960px) {
+      .craft-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* ── Very small (≤380px) ───────────────────────────────────── */
-    @media (max-width: 380px) {
-      .skill-grid { grid-template-columns: 1fr; }
-      .sb-name { font-size: 20px; }
+    @media (max-width: 768px) {
+      .top-bar {
+        position: static;
+        margin-top: 20px;
+        pointer-events: auto;
+      }
+
+      .top-bar .nav-pill {
+        display: none;
+      }
+
+      .mobile-nav {
+        display: flex;
+      }
+
+      .page-shell {
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      }
+
+      .hero-side {
+        grid-template-columns: 1fr;
+      }
+
+      .site-footer {
+        margin-top: 32px;
+        margin-bottom: 16px;
+        padding: 20px;
+      }
+
+      .m3e-scrollbar {
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        width: auto;
+        height: 16px;
+        border-radius: 0;
+        background-color: var(--md-sys-color-surface);
+        transition:
+          opacity var(--md-spring-default-effects),
+          background-color var(--md-spring-default-effects);
+      }
+
+      #m3e-scroll-wave,
+      #m3e-scroll-track {
+        stroke-width: 3.2;
+      }
+
+      .m3e-scrollbar:hover #m3e-scroll-wave,
+      .m3e-scrollbar.is-dragging #m3e-scroll-wave {
+        stroke-width: 3.8;
+      }
     }
 
-    /* ── Disable heavy hover effects on touch devices ───────────── */
+    @media (max-width: 639px) {
+      .hero-bento {
+        margin-top: 16px;
+        gap: 12px;
+      }
+
+      .hero-primary {
+        padding: 24px 20px;
+        gap: 22px;
+        border-radius: var(--md-sys-shape-xl);
+      }
+
+      .hero-display {
+        font-size: clamp(32px, 9.5vw, 42px);
+        margin-top: 16px;
+      }
+
+      .hero-body {
+        font-size: 15px;
+        margin-top: 14px;
+      }
+
+      .hero-primary .btn-group,
+      .site-footer .btn-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+      }
+
+      .btn-group .m3-btn {
+        width: 100%;
+        padding: 0 14px;
+        border-radius: 24px;
+      }
+
+      .avatar-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 18px 20px;
+        gap: 16px;
+        border-radius: var(--md-sys-shape-xl);
+      }
+
+      .avatar-scallop-wrap,
+      .avatar-scallop {
+        width: 88px;
+        height: 88px;
+        flex-shrink: 0;
+      }
+
+      .metrics-card {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 18px 14px;
+        gap: 8px;
+      }
+
+      .metric-cell {
+        padding: 2px 6px;
+      }
+
+      .metric-num {
+        font-size: 22px;
+      }
+
+      .metric-label {
+        font-size: 10.5px;
+      }
+
+      .work-section,
+      .craft-section,
+      .about-bento {
+        margin-top: 32px;
+      }
+
+      .section-header {
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .work-controls {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .filter-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: 100%;
+        width: 100%;
+        padding: 4px 2px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .filter-chips::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-chip {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+
+      .projects-grid,
+      .craft-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .project-card {
+        padding: 20px;
+        gap: 18px;
+      }
+
+      .shape-badge {
+        width: 54px;
+        height: 54px;
+      }
+
+      .shape-badge .m3-icon {
+        font-size: 24px;
+      }
+
+      .card-arrow {
+        width: 44px;
+        height: 44px;
+      }
+
+      .card-arrow .m3-icon {
+        font-size: 22px;
+      }
+
+      .about-card,
+      .focus-card,
+      .craft-card {
+        padding: 22px 20px;
+        border-radius: var(--md-sys-shape-xl);
+        gap: 16px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .skill-tile {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px;
+        border-radius: 18px;
+      }
+    }
+
+    @media (max-width: 359px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (hover: none) {
-      .project-card:hover {
+      .project-card:hover,
+      .craft-card:hover,
+      .skill-tile:hover,
+      .m3-btn.filled:hover {
         transform: none;
-        border-color: var(--glass-border);
-        background: var(--glass-bg);
-        box-shadow: none;
       }
-      .project-card:hover .project-icon { transform: none; }
-      .skill-item:hover { transform: none; }
-      .tag:hover { border-color: rgba(168,85,247,.28); color: var(--text-muted); background: rgba(168,85,247,.08); }
 
-      /* use :active instead for touch feedback */
-      .project-card:active {
-        transform: scale(.98);
-        border-color: rgba(168,85,247,.38);
-        background: rgba(255,255,255,.065);
-        transition: transform .1s, border-color .1s;
+      .avatar-card:hover .avatar-scallop-wrap,
+      .brand-pill:hover .brand-mark,
+      .project-card:hover .shape-badge,
+      .craft-card:hover .craft-icon {
+        transform: none;
       }
-      .sb-nav-link:active { background: var(--glass-hover); }
-      .sb-footer-link:active { background: rgba(168,85,247,.1); }
     }
 
+    /* ── Reduced Motion (§9) ────────────────────────────────────── */
     @media (prefers-reduced-motion: reduce) {
-      .av-ring, .av-ring2, .star, .blob, .reveal { animation: none; transition: none; opacity: 1; transform: none; }
+      html {
+        scroll-behavior: auto;
+      }
+
+      #snow-layer,
+      .card-snow-pile {
+        display: none;
+      }
+
+      .blob {
+        animation: none;
+      }
+
+      .star {
+        animation: none;
+        opacity: var(--op, 0.45);
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
-<body>
+<body id="top">
 
-  <!-- Background -->
+  <!-- Clip-path definition & inline Material Rounded SVG icon sprite -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="m3-scallop-clip" clipPathUnits="objectBoundingBox">
+        <path d="M0.935 0.5 Q1.0361 0.6436 0.8767 0.7175 Q0.8924 0.8924 0.7175 0.8767 Q0.6436 1.0361 0.5 0.935 Q0.3564 1.0361 0.2825 0.8767 Q0.1076 0.8924 0.1233 0.7175 Q-0.0361 0.6436 0.065 0.5 Q-0.0361 0.3564 0.1233 0.2825 Q0.1076 0.1076 0.2825 0.1233 Q0.3564 -0.0361 0.5 0.065 Q0.6436 -0.0361 0.7175 0.1233 Q0.8924 0.1076 0.8767 0.2825 Q1.0361 0.3564 0.935 0.5 Z" />
+      </clipPath>
+    </defs>
+
+    <symbol id="ic-spark" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 2.5C12.7 7.6 16.4 11.3 21.5 12C16.4 12.7 12.7 16.4 12 21.5C11.3 16.4 7.6 12.7 2.5 12C7.6 11.3 11.3 7.6 12 2.5Z" />
+    </symbol>
+    <symbol id="ic-grid" viewBox="0 0 24 24">
+      <rect x="2.5" y="2.5" width="8" height="8" rx="2.2" />
+      <rect x="13.5" y="2.5" width="8" height="8" rx="2.2" />
+      <rect x="2.5" y="13.5" width="8" height="8" rx="2.2" />
+      <rect x="13.5" y="13.5" width="8" height="8" rx="2.2" />
+    </symbol>
+    <symbol id="ic-person" viewBox="0 0 24 24">
+      <circle cx="12" cy="7.5" r="3.8" />
+      <path d="M4.2 20C4.2 16.2 7.6 13.8 12 13.8C16.4 13.8 19.8 16.2 19.8 20" />
+    </symbol>
+    <symbol id="ic-article" viewBox="0 0 24 24">
+      <rect x="3.5" y="2.5" width="17" height="19" rx="3" />
+      <line x1="7.5" y1="8" x2="16.5" y2="8" />
+      <line x1="7.5" y1="12" x2="16.5" y2="12" />
+      <line x1="7.5" y1="16" x2="13" y2="16" />
+    </symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24">
+      <path d="M12 21.5C12 21.5 18.5 15.2 18.5 9.8A6.5 6.5 0 1 0 5.5 9.8C5.5 15.2 12 21.5 12 21.5Z" />
+      <circle cx="12" cy="9.8" r="2.4" />
+    </symbol>
+    <symbol id="ic-arrow-out" viewBox="0 0 24 24">
+      <line x1="5.5" y1="18.5" x2="18.5" y2="5.5" />
+      <polyline points="8.5 5.5 18.5 5.5 18.5 15.5" />
+    </symbol>
+    <symbol id="ic-palette" viewBox="0 0 24 24">
+      <path d="M12 2.5A9.5 9.5 0 0 0 2.5 12A9.5 9.5 0 0 0 12 21.5C13.5 21.5 14.3 20.5 14.3 19.3C14.3 18.7 14.1 18.2 13.7 17.8C13.4 17.4 13.2 16.9 13.2 16.3C13.2 15.2 14.1 14.3 15.2 14.3H17.5A4 4 0 0 0 21.5 10.3C21.5 5.9 17.2 2.5 12 2.5Z" />
+      <circle cx="7.5" cy="11" r="1.25" fill="currentColor" stroke="none" />
+      <circle cx="10.2" cy="7.2" r="1.25" fill="currentColor" stroke="none" />
+      <circle cx="15.2" cy="7.6" r="1.25" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="ic-school" viewBox="0 0 24 24">
+      <path d="M1.8 9.2L12 4.2L22.2 9.2L12 14.2L1.8 9.2Z" />
+      <path d="M6 11.4V16.4C6 18.3 8.7 19.8 12 19.8C15.3 19.8 18 18.3 18 16.4V11.4" />
+      <line x1="21" y1="9.8" x2="21" y2="16.5" />
+    </symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24">
+      <rect x="5.5" y="2" width="13" height="20" rx="2.8" />
+      <line x1="10" y1="18" x2="14" y2="18" />
+    </symbol>
+    <symbol id="ic-bot" viewBox="0 0 24 24">
+      <line x1="12" y1="2.5" x2="12" y2="5.5" />
+      <rect x="3.5" y="5.5" width="17" height="14.5" rx="4" />
+      <circle cx="9" cy="11.8" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="11.8" r="1.4" fill="currentColor" stroke="none" />
+      <line x1="9" y1="16" x2="15" y2="16" />
+    </symbol>
+    <symbol id="ic-wallpaper" viewBox="0 0 24 24">
+      <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+      <circle cx="8.5" cy="9" r="1.6" fill="currentColor" stroke="none" />
+      <path d="M3.5 17.5L9.5 11.8L13.8 15.8L16.5 13L20.5 17" />
+    </symbol>
+    <symbol id="ic-gamepad" viewBox="0 0 24 24">
+      <rect x="2" y="5.5" width="20" height="13" rx="6.5" />
+      <line x1="6" y1="12" x2="10.5" y2="12" />
+      <line x1="8.25" y1="9.75" x2="8.25" y2="14.25" />
+      <circle cx="15.2" cy="10.6" r="1.25" fill="currentColor" stroke="none" />
+      <circle cx="17.8" cy="13.4" r="1.25" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="ic-tune" viewBox="0 0 24 24">
+      <line x1="2.5" y1="6.5" x2="21.5" y2="6.5" />
+      <circle cx="8.5" cy="6.5" r="2.3" fill="currentColor" stroke="none" />
+      <line x1="2.5" y1="12" x2="21.5" y2="12" />
+      <circle cx="15.5" cy="12" r="2.3" fill="currentColor" stroke="none" />
+      <line x1="2.5" y1="17.5" x2="21.5" y2="17.5" />
+      <circle cx="10" cy="17.5" r="2.3" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="ic-code" viewBox="0 0 24 24">
+      <polyline points="8 7 2.5 12 8 17" />
+      <polyline points="16 7 21.5 12 16 17" />
+      <line x1="14" y1="5.5" x2="10" y2="18.5" />
+    </symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24">
+      <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+      <polyline points="6.8 9.5 10.2 12.2 6.8 15" />
+      <line x1="12.5" y1="15" x2="17.2" y2="15" />
+    </symbol>
+    <symbol id="ic-widgets" viewBox="0 0 24 24">
+      <rect x="2.5" y="2.5" width="8.5" height="11" rx="2.2" />
+      <rect x="13" y="2.5" width="8.5" height="6.5" rx="2.2" />
+      <rect x="2.5" y="15.5" width="8.5" height="6" rx="2.2" />
+      <rect x="13" y="11" width="8.5" height="10.5" rx="2.2" />
+    </symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" />
+      <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+      <line x1="2.8" y1="12" x2="21.2" y2="12" />
+    </symbol>
+    <symbol id="ic-git" viewBox="0 0 24 24">
+      <circle cx="6.5" cy="5.5" r="2.2" />
+      <circle cx="6.5" cy="18.5" r="2.2" />
+      <circle cx="17.5" cy="8" r="2.2" />
+      <line x1="6.5" y1="7.8" x2="6.5" y2="16.2" />
+      <path d="M17.5 10.2C17.5 13.5 6.5 13.5 6.5 16.2" />
+    </symbol>
+    <symbol id="ic-bolt" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M13.2 2.5L5 13H11.5L10.3 21.5L19 11H12.5L13.2 2.5Z" />
+    </symbol>
+  </svg>
+
+  <!-- Drifting Blobs & Starry Background -->
   <div id="bg" aria-hidden="true">
-    <div class="blob blob-a"></div>
-    <div class="blob blob-b"></div>
-    <div class="blob blob-c"></div>
-    <div class="blob blob-d"></div>
+    <div class="blob-wrap"><div class="blob blob-a"></div></div>
+    <div class="blob-wrap"><div class="blob blob-b"></div></div>
+    <div class="blob-wrap"><div class="blob blob-c"></div></div>
+    <div class="blob-wrap"><div class="blob blob-d"></div></div>
+    <div id="stars-layer"></div>
   </div>
-  <!-- Cursor glow -->
-  <div id="cursor-glow" aria-hidden="true"></div>
 
-  <div class="split">
+  <div class="page-shell">
 
-    <!-- ══════════════════════════════════════════════════════════
-         LEFT SIDEBAR
-    ══════════════════════════════════════════════════════════════ -->
-    <aside class="sidebar">
+    <!-- Sticky Expressive Top App Bar (Elevation 0) -->
+    <header class="top-bar">
+      <a class="brand-pill" href="#top">
+        <span class="brand-mark"><svg class="m3-icon fill" aria-hidden="true"><use href="#ic-spark"></use></svg></span>
+        <span>WollyDev24</span>
+      </a>
 
-      <!-- top row: avatar -->
-      <div class="sb-top-row">
-        <div class="av-wrap">
-          <div class="av-inner" style="overflow:hidden; padding:0;">
-            <img src="https://github.com/wollydev24.png" alt="WollyDev24" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
-          </div>
-        </div>
-      </div>
-
-      <!-- identity -->
-      <div>
-        <p class="sb-eyebrow">Based in Germany &#127465;&#127466;</p>
-        <h1 class="sb-name" style="margin-top:8px;">
-          Hey, I&rsquo;m<br>
-          <span class="grad">WollyDev24</span> &#128075;
-        </h1>
-        <p class="sb-bio" style="margin-top:14px;">
-          <strong>Kustom Creator</strong>, <strong>App Developer</strong>
-          &amp; <strong>UI/UX Designer</strong> &mdash; building modern,
-          expressive projects I&rsquo;m proud of.
-        </p>
-      </div>
-
-      <!-- skill tags -->
-      <div class="tag-row">
-        <span class="tag">Kustom Design</span>
-        <span class="tag">Material You</span>
-        <span class="tag">UI / UX</span>
-        <span class="tag">Web Dev</span>
-        <span class="tag">Python</span>
-        <span class="tag">Discord Bots</span>
-        <span class="tag">Open Source</span>
-      </div>
-
-      <!-- nav -->
-      <nav class="sb-nav" aria-label="Page sections">
-        <a class="sb-nav-link active" href="#work">
-          <span class="msr filled">&#xE8F4;</span> Work
+      <nav class="nav-pill" aria-label="Primary navigation">
+        <a class="nav-item" href="#work" data-nav="work">
+          <svg class="m3-icon" aria-hidden="true"><use href="#ic-grid"></use></svg>
+          <span>Work</span>
         </a>
-        <a class="sb-nav-link" href="#about">
-          <span class="msr filled">&#xE88E;</span> About
+        <a class="nav-item" href="#craft" data-nav="craft">
+          <svg class="m3-icon fill" aria-hidden="true"><use href="#ic-spark"></use></svg>
+          <span>Craft</span>
         </a>
-        <a class="sb-nav-link" href="blog">
-          <span class="msr filled">&#xE873;</span> Blog
+        <a class="nav-item" href="#about" data-nav="about">
+          <svg class="m3-icon" aria-hidden="true"><use href="#ic-person"></use></svg>
+          <span>About</span>
+        </a>
+        <a class="nav-item" href="blog">
+          <svg class="m3-icon" aria-hidden="true"><use href="#ic-article"></use></svg>
+          <span>Blog</span>
         </a>
       </nav>
+    </header>
 
+    <main>
+      <!-- Full-Width Hero Bento -->
+      <section class="hero-bento" aria-label="Introduction">
+        <div class="hero-primary">
+          <div>
+            <span class="eyebrow-pill">
+              <svg class="m3-icon" aria-hidden="true"><use href="#ic-pin"></use></svg>
+              <span>Based in Germany</span>
+            </span>
 
-      <!-- footer -->
-      <div class="sb-footer">
-        <div class="sb-footer-links">
-          <a class="sb-footer-link" href="https://github.com/wollydev24" target="_blank" rel="noopener">GitHub</a>
-          <a class="sb-footer-link" href="https://wolly.is-a.dev/404" target="_blank" rel="noopener">Telegram</a>
-          <a class="sb-footer-link" href="startpage">Startpage</a>
+            <h1 class="hero-display">
+              Hey, I&rsquo;m <span class="accent-name">WollyDev24</span>.
+            </h1>
+
+            <p class="hero-body">
+              <strong>Kustom Creator</strong>, <strong>App Developer</strong> &amp; <strong>UI/UX Designer</strong>
+              &mdash; building modern, expressive widgets, Android apps, and open-source tools I&rsquo;m proud of.
+            </p>
+          </div>
+
+          <div class="btn-group">
+            <a class="m3-btn filled" href="#work">
+              <svg class="m3-icon" aria-hidden="true"><use href="#ic-grid"></use></svg>
+              <span>Explore Work</span>
+            </a>
+            <a class="m3-btn tonal" href="https://github.com/wollydev24" target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <svg class="m3-icon" aria-hidden="true"><use href="#ic-arrow-out"></use></svg>
+            </a>
+            <a class="m3-btn tonal" href="blog">
+              <span>Blog</span>
+            </a>
+            <a class="m3-btn tonal" href="startpage">
+              <span>Startpage</span>
+            </a>
+          </div>
         </div>
-        <p class="sb-copy">&copy; 2026 WollyDev24</p>
-      </div>
 
-    </aside>
+        <div class="hero-side">
+          <div class="avatar-card">
+            <div class="avatar-scallop-wrap">
+              <img class="avatar-scallop" id="gh-avatar" src="https://avatars.githubusercontent.com/wollydev24?s=256" crossorigin="anonymous" alt="WollyDev24" width="140" height="140" />
+            </div>
+            <div class="avatar-caption">
+              <span class="avatar-title">Material You Expressive</span>
+              <span class="avatar-sub" id="avatar-theme-note">@wollydev24 &middot; designer &amp; dev</span>
+            </div>
+          </div>
 
-    <!-- ══════════════════════════════════════════════════════════
-         RIGHT — scrollable content
-    ══════════════════════════════════════════════════════════════ -->
-    <main class="main" id="main-scroll">
+          <div class="metrics-card" aria-label="Highlights">
+            <div class="metric-cell">
+              <span class="metric-num">08</span>
+              <span class="metric-label">Featured Projects</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-num">DE</span>
+              <span class="metric-label">Based in Germany</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-num">OSS</span>
+              <span class="metric-label">Open Source</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <!-- Work -->
-      <section id="work" class="section">
-        <div class="reveal">
-          <span class="section-label">Featured Work</span>
-          <h2 class="section-title">Things I&rsquo;ve built</h2>
-          <p class="section-desc">A handful of projects I care about &mdash; widgets, apps and open source bots.</p>
+      <!-- Full-Width Selected Work -->
+      <section id="work" class="work-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Things I&rsquo;ve built</h2>
+            <p class="section-sub">Android apps, KWGT packs, mainline Linux ports, root modules, and open-source tools.</p>
+          </div>
+          <div class="work-controls">
+            <div class="filter-chips" id="work-filters" role="group" aria-label="Filter projects">
+              <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-chip" type="button" data-filter="android" aria-pressed="false">Android</button>
+              <button class="filter-chip" type="button" data-filter="modding" aria-pressed="false">Linux &amp; Modding</button>
+              <button class="filter-chip" type="button" data-filter="tools" aria-pressed="false">Bots &amp; Tools</button>
+            </div>
+            <span class="count-badge" id="work-count">8 projects</span>
+          </div>
         </div>
 
         <div class="projects-grid">
-
-          <a class="project-card reveal" href="https://github.com/wollydev24/YouShade" target="_blank" rel="noopener">
-            <div>
-              <p class="project-num">01 &mdash; KWGT Widget Pack</p>
-              <div class="project-icon icon-v">
-                <span class="msr filled" style="color:#c084fc;">&#xE40A;</span>
+          <a class="project-card" data-cat="android" href="https://github.com/WollyDev24/YouShade" target="_blank" rel="noopener">
+            <div class="project-top">
+              <div class="shape-badge role-primary" aria-hidden="true">
+                <svg class="shape-bg" viewBox="0 0 100 100">
+                  <path d="M93.5 50 Q103.61 64.36 87.67 71.75 Q89.24 89.24 71.75 87.67 Q64.36 103.61 50 93.5 Q35.64 103.61 28.25 87.67 Q10.76 89.24 12.33 71.75 Q-3.61 64.36 6.5 50 Q-3.61 35.64 12.33 28.25 Q10.76 10.76 28.25 12.33 Q35.64 -3.61 50 6.5 Q64.36 -3.61 71.75 12.33 Q89.24 10.76 87.67 28.25 Q103.61 35.64 93.5 50 Z" />
+                </svg>
+                <svg class="m3-icon"><use href="#ic-palette"></use></svg>
               </div>
-              <p class="project-name">YouShade Expressive</p>
-              <p class="project-desc">A KWGT widget pack inspired by Material You &mdash; dynamic, colourful and deeply customisable for any home screen.</p>
+              <span class="card-arrow" aria-hidden="true"><svg class="m3-icon"><use href="#ic-arrow-out"></use></svg></span>
             </div>
-            <div class="project-footer">
-              <div class="project-tags">
-                <span class="project-tag">KWGT</span>
-                <span class="project-tag">Android</span>
-              </div>
-              <div class="project-arrow">
-                <span class="msr" style="font-size:16px;">&#xEA5C;</span>
-              </div>
+
+            <div>
+              <p class="project-kicker">01 &middot; KWGT Widget Pack</p>
+              <h3 class="project-name">YouShade Expressive</h3>
+              <p class="project-desc">A KWGT widget pack inspired by Material 3 Expressive &mdash; dynamic, colourful, and deeply customisable for any home screen.</p>
+            </div>
+
+            <div class="chips-row">
+              <span class="m3-chip">KWGT</span>
+              <span class="m3-chip">Material 3</span>
+              <span class="m3-chip">Android</span>
             </div>
           </a>
 
-          <a class="project-card reveal" href="astra" style="transition-delay:.07s;">
-            <div>
-              <p class="project-num">02 &mdash; Android App</p>
-              <div class="project-icon icon-p">
-                <span class="msr filled" style="color:#f472b6;">&#xE80C;</span>
+          <a class="project-card" data-cat="android" href="astra">
+            <div class="project-top">
+              <div class="shape-badge role-tertiary" aria-hidden="true">
+                <svg class="shape-bg" viewBox="0 0 100 100">
+                  <path d="M88 50 C114 76 76 114 50 88 C24 114 -14 76 12 50 C-14 24 24 -14 50 12 C76 -14 114 24 88 50 Z" />
+                </svg>
+                <svg class="m3-icon"><use href="#ic-school"></use></svg>
               </div>
-              <p class="project-name">Astra</p>
-              <p class="project-desc">A Material You Expressive alternative client for DSBmobile, rebuilt with a modern and clean interface.</p>
+              <span class="card-arrow" aria-hidden="true"><svg class="m3-icon"><use href="#ic-arrow-out"></use></svg></span>
             </div>
-            <div class="project-footer">
-              <div class="project-tags">
-                <span class="project-tag">Android</span>
-                <span class="project-tag">Material You</span>
-              </div>
-              <div class="project-arrow">
-                <span class="msr" style="font-size:16px;">&#xEA5C;</span>
-              </div>
+
+            <div>
+              <p class="project-kicker">02 &middot; Android App</p>
+              <h3 class="project-name">Astra</h3>
+              <p class="project-desc">A native Material 3 Expressive replacement for DSBmobile, rebuilt with dynamic color, widgets, and a modern interface.</p>
+            </div>
+
+            <div class="chips-row">
+              <span class="m3-chip">Kotlin</span>
+              <span class="m3-chip">Android</span>
+              <span class="m3-chip">Material You</span>
             </div>
           </a>
 
-          <a class="project-card reveal" href="https://github.com/wollydev24/DSBwatch" target="_blank" rel="noopener" style="transition-delay:.13s;">
-            <div>
-              <p class="project-num">03 &mdash; Wear OS App</p>
-              <div class="project-icon icon-b">
-                <span class="msr filled" style="color:#818cf8;">&#xEA42;</span>
+          <a class="project-card" data-cat="modding" href="ztos/">
+            <div class="project-top">
+              <div class="shape-badge role-secondary" aria-hidden="true">
+                <svg class="shape-bg" viewBox="0 0 100 100">
+                  <path d="M50 2 C72 2 98 28 98 50 C98 72 72 98 50 98 C28 98 2 72 2 50 C2 28 28 2 50 2 Z" />
+                </svg>
+                <svg class="m3-icon"><use href="#ic-phone"></use></svg>
               </div>
-              <p class="project-name">DSBwatch</p>
-              <p class="project-desc">DSBmobile brought to your wrist. A modern Wear OS companion with a clean, watch-native UI.</p>
+              <span class="card-arrow" aria-hidden="true"><svg class="m3-icon"><use href="#ic-arrow-out"></use></svg></span>
             </div>
-            <div class="project-footer">
-              <div class="project-tags">
-                <span class="project-tag">Wear OS</span>
-                <span class="project-tag">Android</span>
-              </div>
-              <div class="project-arrow">
-                <span class="msr" style="font-size:16px;">&#xEA5C;</span>
-              </div>
+
+            <div>
+              <p class="project-kicker">03 &middot; Mobile Linux OS</p>
+              <h3 class="project-name">ztOS Port</h3>
+              <p class="project-desc">Windows Phone 8.1-style Arch Linux ARM phone OS ported to the Samsung Galaxy S8 (dreamlte) with mainline Linux and the ztMETRO shell.</p>
+            </div>
+
+            <div class="chips-row">
+              <span class="m3-chip">Linux</span>
+              <span class="m3-chip">C</span>
+              <span class="m3-chip">Galaxy S8</span>
             </div>
           </a>
 
-          <a class="project-card reveal" href="sharky" style="transition-delay:.19s;">
-            <div>
-              <p class="project-num">04 &mdash; Discord Bot</p>
-              <div class="project-icon icon-c">
-                <span class="msr filled" style="color:#2dd4bf;">&#xEB7C;</span>
+          <a class="project-card" data-cat="tools" href="https://github.com/WollyDev24/YouShadeBot" target="_blank" rel="noopener">
+            <div class="project-top">
+              <div class="shape-badge role-primary" aria-hidden="true">
+                <svg class="shape-bg" viewBox="0 0 100 100">
+                  <path d="M14 96 C6 96 4 91 4 82 L4 50 C4 18 22 2 50 2 C78 2 96 18 96 50 L96 82 C96 91 94 96 86 96 Z" />
+                </svg>
+                <svg class="m3-icon"><use href="#ic-bot"></use></svg>
               </div>
-              <p class="project-name">Sharky</p>
-              <p class="project-desc">An open source Discord bot written in Python. Modular, fast, and easy to self-host.</p>
+              <span class="card-arrow" aria-hidden="true"><svg class="m3-icon"><use href="#ic-arrow-out"></use></svg></span>
             </div>
-            <div class="project-footer">
-              <div class="project-tags">
-                <span class="project-tag">Python</span>
-                <span class="project-tag">Discord</span>
-              </div>
-              <div class="project-arrow">
-                <span class="msr" style="font-size:16px;">&#xEA5C;</span>
-              </div>
+
+            <div>
+              <p class="project-kicker">04 &middot; Discord Bot</p>
+              <h3 class="project-name">Monolith Bot</h3>
+              <p class="project-desc">All-in-one Discord server management bot with a web dashboard &mdash; automod, tickets, reaction roles, and moderation.</p>
+            </div>
+
+            <div class="chips-row">
+              <span class="m3-chip">Node.js</span>
+              <span class="m3-chip">discord.js</span>
+              <span class="m3-chip">SQLite</span>
             </div>
           </a>
 
+          <a class="project-card" data-cat="android" href="https://github.com/WollyDev24/Nova" target="_blank" rel="noopener">
+            <div class="project-top">
+              <div class="shape-badge role-tertiary" aria-hidden="true">
+                <svg class="shape-bg" viewBox="0 0 100 100">
+                  <path d="M88 50 C114 76 76 114 50 88 C24 114 -14 76 12 50 C-14 24 24 -14 50 12 C76 -14 114 24 88 50 Z" />
+                </svg>
+                <svg class="m3-icon"><use href="#ic-wallpaper"></use></svg>
+              </div>
+              <span class="card-arrow" aria-hidden="true"><svg class="m3-icon"><use href="#ic-arrow-out"></use></svg></span>
+            </div>
+
+            <div>
+              <p class="project-kicker">05 &middot; Android App</p>
+              <h3 class="project-name">Nova</h3>
+              <p class="project-desc">Bring OEM live wallpapers from flagship devices to any Android phone with a clean, lightweight app.</p>
+            </div>
+
+            <div class="chips-row">
+              <span class="m3-chip">Kotlin</span>
+              <span class="m3-chip">Android</span>
+              <span class="m3-chip">Wallpapers</span>
+            </div>
+          </a>
+
+          <a class="project-card" data-cat="tools" href="https://github.com/WollyDev24/MechArenaRPC" target="_blank" rel="noopener">
+            <div class="project-top">
+              <div class="shape-badge role-secondary" aria-hidden="true">
+                <svg class="shape-bg" viewBox="0 0 100 100">
+                  <path d="M14 96 C6 96 4 91 4 82 L4 50 C4 18 22 2 50 2 C78 2 96 18 96 50 L96 82 C96 91 94 96 86 96 Z" />
+                </svg>
+                <svg class="m3-icon"><use href="#ic-gamepad"></use></svg>
+              </div>
+              <span class="card-arrow" aria-hidden="true"><svg class="m3-icon"><use href="#ic-arrow-out"></use></svg></span>
+            </div>
+
+            <div>
+              <p class="project-kicker">06 &middot; Linux Utility</p>
+              <h3 class="project-name">MechArenaRPC</h3>
+              <p class="project-desc">Brings back Discord Rich Presence for Mech Arena on Linux with extra features while running through Proton or Wine.</p>
+            </div>
+
+            <div class="chips-row">
+              <span class="m3-chip">Python</span>
+              <span class="m3-chip">Linux</span>
+              <span class="m3-chip">Proton</span>
+            </div>
+          </a>
+
+          <a class="project-card" data-cat="modding" href="https://github.com/WollyDev24/Vertex" target="_blank" rel="noopener">
+            <div class="project-top">
+              <div class="shape-badge role-primary" aria-hidden="true">
+                <svg class="shape-bg" viewBox="0 0 100 100">
+                  <path d="M93.5 50 Q103.61 64.36 87.67 71.75 Q89.24 89.24 71.75 87.67 Q64.36 103.61 50 93.5 Q35.64 103.61 28.25 87.67 Q10.76 89.24 12.33 71.75 Q-3.61 64.36 6.5 50 Q-3.61 35.64 12.33 28.25 Q10.76 10.76 28.25 12.33 Q35.64 -3.61 50 6.5 Q64.36 -3.61 71.75 12.33 Q89.24 10.76 87.67 28.25 Q103.61 35.64 93.5 50 Z" />
+                </svg>
+                <svg class="m3-icon"><use href="#ic-tune"></use></svg>
+              </div>
+              <span class="card-arrow" aria-hidden="true"><svg class="m3-icon"><use href="#ic-arrow-out"></use></svg></span>
+            </div>
+
+            <div>
+              <p class="project-kicker">07 &middot; Root Module</p>
+              <h3 class="project-name">Vertex</h3>
+              <p class="project-desc">A KernelSU, Magisk, and APatch module built to tune and optimise Samsung devices for daily use.</p>
+            </div>
+
+            <div class="chips-row">
+              <span class="m3-chip">KernelSU</span>
+              <span class="m3-chip">Magisk</span>
+              <span class="m3-chip">Samsung</span>
+            </div>
+          </a>
+
+          <a class="project-card" data-cat="modding" href="https://github.com/WollyDev24/MemoryEnhanced" target="_blank" rel="noopener">
+            <div class="project-top">
+              <div class="shape-badge role-tertiary" aria-hidden="true">
+                <svg class="shape-bg" viewBox="0 0 100 100">
+                  <path d="M50 2 C72 2 98 28 98 50 C98 72 72 98 50 98 C28 98 2 72 2 50 C2 28 28 2 50 2 Z" />
+                </svg>
+                <svg class="m3-icon"><use href="#ic-code"></use></svg>
+              </div>
+              <span class="card-arrow" aria-hidden="true"><svg class="m3-icon"><use href="#ic-arrow-out"></use></svg></span>
+            </div>
+
+            <div>
+              <p class="project-kicker">08 &middot; App Patch</p>
+              <h3 class="project-name">MemoryEnhanced</h3>
+              <p class="project-desc">Samsung&rsquo;s Memory app patched in Smali to work with custom APIs and unlock additional features.</p>
+            </div>
+
+            <div class="chips-row">
+              <span class="m3-chip">Smali</span>
+              <span class="m3-chip">Samsung</span>
+              <span class="m3-chip">Patch</span>
+            </div>
+          </a>
         </div>
-
-
       </section>
 
-      <hr class="divider" />
-
-      <!-- About -->
-      <section id="about" class="section" style="margin-bottom:0;">
-        <div class="reveal">
-          <span class="section-label">About</span>
-          <h2 class="section-title">A bit about me</h2>
-          <p class="section-desc">Who I am, what I do, and what I&rsquo;m learning.</p>
+      <!-- Full-Width Areas of Craft -->
+      <section id="craft" class="craft-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Areas of craft</h2>
+            <p class="section-sub">From expressive home-screen design to mainline Linux ports and system-level Android mods.</p>
+          </div>
+          <span class="count-badge">3 pillars</span>
         </div>
 
-        <div class="about-grid">
-          <div class="about-text reveal" style="transition-delay:.06s;">
-            <p>I design modern interfaces, write <strong>Python</strong> and build websites.
-            I&rsquo;m passionate about clean, expressive UI that feels <strong>great to use</strong>
-            &mdash; not just pretty to look at.</p>
-            <p>Currently diving into <strong>Android development</strong> while always
-            experimenting with Material You Expressive. I believe great design
-            should be <strong>accessible to everyone</strong>.</p>
-            <p>When I&rsquo;m not coding I&rsquo;m tinkering with home screen setups
-            and pushing the limits of <strong>Kustom</strong>.</p>
-          </div>
+        <div class="craft-grid">
+          <article class="craft-card">
+            <span class="craft-icon role-primary"><svg class="m3-icon" aria-hidden="true"><use href="#ic-palette"></use></svg></span>
+            <h3 class="craft-title">Android &amp; Material You</h3>
+            <p class="craft-desc">Native Kotlin apps, KWGT widget packs like <strong>YouShade Expressive</strong>, OEM live wallpapers in <strong>Nova</strong>, and M3 Expressive redesigns like <strong>Astra</strong> focused on fluid motion and dynamic color.</p>
+          </article>
 
-          <div class="skill-grid reveal" style="transition-delay:.12s;">
-            <div class="skill-item">
-              <p class="skill-name">Python</p>
-              <p class="skill-level">Bots &amp; scripts</p>
+          <article class="craft-card">
+            <span class="craft-icon role-tertiary"><svg class="m3-icon" aria-hidden="true"><use href="#ic-tune"></use></svg></span>
+            <h3 class="craft-title">Mobile Linux &amp; Device Modding</h3>
+            <p class="craft-desc">Bringing mainline Linux and the <strong>ztOS</strong> Metro shell to the Galaxy S8 (dreamlte), tuning Samsung devices daily with <strong>Vertex</strong>, and Smali-level app patching in <strong>MemoryEnhanced</strong>.</p>
+          </article>
+
+          <article class="craft-card">
+            <span class="craft-icon role-secondary"><svg class="m3-icon" aria-hidden="true"><use href="#ic-code"></use></svg></span>
+            <h3 class="craft-title">Bots, Desktop &amp; Web</h3>
+            <p class="craft-desc">Community automation and web dashboards with <strong>Monolith Bot</strong>, Linux/Proton gaming utilities like <strong>MechArenaRPC</strong>, and clean open-source web interfaces.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Full-Width About & Focus Bento -->
+      <section id="about" class="about-bento">
+        <div class="about-card">
+          <span class="eyebrow-pill secondary">
+            <svg class="m3-icon" aria-hidden="true"><use href="#ic-person"></use></svg>
+            <span>About</span>
+          </span>
+
+          <h2 class="card-headline">A bit about me</h2>
+
+          <div class="about-prose">
+            <p>I design expressive interfaces, build <strong>Android &amp; Kotlin apps</strong>, write <strong>Python</strong> and <strong>Node.js</strong> tools, and craft modern web experiences that feel <strong>great to use</strong>.</p>
+            <p>Beyond UI and <strong>Material 3 Expressive</strong> experiments like Kustom widgets, I love digging deep into hardware and software &mdash; porting <strong>mobile Linux</strong> to the Galaxy S8, writing root modules, and patching system apps.</p>
+            <p>Everything I build is driven by curiosity and a belief that thoughtful, playful software should be <strong>open source and accessible</strong>.</p>
+          </div>
+        </div>
+
+        <div class="focus-card">
+          <span class="eyebrow-pill">
+            <svg class="m3-icon fill" aria-hidden="true"><use href="#ic-bolt"></use></svg>
+            <span>Focus</span>
+          </span>
+
+          <h2 class="card-headline">What I work with</h2>
+
+          <div class="skills-grid">
+            <div class="skill-tile">
+              <span class="skill-icon"><svg class="m3-icon" aria-hidden="true"><use href="#ic-phone"></use></svg></span>
+              <div>
+                <p class="skill-name">Kotlin &amp; Android</p>
+                <p class="skill-level">Apps &amp; Material You</p>
+              </div>
             </div>
-            <div class="skill-item">
-              <p class="skill-name">Android</p>
-              <p class="skill-level">Currently learning</p>
+
+            <div class="skill-tile">
+              <span class="skill-icon"><svg class="m3-icon" aria-hidden="true"><use href="#ic-widgets"></use></svg></span>
+              <div>
+                <p class="skill-name">KWGT / Kustom</p>
+                <p class="skill-level">Widget design</p>
+              </div>
             </div>
-            <div class="skill-item">
-              <p class="skill-name">UI / UX Design</p>
-              <p class="skill-level">Material You</p>
+
+            <div class="skill-tile">
+              <span class="skill-icon"><svg class="m3-icon" aria-hidden="true"><use href="#ic-palette"></use></svg></span>
+              <div>
+                <p class="skill-name">UI / UX Design</p>
+                <p class="skill-level">M3 Expressive</p>
+              </div>
             </div>
-            <div class="skill-item">
-              <p class="skill-name">Web Dev</p>
-              <p class="skill-level">HTML · CSS · JS</p>
+
+            <div class="skill-tile">
+              <span class="skill-icon"><svg class="m3-icon" aria-hidden="true"><use href="#ic-terminal"></use></svg></span>
+              <div>
+                <p class="skill-name">Linux &amp; Porting</p>
+                <p class="skill-level">Arch ARM &amp; mainline</p>
+              </div>
             </div>
-            <div class="skill-item">
-              <p class="skill-name">KWGT / Kustom</p>
-              <p class="skill-level">Widget design</p>
+
+            <div class="skill-tile">
+              <span class="skill-icon"><svg class="m3-icon" aria-hidden="true"><use href="#ic-tune"></use></svg></span>
+              <div>
+                <p class="skill-name">Root &amp; Patching</p>
+                <p class="skill-level">KernelSU &middot; Smali</p>
+              </div>
             </div>
-            <div class="skill-item">
-              <p class="skill-name">Open Source</p>
-              <p class="skill-level">GitHub contributor</p>
+
+            <div class="skill-tile">
+              <span class="skill-icon"><svg class="m3-icon" aria-hidden="true"><use href="#ic-code"></use></svg></span>
+              <div>
+                <p class="skill-name">Python &amp; Node.js</p>
+                <p class="skill-level">Bots &amp; RPC tools</p>
+              </div>
+            </div>
+
+            <div class="skill-tile">
+              <span class="skill-icon"><svg class="m3-icon" aria-hidden="true"><use href="#ic-globe"></use></svg></span>
+              <div>
+                <p class="skill-name">Web Dev</p>
+                <p class="skill-level">HTML &middot; CSS &middot; JS</p>
+              </div>
+            </div>
+
+            <div class="skill-tile">
+              <span class="skill-icon"><svg class="m3-icon" aria-hidden="true"><use href="#ic-git"></use></svg></span>
+              <div>
+                <p class="skill-name">Open Source</p>
+                <p class="skill-level">GitHub maintainer</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
-
-      <!-- Mobile-only footer (hidden on desktop where sidebar footer shows) -->
-      <footer class="mobile-footer reveal">
-        <div class="mobile-footer-links">
-          <a class="sb-footer-link" href="https://github.com/wollydev24" target="_blank" rel="noopener">GitHub</a>
-          <a class="sb-footer-link" href="https://wolly.is-a.dev/404" target="_blank" rel="noopener">Telegram</a>
-          <a class="sb-footer-link" href="startpage">Startpage</a>
-        </div>
-        <p class="sb-copy">&copy; 2026 WollyDev24</p>
-      </footer>
-
     </main>
-  </div><!-- /.split -->
 
-  <!-- Mobile bottom tab bar (hidden on desktop) -->
-  <nav class="mob-nav" aria-label="Mobile navigation">
-    <a class="mob-nav-item active" href="#work" data-section="work">
-      <span class="msr filled mob-nav-icon">&#xE8F4;</span>
-      <span class="mob-nav-label">Work</span>
+    <!-- Full-Width Footer Container -->
+    <footer class="site-footer">
+      <p class="footer-copy">&copy; 2026 WollyDev24 &middot; Material 3 Expressive</p>
+
+      <div class="btn-group">
+        <a class="m3-btn tonal" href="https://github.com/wollydev24" target="_blank" rel="noopener">GitHub</a>
+        <a class="m3-btn tonal" href="ztos/">ztOS</a>
+        <a class="m3-btn tonal" href="blog">Blog</a>
+        <a class="m3-btn tonal" href="startpage">Startpage</a>
+      </div>
+    </footer>
+
+  </div><!-- /.page-shell -->
+
+  <!-- Custom M3E Wavy Scroll Indicator -->
+  <div id="m3e-scrollbar" class="m3e-scrollbar" role="scrollbar" aria-label="Page scroll" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+    <svg id="m3e-scroll-svg" aria-hidden="true">
+      <line id="m3e-scroll-track" />
+      <circle id="m3e-scroll-stop" r="2.5" />
+      <path id="m3e-scroll-wave" />
+    </svg>
+  </div>
+
+  <!-- Compact Mobile Docked Navigation Bar -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="mobile-nav-item" href="#work" data-nav="work">
+      <span class="mobile-nav-pill"><svg class="m3-icon" aria-hidden="true"><use href="#ic-grid"></use></svg></span>
+      <span>Work</span>
     </a>
-    <a class="mob-nav-item" href="#about" data-section="about">
-      <span class="msr filled mob-nav-icon">&#xE88E;</span>
-      <span class="mob-nav-label">About</span>
+    <a class="mobile-nav-item" href="#craft" data-nav="craft">
+      <span class="mobile-nav-pill"><svg class="m3-icon fill" aria-hidden="true"><use href="#ic-spark"></use></svg></span>
+      <span>Craft</span>
     </a>
-    <a class="mob-nav-item" href="blog">
-      <span class="msr filled mob-nav-icon">&#xE873;</span>
-      <span class="mob-nav-label">Blog</span>
+    <a class="mobile-nav-item" href="#about" data-nav="about">
+      <span class="mobile-nav-pill"><svg class="m3-icon" aria-hidden="true"><use href="#ic-person"></use></svg></span>
+      <span>About</span>
+    </a>
+    <a class="mobile-nav-item" href="blog">
+      <span class="mobile-nav-pill"><svg class="m3-icon" aria-hidden="true"><use href="#ic-article"></use></svg></span>
+      <span>Blog</span>
     </a>
   </nav>
 
   <script>
-    /* ── Stars ──────────────────────────────────────────────────── */
-    (function(){
-      var bg = document.getElementById('bg');
-      if (!bg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      for (var i = 0; i < 320; i++) {
-        var s = document.createElement('div'); s.className = 'star';
-        var sz = Math.random() * 3 + 0.4;
-        s.style.cssText = [
-          'width:' + sz + 'px', 'height:' + sz + 'px',
-          'left:'  + (Math.random()*100) + '%',
-          'top:'   + (Math.random()*100) + '%',
-          '--dur:' + (Math.random()*5+2).toFixed(1)+'s',
-          '--delay:' + (Math.random()*10).toFixed(1)+'s',
-          '--op:'  + (Math.random()*.65+0.2).toFixed(2)
-        ].join(';');
-        bg.appendChild(s);
+    /* ── Stars & Blob Parallax ────────────────────────────────────── */
+    (function () {
+      var starsLayer = document.getElementById('stars-layer');
+      if (starsLayer) {
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < 320; i++) {
+          var s = document.createElement('div');
+          s.className = 'star';
+          var sz = Math.random() * 3 + 0.4;
+          s.style.cssText = [
+            'width:' + sz.toFixed(2) + 'px',
+            'height:' + sz.toFixed(2) + 'px',
+            'left:' + (Math.random() * 100).toFixed(2) + '%',
+            'top:' + (Math.random() * 100).toFixed(2) + '%',
+            '--dur:' + (Math.random() * 5 + 2).toFixed(1) + 's',
+            '--delay:' + (Math.random() * 10).toFixed(1) + 's',
+            '--op:' + (Math.random() * 0.65 + 0.2).toFixed(2)
+          ].join(';');
+          frag.appendChild(s);
+        }
+        starsLayer.appendChild(frag);
       }
-    })();
 
-    /* ── Cursor glow ────────────────────────────────────────────── */
-    (function(){
-      if (window.matchMedia('(hover: none)').matches) return;
-      var glow = document.getElementById('cursor-glow');
-      if (!glow) return;
-      document.addEventListener('mousemove', function(e){
-        glow.style.left = e.clientX + 'px';
-        glow.style.top  = e.clientY + 'px';
-      }, { passive: true });
-    })();
-
-    /* ── Rising particles ───────────────────────────────────────── */
-    (function(){
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var count = 18;
-      for (var i = 0; i < count; i++) {
-        var p = document.createElement('div'); p.className = 'particle';
-        var sz = Math.random() * 3 + 1;
-        p.style.cssText = [
-          'width:'    + sz + 'px',
-          'height:'   + sz + 'px',
-          'left:'     + (Math.random() * 100) + '%',
-          'bottom:'   + (Math.random() * 30)  + '%',
-          '--rdur:'   + (Math.random() * 10 + 8).toFixed(1) + 's',
-          '--rdelay:' + (Math.random() * 12).toFixed(1) + 's',
-          '--rop:'    + (Math.random() * 0.3 + 0.1).toFixed(2)
-        ].join(';');
-        document.body.appendChild(p);
-      }
-    })();
-
-    /* ── Aurora parallax on mouse ───────────────────────────────── */
-    (function(){
-      if (window.matchMedia('(hover: none)').matches) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var blobs = document.querySelectorAll('.blob');
-      var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-      document.addEventListener('mousemove', function(e){
-        var dx = (e.clientX - cx) / cx;
-        var dy = (e.clientY - cy) / cy;
-        blobs.forEach(function(b, i){
-          var strength = (i + 1) * 10;
-          b.style.transform = 'translate(' + (dx * strength) + 'px,' + (dy * strength) + 'px)';
-        });
-      }, { passive: true });
-    })();
-
-    /* ── Theme toggle ───────────────────────────────────────────── */
-    (function(){\
-      var btn  = document.getElementById('themeBtn');
-      var icon = document.getElementById('themeIcon');
-      var MOON = '\uE51C', SUN = '\uE518';
-      var light = false;
-      try { light = localStorage.getItem('wdy-theme') === 'light'; } catch(e){}
-      function apply(l) {
-        light = l;
-        icon.textContent = l ? SUN : MOON;
-        var r = document.documentElement.style;
-        r.setProperty('--bg',           l ? '#faf7ff'                    : '#0B0810');
-        r.setProperty('--text',         l ? '#1a1225'                    : '#f1edfb');
-        r.setProperty('--text-muted',   l ? '#6b5f82'                    : '#9d93b4');
-        r.setProperty('--glass-bg',     l ? 'rgba(168,85,247,0.05)'      : 'rgba(255,255,255,0.04)');
-        r.setProperty('--glass-border', l ? 'rgba(168,85,247,0.16)'      : 'rgba(255,255,255,0.09)');
-        r.setProperty('--glass-hover',  l ? 'rgba(168,85,247,0.10)'      : 'rgba(255,255,255,0.08)');
-        try { localStorage.setItem('wdy-theme', l ? 'light' : 'dark'); } catch(e){}
-      }
-      apply(light);
-      if (btn) btn.addEventListener('click', function(){ apply(!light); });
-    })();
-
-    /* ── Reveal on scroll (panel root on desktop, viewport on mobile) */
-    (function(){
-      function revealAll() {
-        document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-      }
-      if (!('IntersectionObserver' in window)) { revealAll(); return; }
-
-      function setup() {
-        var isMobile = window.innerWidth <= 820;
-        var panel    = document.getElementById('main-scroll');
-        var root     = (!isMobile && panel) ? panel : null;
-        var obs = new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if (e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
-          });
-        }, { root: root, threshold: 0.01 });
-        document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ obs.observe(el); });
-      }
-      setup();
-      window.addEventListener('resize', setup, { passive: true });
-
-      /* hard fallback — if anything is still hidden after 600ms, force it visible */
-      setTimeout(function(){
-        document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ el.classList.add('in'); });
-        document.querySelectorAll('.skill-item:not(.in)').forEach(function(el){ el.classList.add('in'); });
-      }, 600);
-    })();
-
-    /* ── Staggered sidebar entrance ─────────────────────────────── */
-    (function(){
-      // tags
-      document.querySelectorAll('.tag').forEach(function(el, i){
-        el.style.transitionDelay = (i * 0.055) + 's';
-        setTimeout(function(){ el.classList.add('in'); }, 300 + i * 55);
-      });
-      // nav links
-      document.querySelectorAll('.sb-nav-link').forEach(function(el, i){
-        setTimeout(function(){ el.classList.add('in'); }, 500 + i * 80);
-      });
-      // footer
-      var footer = document.querySelector('.sb-footer');
-      if (footer) setTimeout(function(){ footer.classList.add('in'); }, 700);
-    })();
-
-    /* ── Staggered skill items (scroll-triggered) ───────────────── */
-    (function(){
-      if (!('IntersectionObserver' in window)) {
-        document.querySelectorAll('.skill-item').forEach(function(el){ el.classList.add('in'); });
+      if (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !window.matchMedia('(hover: hover)').matches
+      ) {
         return;
       }
-      var grid = document.querySelector('.skill-grid');
-      if (!grid) return;
-      function setup() {
-        var isMobile = window.innerWidth <= 820;
-        var panel    = document.getElementById('main-scroll');
-        var root     = (!isMobile && panel) ? panel : null;
-        var obs = new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if (e.isIntersecting){
-              e.target.querySelectorAll('.skill-item').forEach(function(item, i){
-                setTimeout(function(){ item.classList.add('in'); }, i * 70);
-              });
-              obs.unobserve(e.target);
-            }
-          });
-        }, { root: root, threshold: 0.05 });
-        obs.observe(grid);
+
+      var blobWraps = document.querySelectorAll('.blob-wrap');
+      if (!blobWraps.length) return;
+
+      var dx = 0;
+      var dy = 0;
+      var rafPending = false;
+
+      function applyParallax() {
+        rafPending = false;
+        blobWraps.forEach(function (wrap, i) {
+          var strength = (i + 1) * 10;
+          wrap.style.transform =
+            'translate3d(' + (dx * strength).toFixed(2) + 'px, ' + (dy * strength).toFixed(2) + 'px, 0)';
+        });
       }
-      setup();
+
+      document.addEventListener('mousemove', function (e) {
+        var cx = window.innerWidth / 2;
+        var cy = window.innerHeight / 2;
+        dx = (e.clientX - cx) / cx;
+        dy = (e.clientY - cy) / cy;
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(applyParallax);
+        }
+      }, { passive: true });
     })();
 
-    /* ── Active nav (sidebar + mobile tab bar) ───────────────────── */
-    (function(){
-      var sbLinks  = document.querySelectorAll('.sb-nav-link[href^="#"]');
-      var mobLinks = document.querySelectorAll('.mob-nav-item[data-section]');
-      var sections = ['work','about'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
-      function onScroll(){
-        var panel = document.getElementById('main-scroll');
-        var scrollY = (panel && getComputedStyle(panel).overflowY === 'auto')
-          ? panel.scrollTop
-          : (window.scrollY || document.documentElement.scrollTop);
-        var active = sections[0];
-        sections.forEach(function(s){ if (s && s.offsetTop - 120 <= scrollY) active = s; });
-        sbLinks.forEach(function(l){
-          l.classList.toggle('active', l.getAttribute('href') === '#' + active.id);
-        });
-        mobLinks.forEach(function(l){
-          l.classList.toggle('active', l.dataset.section === active.id);
+    /* ── Dynamic GitHub Avatar Color Extraction & Seed Switcher ───── */
+    (function () {
+      var TOKEN_KEYS = [
+        '--md-sys-color-surface',
+        '--md-sys-color-surface-container-lowest',
+        '--md-sys-color-surface-container-low',
+        '--md-sys-color-surface-container',
+        '--md-sys-color-surface-container-high',
+        '--md-sys-color-surface-container-highest',
+        '--md-sys-color-on-surface',
+        '--md-sys-color-on-surface-variant',
+        '--md-sys-color-outline',
+        '--md-sys-color-outline-variant',
+        '--md-sys-color-primary',
+        '--md-sys-color-on-primary',
+        '--md-sys-color-primary-container',
+        '--md-sys-color-on-primary-container',
+        '--md-sys-color-secondary',
+        '--md-sys-color-on-secondary',
+        '--md-sys-color-secondary-container',
+        '--md-sys-color-on-secondary-container',
+        '--md-sys-color-tertiary',
+        '--md-sys-color-on-tertiary',
+        '--md-sys-color-tertiary-container',
+        '--md-sys-color-on-tertiary-container'
+      ];
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function srgbToLinear(c) {
+        return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      }
+
+      function linearToSrgb(c) {
+        var clamped = clamp(c, 0, 1);
+        return clamped <= 0.0031308
+          ? 12.92 * clamped
+          : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
+      }
+
+      function rgbToOklch(r255, g255, b255) {
+        var r = srgbToLinear(r255 / 255);
+        var g = srgbToLinear(g255 / 255);
+        var b = srgbToLinear(b255 / 255);
+
+        var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+        var m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+        var s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+
+        var L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+        var a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+        var b_ = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+
+        var C = Math.hypot(a, b_);
+        var h = (Math.atan2(b_, a) * 180 / Math.PI + 360) % 360;
+        return { L: L, C: C, h: h };
+      }
+
+      function oklchToLinearRgb(L, C, h) {
+        var rad = h * Math.PI / 180;
+        var a = C * Math.cos(rad);
+        var b = C * Math.sin(rad);
+
+        var l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+        var m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+        var s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+
+        var l = l_ * l_ * l_;
+        var m = m_ * m_ * m_;
+        var s = s_ * s_ * s_;
+
+        return [
+          4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+          -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+          -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+        ];
+      }
+
+      function inSrgbGamut(rgb) {
+        return (
+          rgb[0] >= -1e-6 && rgb[0] <= 1 + 1e-6 &&
+          rgb[1] >= -1e-6 && rgb[1] <= 1 + 1e-6 &&
+          rgb[2] >= -1e-6 && rgb[2] <= 1 + 1e-6
+        );
+      }
+
+      function toHexByte(val) {
+        var byte = Math.round(linearToSrgb(val) * 255);
+        var hex = clamp(byte, 0, 255).toString(16);
+        return hex.length === 1 ? '0' + hex : hex;
+      }
+
+      function oklchToHex(L, C, h) {
+        var rgb = oklchToLinearRgb(L, C, h);
+        if (!inSrgbGamut(rgb)) {
+          var lo = 0;
+          var hi = C;
+          for (var iter = 0; iter < 16; iter++) {
+            var mid = (lo + hi) * 0.5;
+            var test = oklchToLinearRgb(L, mid, h);
+            if (inSrgbGamut(test)) {
+              lo = mid;
+              rgb = test;
+            } else {
+              hi = mid;
+            }
+          }
+          if (!inSrgbGamut(rgb)) {
+            rgb = oklchToLinearRgb(L, lo, h);
+          }
+        }
+        return '#' + toHexByte(rgb[0]) + toHexByte(rgb[1]) + toHexByte(rgb[2]);
+      }
+
+      function extractSeedsFromImage(img) {
+        var size = 64;
+        var canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        var ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return { hPrimary: 250, cSeed: 0.035, hTertiary: 310 };
+
+        ctx.drawImage(img, 0, 0, size, size);
+        var data = ctx.getImageData(0, 0, size, size).data;
+
+        var buckets = [];
+        for (var b = 0; b < 36; b++) {
+          buckets.push({ score: 0, weight: 0, chromaSum: 0, hx: 0, hy: 0 });
+        }
+
+        for (var i = 0; i < data.length; i += 4) {
+          if (data[i + 3] < 128) continue;
+          var lch = rgbToOklch(data[i], data[i + 1], data[i + 2]);
+          if (lch.L < 0.12 || lch.L > 0.96 || lch.C < 0.025) continue;
+
+          var w = Math.pow(lch.C, 1.35) * (1 - Math.abs(lch.L - 0.58) * 0.65);
+          if (w <= 0) continue;
+
+          var bin = Math.floor(lch.h / 10) % 36;
+          var rad = lch.h * Math.PI / 180;
+          buckets[bin].score += w;
+          buckets[bin].weight += w;
+          buckets[bin].chromaSum += lch.C * w;
+          buckets[bin].hx += Math.cos(rad) * w;
+          buckets[bin].hy += Math.sin(rad) * w;
+        }
+
+        var smoothed = [];
+        var bestBin = -1;
+        var bestScore = 0;
+        for (var idx = 0; idx < 36; idx++) {
+          var prev = buckets[(idx + 35) % 36];
+          var curr = buckets[idx];
+          var next = buckets[(idx + 1) % 36];
+          var s = curr.score + (prev.score + next.score) * 0.45;
+          smoothed.push(s);
+          if (curr.weight > 0 && s > bestScore) {
+            bestScore = s;
+            bestBin = idx;
+          }
+        }
+
+        if (bestBin === -1 || bestScore <= 0) {
+          return { hPrimary: 250, cSeed: 0.035, hTertiary: 310 };
+        }
+
+        var win = buckets[bestBin];
+        var hPrimary = (Math.atan2(win.hy, win.hx) * 180 / Math.PI + 360) % 360;
+        var cSeed = win.chromaSum / win.weight;
+
+        var secBin = -1;
+        var secScore = 0;
+        for (var j = 0; j < 36; j++) {
+          if (buckets[j].weight <= 0) continue;
+          var candidateHue = (Math.atan2(buckets[j].hy, buckets[j].hx) * 180 / Math.PI + 360) % 360;
+          var diff = Math.abs(candidateHue - hPrimary);
+          if (diff > 180) diff = 360 - diff;
+          if (diff >= 45 && smoothed[j] >= bestScore * 0.18 && smoothed[j] > secScore) {
+            secScore = smoothed[j];
+            secBin = j;
+          }
+        }
+
+        var hTertiary = secBin !== -1
+          ? (Math.atan2(buckets[secBin].hy, buckets[secBin].hx) * 180 / Math.PI + 360) % 360
+          : (hPrimary + 60) % 360;
+
+        return { hPrimary: hPrimary, cSeed: cSeed, hTertiary: hTertiary };
+      }
+
+      function generateM3DarkTokens(hPrimary, cSeed, hTertiary) {
+        var cN = clamp(cSeed * 0.16, 0.008, 0.020);
+        var cP = clamp(cSeed * 1.15, 0.085, 0.145);
+        var cS = clamp(cP * 0.38, 0.030, 0.055);
+        var cT = clamp(cP * 0.85, 0.070, 0.125);
+
+        return {
+          '--md-sys-color-surface': oklchToHex(0.175, cN, hPrimary),
+          '--md-sys-color-surface-container-lowest': oklchToHex(0.145, cN, hPrimary),
+          '--md-sys-color-surface-container-low': oklchToHex(0.212, cN, hPrimary),
+          '--md-sys-color-surface-container': oklchToHex(0.236, cN, hPrimary),
+          '--md-sys-color-surface-container-high': oklchToHex(0.282, cN, hPrimary),
+          '--md-sys-color-surface-container-highest': oklchToHex(0.328, cN, hPrimary),
+          '--md-sys-color-on-surface': oklchToHex(0.922, cN * 0.6, hPrimary),
+          '--md-sys-color-on-surface-variant': oklchToHex(0.818, cN * 1.4, hPrimary),
+          '--md-sys-color-outline': oklchToHex(0.648, cN * 1.3, hPrimary),
+          '--md-sys-color-outline-variant': oklchToHex(0.388, cN * 1.3, hPrimary),
+          '--md-sys-color-primary': oklchToHex(0.825, cP, hPrimary),
+          '--md-sys-color-on-primary': oklchToHex(0.275, cP * 0.85, hPrimary),
+          '--md-sys-color-primary-container': oklchToHex(0.385, cP * 0.95, hPrimary),
+          '--md-sys-color-on-primary-container': oklchToHex(0.920, cP * 0.55, hPrimary),
+          '--md-sys-color-secondary': oklchToHex(0.815, cS, hPrimary),
+          '--md-sys-color-on-secondary': oklchToHex(0.295, cS * 0.9, hPrimary),
+          '--md-sys-color-secondary-container': oklchToHex(0.390, cS * 0.95, hPrimary),
+          '--md-sys-color-on-secondary-container': oklchToHex(0.915, cS * 0.55, hPrimary),
+          '--md-sys-color-tertiary': oklchToHex(0.825, cT, hTertiary),
+          '--md-sys-color-on-tertiary': oklchToHex(0.285, cT * 0.85, hTertiary),
+          '--md-sys-color-tertiary-container': oklchToHex(0.390, cT * 0.9, hTertiary),
+          '--md-sys-color-on-tertiary-container': oklchToHex(0.920, cT * 0.5, hTertiary)
+        };
+      }
+
+      var rootStyle = document.documentElement.style;
+      var avatarImg = document.getElementById('gh-avatar');
+      var avatarNote = document.getElementById('avatar-theme-note');
+
+      function applyInlineTokens(tokens) {
+        if (!tokens) return;
+        TOKEN_KEYS.forEach(function (key) {
+          if (typeof tokens[key] === 'string') {
+            rootStyle.setProperty(key, tokens[key]);
+          }
         });
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      var panel = document.getElementById('main-scroll');
-      if (panel) panel.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+
+      function updateAvatarNote(tokens) {
+        if (!avatarNote || !tokens || !tokens['--md-sys-color-primary']) return;
+        avatarNote.textContent = '@wollydev24 \u00b7 synced ' + tokens['--md-sys-color-primary'].toUpperCase();
+      }
+
+      try {
+        var cachedRaw = localStorage.getItem('wolly-m3e-avatar-palette');
+        if (cachedRaw) {
+          var parsed = JSON.parse(cachedRaw);
+          if (parsed && typeof parsed['--md-sys-color-primary'] === 'string') {
+            applyInlineTokens(parsed);
+            updateAvatarNote(parsed);
+          }
+        }
+      } catch (e) {}
+
+      function runAvatarExtraction() {
+        if (!avatarImg || !avatarImg.naturalWidth) return;
+        try {
+          var seeds = extractSeedsFromImage(avatarImg);
+          var tokens = generateM3DarkTokens(seeds.hPrimary, seeds.cSeed, seeds.hTertiary);
+          applyInlineTokens(tokens);
+          updateAvatarNote(tokens);
+          try {
+            localStorage.setItem('wolly-m3e-avatar-palette', JSON.stringify(tokens));
+          } catch (e) {}
+        } catch (e) {}
+      }
+
+      if (avatarImg) {
+        if (avatarImg.complete && avatarImg.naturalWidth > 0) {
+          runAvatarExtraction();
+        }
+        avatarImg.addEventListener('load', runAvatarExtraction);
+      }
+    })();
+
+    /* ── Project Filter Chips ─────────────────────────────────────── */
+    (function () {
+      var filterRow = document.getElementById('work-filters');
+      var countBadge = document.getElementById('work-count');
+      var cards = document.querySelectorAll('.project-card[data-cat]');
+      if (!filterRow || !cards.length) return;
+
+      var chips = filterRow.querySelectorAll('.filter-chip[data-filter]');
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var filter = chip.getAttribute('data-filter') || 'all';
+          chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+          });
+
+          var visible = 0;
+          cards.forEach(function (card) {
+            var show = filter === 'all' || card.getAttribute('data-cat') === filter;
+            card.classList.toggle('is-filtered-out', !show);
+            if (show) visible++;
+          });
+
+          if (countBadge) {
+            countBadge.textContent = visible + (visible === 1 ? ' project' : ' projects');
+          }
+          window.dispatchEvent(new Event('resize'));
+        });
+      });
+    })();
+
+    /* ── Active Section Highlight on Scroll ───────────────────────── */
+    (function () {
+      var navItems = document.querySelectorAll('[data-nav]');
+      var sections = ['work', 'craft', 'about']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      if (!navItems.length || !sections.length) return;
+
+      var spyRaf = 0;
+
+      function updateActive() {
+        spyRaf = 0;
+        var scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        var docHeight = document.documentElement.scrollHeight;
+        var activeId = '';
+
+        if (window.innerHeight + scrollY >= docHeight - 28) {
+          activeId = sections[sections.length - 1].id;
+        } else {
+          var threshold = Math.min(220, window.innerHeight * 0.35);
+          sections.forEach(function (section) {
+            if (section.getBoundingClientRect().top <= threshold) {
+              activeId = section.id;
+            }
+          });
+        }
+
+        navItems.forEach(function (item) {
+          item.classList.toggle('active', item.getAttribute('data-nav') === activeId);
+        });
+      }
+
+      function scheduleActive() {
+        if (!spyRaf) {
+          spyRaf = requestAnimationFrame(updateActive);
+        }
+      }
+
+      window.addEventListener('scroll', scheduleActive, { passive: true });
+      window.addEventListener('resize', scheduleActive, { passive: true });
+      updateActive();
+    })();
+
+    /* ── Custom M3E Wavy Scroll Indicator ───────────────────────── */
+    (function () {
+      var rail = document.getElementById('m3e-scrollbar');
+      var svg = document.getElementById('m3e-scroll-svg');
+      var track = document.getElementById('m3e-scroll-track');
+      var stopDot = document.getElementById('m3e-scroll-stop');
+      var wave = document.getElementById('m3e-scroll-wave');
+      if (!rail || !svg || !track || !stopDot || !wave) return;
+
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hovered = false;
+      var dragging = false;
+      var rafId = 0;
+      var lastTime = 0;
+
+      var railW = 22;
+      var railH = 0;
+      var railTop = 0;
+      var railLeft = 0;
+      var isHorizontal = false;
+      var maxScroll = 0;
+
+      var targetProgress = 0;
+      var currentProgress = 0;
+      var targetAmp = 4.2;
+      var currentAmp = 4.2;
+      var phase = 0;
+      var prevActiveEnd = null;
+      var lastValNow = -1;
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function smoothstep(t) {
+        t = clamp(t, 0, 1);
+        return t * t * (3 - 2 * t);
+      }
+
+      function getBaseAmp() {
+        if (isHorizontal) return 3.0;
+        return (hovered || dragging) ? 5.4 : 4.2;
+      }
+
+      function readProgress() {
+        if (maxScroll <= 1) return 0;
+        var scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        return clamp(scrollY / maxScroll, 0, 1);
+      }
+
+      function measure() {
+        var rect = rail.getBoundingClientRect();
+        var prevHorizontal = isHorizontal;
+        railW = rect.width || rail.clientWidth || 22;
+        railH = rect.height || rail.clientHeight || 0;
+        railTop = rect.top;
+        railLeft = rect.left;
+        isHorizontal = railW > railH;
+        if (prevHorizontal !== isHorizontal) {
+          prevActiveEnd = null;
+          rail.setAttribute('aria-orientation', isHorizontal ? 'horizontal' : 'vertical');
+        }
+        targetAmp = getBaseAmp();
+        maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+        if (maxScroll <= 1 || (isHorizontal ? railW <= 24 : railH <= 24)) {
+          rail.classList.add('is-hidden');
+          if (lastValNow !== 0) {
+            lastValNow = 0;
+            rail.setAttribute('aria-valuenow', '0');
+          }
+          targetProgress = 0;
+          currentProgress = 0;
+          return;
+        }
+
+        rail.classList.remove('is-hidden');
+        svg.setAttribute('viewBox', '0 0 ' + railW + ' ' + railH);
+        targetProgress = readProgress();
+      }
+
+      function draw(progress, amp) {
+        if (maxScroll <= 1 || (isHorizontal ? railW <= 24 : railH <= 24)) return;
+
+        var wavelength = isHorizontal ? 24 : 26;
+        var d = '';
+        var i;
+
+        if (isHorizontal) {
+          var cy = railH * 0.5;
+          var xStart = 8;
+          var xEnd = railW - 8;
+          var hSpan = Math.max(0, xEnd - xStart);
+          var hActiveEnd = Math.min(xEnd, xStart + Math.max(8, hSpan * progress));
+
+          if (prevActiveEnd === null) prevActiveEnd = hActiveEnd;
+          if (!reducedMotion) {
+            phase += (hActiveEnd - prevActiveEnd) * 0.045;
+          }
+          prevActiveEnd = hActiveEnd;
+
+          var hWaveLen = hActiveEnd - xStart;
+          var hAmpScale = clamp((hWaveLen - 14) / 28, 0, 1);
+          var hSteps = Math.max(4, Math.ceil(hWaveLen / 3));
+
+          for (i = 0; i <= hSteps; i++) {
+            var hu = i / hSteps;
+            var hx = xStart + hWaveLen * hu;
+            var hDistStart = hx - xStart;
+            var hDistEnd = hActiveEnd - hx;
+            var hEnv = Math.min(smoothstep(hDistStart / 16), smoothstep(hDistEnd / 16)) * hAmpScale;
+            var hy = cy + Math.sin((hDistStart / wavelength) * Math.PI * 2 + phase) * amp * hEnv;
+            d += (i === 0 ? 'M' : 'L') + hx.toFixed(2) + ' ' + hy.toFixed(2) + ' ';
+          }
+          wave.setAttribute('d', d.trim());
+
+          var hTrackStart = hActiveEnd + 8;
+          var hTrackEnd = xEnd - 7;
+          if (hTrackStart < hTrackEnd) {
+            track.setAttribute('x1', hTrackStart.toFixed(2));
+            track.setAttribute('x2', hTrackEnd.toFixed(2));
+            track.setAttribute('y1', cy.toFixed(2));
+            track.setAttribute('y2', cy.toFixed(2));
+            track.style.opacity = '1';
+          } else {
+            track.style.opacity = '0';
+          }
+
+          stopDot.setAttribute('cx', xEnd.toFixed(2));
+          stopDot.setAttribute('cy', cy.toFixed(2));
+          stopDot.style.opacity = progress >= 0.99 ? '0' : '1';
+        } else {
+          var cx = railW * 0.5;
+          var yStart = 6;
+          var yEnd = railH - 6;
+          var span = Math.max(0, yEnd - yStart);
+          var activeEnd = Math.min(yEnd, yStart + Math.max(8, span * progress));
+
+          if (prevActiveEnd === null) prevActiveEnd = activeEnd;
+          if (!reducedMotion) {
+            phase += (activeEnd - prevActiveEnd) * 0.045;
+          }
+          prevActiveEnd = activeEnd;
+
+          var waveLen = activeEnd - yStart;
+          var ampScale = clamp((waveLen - 14) / 28, 0, 1);
+          var steps = Math.max(4, Math.ceil(waveLen / 3));
+
+          for (i = 0; i <= steps; i++) {
+            var u = i / steps;
+            var y = yStart + waveLen * u;
+            var distStart = y - yStart;
+            var distEnd = activeEnd - y;
+            var env = Math.min(smoothstep(distStart / 16), smoothstep(distEnd / 16)) * ampScale;
+            var x = cx + Math.sin((distStart / wavelength) * Math.PI * 2 + phase) * amp * env;
+            d += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2) + ' ';
+          }
+          wave.setAttribute('d', d.trim());
+
+          var trackStart = activeEnd + 9;
+          var trackEnd = yEnd - 8;
+          if (trackStart < trackEnd) {
+            track.setAttribute('x1', cx.toFixed(2));
+            track.setAttribute('x2', cx.toFixed(2));
+            track.setAttribute('y1', trackStart.toFixed(2));
+            track.setAttribute('y2', trackEnd.toFixed(2));
+            track.style.opacity = '1';
+          } else {
+            track.style.opacity = '0';
+          }
+
+          stopDot.setAttribute('cx', cx.toFixed(2));
+          stopDot.setAttribute('cy', yEnd.toFixed(2));
+          stopDot.style.opacity = progress >= 0.99 ? '0' : '1';
+        }
+
+        var pct = Math.round(progress * 100);
+        if (pct !== lastValNow) {
+          lastValNow = pct;
+          rail.setAttribute('aria-valuenow', String(pct));
+        }
+      }
+
+      function tick(now) {
+        var dt = lastTime ? Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000)) : 0.016;
+        lastTime = now;
+
+        if (dragging || reducedMotion) {
+          currentProgress = targetProgress;
+        } else {
+          currentProgress += (targetProgress - currentProgress) * (1 - Math.exp(-22 * dt));
+        }
+
+        if (reducedMotion) {
+          currentAmp = targetAmp;
+        } else {
+          currentAmp += (targetAmp - currentAmp) * (1 - Math.exp(-14 * dt));
+        }
+
+        var settled =
+          Math.abs(targetProgress - currentProgress) < 0.00025 &&
+          Math.abs(targetAmp - currentAmp) < 0.01;
+
+        if (settled) {
+          currentProgress = targetProgress;
+          currentAmp = targetAmp;
+          draw(currentProgress, currentAmp);
+          rafId = 0;
+          lastTime = 0;
+          return;
+        }
+
+        draw(currentProgress, currentAmp);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function startLoop() {
+        if (!rafId) {
+          lastTime = 0;
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function scrollFromPointer(clientX, clientY) {
+        if (maxScroll <= 1) return;
+        var ratio;
+        if (isHorizontal) {
+          var usableLeft = railLeft + 8;
+          var usableHSpan = Math.max(1, railW - 16);
+          ratio = clamp((clientX - usableLeft) / usableHSpan, 0, 1);
+        } else {
+          var usableTop = railTop + 6;
+          var usableVSpan = Math.max(1, railH - 12);
+          ratio = clamp((clientY - usableTop) / usableVSpan, 0, 1);
+        }
+        window.scrollTo(0, ratio * maxScroll);
+        targetProgress = ratio;
+        currentProgress = ratio;
+        startLoop();
+      }
+
+      rail.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        dragging = true;
+        rail.classList.add('is-dragging');
+        targetAmp = getBaseAmp();
+        document.documentElement.style.scrollBehavior = 'auto';
+        if (rail.setPointerCapture) {
+          try { rail.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        scrollFromPointer(e.clientX, e.clientY);
+      });
+
+      rail.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        scrollFromPointer(e.clientX, e.clientY);
+      });
+
+      function stopDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        rail.classList.remove('is-dragging');
+        document.documentElement.style.scrollBehavior = '';
+        targetAmp = getBaseAmp();
+        if (rail.releasePointerCapture) {
+          try { rail.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+        startLoop();
+      }
+
+      rail.addEventListener('pointerup', stopDrag);
+      rail.addEventListener('pointercancel', stopDrag);
+
+      rail.addEventListener('mouseenter', function () {
+        hovered = true;
+        targetAmp = getBaseAmp();
+        startLoop();
+      });
+      rail.addEventListener('mouseleave', function () {
+        hovered = false;
+        targetAmp = getBaseAmp();
+        startLoop();
+      });
+
+      rail.addEventListener('keydown', function (e) {
+        if (maxScroll <= 1) return;
+        var stepSmall = 120;
+        var stepPage = Math.max(240, window.innerHeight * 0.85);
+        var target = null;
+
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') target = window.scrollY + stepSmall;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') target = window.scrollY - stepSmall;
+        else if (e.key === 'PageDown') target = window.scrollY + stepPage;
+        else if (e.key === 'PageUp') target = window.scrollY - stepPage;
+        else if (e.key === 'Home') target = 0;
+        else if (e.key === 'End') target = maxScroll;
+
+        if (target !== null) {
+          e.preventDefault();
+          window.scrollTo({ top: clamp(target, 0, maxScroll), behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+      });
+
+      window.addEventListener('scroll', function () {
+        targetProgress = readProgress();
+        startLoop();
+      }, { passive: true });
+
+      function onLayoutChange() {
+        measure();
+        draw(currentProgress, currentAmp);
+        startLoop();
+      }
+
+      window.addEventListener('resize', onLayoutChange, { passive: true });
+      window.addEventListener('load', onLayoutChange);
+
+      if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(onLayoutChange);
+        ro.observe(document.body);
+      }
+
+      measure();
+      currentProgress = targetProgress;
+      draw(currentProgress, currentAmp);
+    })();
+
+    /* ── Seasonal M3E Snowfall & Light Card Piles (Dec 1 – Dec 31) ── */
+    (function () {
+      function isSnowSeason(date) {
+        return (date || new Date()).getMonth() === 11;
+      }
+
+      var motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!isSnowSeason() || motionMq.matches) return;
+
+      var canvas = document.createElement('canvas');
+      canvas.id = 'snow-layer';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(canvas);
+
+      var ctx = canvas.getContext('2d');
+      if (!ctx) {
+        canvas.remove();
+        return;
+      }
+
+      var BINS = 48;
+      var PILE_H = 16;
+      var CARD_SELECTOR =
+        '.hero-primary, .avatar-card, .metrics-card, .project-card, .craft-card, .about-card, .focus-card';
+
+      var width = 0;
+      var height = 0;
+      var dpr = 1;
+      var flakes = [];
+      var cards = [];
+      var smoothBuf = new Float32Array(BINS);
+      var rafId = 0;
+      var lastTs = 0;
+      var elapsed = 0;
+      var lastSeasonCheck = Date.now();
+      var lastColorCheck = 0;
+      var primaryColor = '#aac7ff';
+      var destroyed = false;
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function refreshPrimaryColor() {
+        var val = getComputedStyle(document.documentElement)
+          .getPropertyValue('--md-sys-color-primary')
+          .trim();
+        if (val && val !== primaryColor) {
+          primaryColor = val;
+          for (var i = 0; i < cards.length; i++) {
+            cards[i].dirty = true;
+          }
+        }
+      }
+
+      function seedCardCaps(card, idx) {
+        var isHero = card.el.classList.contains('hero-primary');
+        var moundCount = isHero ? 3 + (idx % 2) : 2 + (idx % 3);
+        var mounds = [];
+        var m;
+        for (m = 0; m < moundCount; m++) {
+          var slotWidth = 0.8 / moundCount;
+          var center = 0.1 + slotWidth * (m + 0.25 + Math.random() * 0.5);
+          mounds.push({
+            center: clamp(center, 0.08, 0.92),
+            sigma: 0.045 + Math.random() * 0.05,
+            peak: 5.5 + Math.random() * 4.0
+          });
+        }
+
+        var b;
+        for (b = 0; b < BINS; b++) {
+          var u = b / (BINS - 1);
+          var edgeTaper = clamp(Math.min(u, 1 - u) / 0.1, 0, 1);
+          edgeTaper = edgeTaper * edgeTaper * (3 - 2 * edgeTaper);
+
+          var sum = 0;
+          for (m = 0; m < mounds.length; m++) {
+            var d = (u - mounds[m].center) / mounds[m].sigma;
+            sum += mounds[m].peak * Math.exp(-0.5 * d * d);
+          }
+
+          var cap = sum * edgeTaper;
+          if (cap < 0.9) cap = 0;
+          card.caps[b] = cap;
+          card.heights[b] = cap > 0 ? cap * (0.28 + Math.random() * 0.14) : 0;
+        }
+      }
+
+      function initCards() {
+        var els = document.querySelectorAll(CARD_SELECTOR);
+        cards = [];
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i];
+          var pileCanvas = document.createElement('canvas');
+          pileCanvas.className = 'card-snow-pile';
+          pileCanvas.setAttribute('aria-hidden', 'true');
+          var pileCtx = pileCanvas.getContext('2d');
+          if (!pileCtx) continue;
+
+          el.classList.add('card-snow-host');
+          el.appendChild(pileCanvas);
+
+          var card = {
+            el: el,
+            pileCanvas: pileCanvas,
+            pileCtx: pileCtx,
+            cssW: 0,
+            dpr: 0,
+            radius: 28,
+            heights: new Float32Array(BINS),
+            caps: new Float32Array(BINS),
+            dirty: true,
+            smoothSteps: 0,
+            x0: 0,
+            x1: 0,
+            topY: 0,
+            span: 0
+          };
+          seedCardCaps(card, i);
+          cards.push(card);
+        }
+      }
+
+      function syncCardPileCanvas(card, rectWidth) {
+        var w = Math.round(rectWidth);
+        if (w < 40) return;
+        if (w !== card.cssW || dpr !== card.dpr) {
+          card.cssW = w;
+          card.dpr = dpr;
+          card.pileCanvas.width = Math.round(w * dpr);
+          card.pileCanvas.height = Math.round(PILE_H * dpr);
+          card.pileCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          card.dirty = true;
+        }
+      }
+
+      function cacheCardRadii() {
+        for (var i = 0; i < cards.length; i++) {
+          var r = parseFloat(getComputedStyle(cards[i].el).borderTopLeftRadius);
+          cards[i].radius = isFinite(r) && r > 0 ? r : 28;
+          cards[i].dirty = true;
+        }
+      }
+
+      function getTargetCount() {
+        return window.innerWidth <= 768 ? 42 : 78;
+      }
+
+      function makeFlake(randomY) {
+        var z = Math.random();
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -8,
+          z: z,
+          r: 1.1 + z * 2.2,
+          vy: 18 + z * 34,
+          swayAmp: 8 + z * 16,
+          swayFreq: 0.5 + Math.random() * 0.7,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.18 + z * 0.48,
+          tinted: Math.random() < 0.25
+        };
+      }
+
+      function syncFlakeCount() {
+        var target = getTargetCount();
+        while (flakes.length < target) flakes.push(makeFlake(true));
+        if (flakes.length > target) flakes.length = target;
+      }
+
+      function resize() {
+        if (destroyed) return;
+        width = window.innerWidth || document.documentElement.clientWidth || 1280;
+        height = window.innerHeight || document.documentElement.clientHeight || 800;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        syncFlakeCount();
+        cacheCardRadii();
+      }
+
+      function destroy() {
+        if (destroyed) return;
+        destroyed = true;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        window.removeEventListener('resize', resize);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        if (motionMq.removeEventListener) {
+          motionMq.removeEventListener('change', onMotionChange);
+        } else if (motionMq.removeListener) {
+          motionMq.removeListener(onMotionChange);
+        }
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].el.classList.remove('card-snow-host');
+          if (cards[i].pileCanvas.parentNode) {
+            cards[i].pileCanvas.parentNode.removeChild(cards[i].pileCanvas);
+          }
+        }
+        if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      }
+
+      function measureVisibleCards() {
+        var active = [];
+        for (var i = 0; i < cards.length; i++) {
+          var c = cards[i];
+          var rect = c.el.getBoundingClientRect();
+          if (
+            rect.width < 40 ||
+            rect.height < 20 ||
+            rect.top < -24 ||
+            rect.top > height + 24
+          ) {
+            continue;
+          }
+          syncCardPileCanvas(c, rect.width);
+          var inset = Math.min(c.radius * 0.65, rect.width * 0.18);
+          var x0 = rect.left + inset;
+          var x1 = rect.right - inset;
+          var span = x1 - x0;
+          if (span <= 24) continue;
+          c.x0 = x0;
+          c.x1 = x1;
+          c.topY = rect.top;
+          c.span = span;
+          active.push(c);
+        }
+        return active;
+      }
+
+      function depositFlake(card, binIdx, z) {
+        var amount = 0.45 * (0.6 + z * 0.6);
+        var weights = [0.25, 0.55, 0.25];
+        for (var offset = -1; offset <= 1; offset++) {
+          var j = binIdx + offset;
+          if (j < 0 || j >= BINS || card.caps[j] <= 0) continue;
+          card.heights[j] = Math.min(card.caps[j], card.heights[j] + amount * weights[offset + 1]);
+        }
+        card.smoothSteps = 8;
+        card.dirty = true;
+      }
+
+      function smoothCardPiles(card) {
+        var h = card.heights;
+        var caps = card.caps;
+        var b;
+        for (b = 0; b < BINS; b++) smoothBuf[b] = h[b];
+        for (b = 0; b < BINS; b++) {
+          if (caps[b] <= 0) continue;
+          var left = b > 0 && caps[b - 1] > 0 ? smoothBuf[b - 1] : smoothBuf[b] * 0.5;
+          var right = b < BINS - 1 && caps[b + 1] > 0 ? smoothBuf[b + 1] : smoothBuf[b] * 0.5;
+          var avg = (left + smoothBuf[b] * 2 + right) * 0.25;
+          h[b] = Math.min(caps[b], smoothBuf[b] + (avg - smoothBuf[b]) * 0.08);
+        }
+      }
+
+      function buildRunPath(pCtx, heights, x0, span, baseY, runStart, runEnd) {
+        var startU = clamp((runStart - 0.5) / (BINS - 1), 0, 1);
+        var endU = clamp((runEnd + 0.5) / (BINS - 1), 0, 1);
+        var xStart = x0 + startU * span;
+        var xEnd = x0 + endU * span;
+
+        pCtx.beginPath();
+        pCtx.moveTo(xStart, baseY);
+
+        var prevX = x0 + (runStart / (BINS - 1)) * span;
+        var prevY = baseY - heights[runStart];
+        pCtx.quadraticCurveTo((xStart + prevX) * 0.5, baseY - heights[runStart] * 0.45, prevX, prevY);
+
+        for (var b = runStart + 1; b <= runEnd; b++) {
+          var curX = x0 + (b / (BINS - 1)) * span;
+          var curY = baseY - heights[b];
+          var midX = (prevX + curX) * 0.5;
+          var midY = (prevY + curY) * 0.5;
+          pCtx.quadraticCurveTo(prevX, prevY, midX, midY);
+          prevX = curX;
+          prevY = curY;
+        }
+
+        pCtx.quadraticCurveTo(prevX, prevY, xEnd, baseY);
+        pCtx.quadraticCurveTo((xStart + xEnd) * 0.5, baseY + 1.4, xStart, baseY);
+        pCtx.closePath();
+      }
+
+      function drawCardPiles(card) {
+        var w = card.cssW;
+        if (w < 40) return;
+
+        var pCtx = card.pileCtx;
+        var inset = Math.min(card.radius * 0.65, w * 0.18);
+        var x0 = inset;
+        var span = w - inset * 2;
+        if (span <= 24) return;
+
+        var baseY = 12.5;
+        var h = card.heights;
+
+        pCtx.clearRect(0, 0, w, PILE_H);
+
+        var b = 0;
+        while (b < BINS) {
+          while (b < BINS && h[b] <= 0.35) b++;
+          if (b >= BINS) break;
+          var runStart = b;
+          while (b + 1 < BINS && h[b + 1] > 0.35) b++;
+          var runEnd = b;
+          b++;
+
+          buildRunPath(pCtx, h, x0, span, baseY, runStart, runEnd);
+          pCtx.globalAlpha = 0.24;
+          pCtx.fillStyle = primaryColor;
+          pCtx.fill();
+
+          pCtx.save();
+          pCtx.translate(0, -0.6);
+          pCtx.globalAlpha = 0.86;
+          pCtx.fillStyle = '#ffffff';
+          pCtx.fill();
+          pCtx.restore();
+        }
+        pCtx.globalAlpha = 1;
+        card.dirty = false;
+      }
+
+      function frame(ts) {
+        rafId = 0;
+        if (destroyed || document.hidden) return;
+
+        var now = Date.now();
+        if (now - lastSeasonCheck >= 60000) {
+          lastSeasonCheck = now;
+          if (!isSnowSeason(new Date(now))) {
+            destroy();
+            return;
+          }
+        }
+
+        if (now - lastColorCheck >= 1000) {
+          lastColorCheck = now;
+          refreshPrimaryColor();
+        }
+
+        if (!lastTs) lastTs = ts;
+        var dt = Math.min((ts - lastTs) / 1000, 0.05);
+        lastTs = ts;
+        elapsed += dt;
+
+        var breeze = Math.sin(elapsed * 0.18) * 10;
+        var activeCards = measureVisibleCards();
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          var prevY = f.y;
+          f.y += f.vy * dt;
+          f.x += (breeze + Math.cos(elapsed * f.swayFreq + f.phase) * f.swayAmp) * dt;
+
+          var landed = false;
+          for (var cIdx = 0; cIdx < activeCards.length; cIdx++) {
+            var c = activeCards[cIdx];
+            if (prevY <= c.topY + 2 && f.y >= c.topY - 2 && f.x >= c.x0 && f.x <= c.x1) {
+              var binIdx = clamp(Math.round(((f.x - c.x0) / c.span) * (BINS - 1)), 0, BINS - 1);
+              if (c.caps[binIdx] > 0.9 && Math.random() < 0.72) {
+                depositFlake(c, binIdx, f.z);
+                f.y = -8;
+                f.x = Math.random() * width;
+                landed = true;
+                break;
+              }
+            }
+          }
+
+          if (!landed && f.y > height + 8) {
+            f.y = -8;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 8) f.x = -8;
+          else if (f.x < -8) f.x = width + 8;
+
+          ctx.globalAlpha = f.alpha;
+          ctx.fillStyle = f.tinted ? primaryColor : '#ffffff';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        for (var k = 0; k < activeCards.length; k++) {
+          var card = activeCards[k];
+          if (card.smoothSteps > 0) {
+            smoothCardPiles(card);
+            card.smoothSteps--;
+            card.dirty = true;
+          }
+          if (card.dirty && card.cssW >= 40) {
+            drawCardPiles(card);
+          }
+        }
+
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function onVisibilityChange() {
+        if (destroyed) return;
+        if (document.hidden) {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          lastTs = 0;
+          return;
+        }
+        if (!isSnowSeason()) {
+          destroy();
+          return;
+        }
+        if (!rafId) {
+          lastTs = 0;
+          rafId = requestAnimationFrame(frame);
+        }
+      }
+
+      function onMotionChange() {
+        if (motionMq.matches) destroy();
+      }
+
+      initCards();
+      refreshPrimaryColor();
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+      document.addEventListener('visibilitychange', onVisibilityChange);
+      if (motionMq.addEventListener) {
+        motionMq.addEventListener('change', onMotionChange);
+      } else if (motionMq.addListener) {
+        motionMq.addListener(onMotionChange);
+      }
+
+      if (!document.hidden) {
+        rafId = requestAnimationFrame(frame);
+      }
     })();
   </script>
 </body>
