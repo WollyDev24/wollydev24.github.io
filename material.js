@@ -394,10 +394,9 @@
 
     var targetProgress = 0;
     var currentProgress = 0;
-    var targetAmp = 4.2;
-    var currentAmp = 4.2;
+    var targetAmp = 3.4;
+    var currentAmp = 3.4;
     var phase = 0;
-    var prevActiveEnd = null;
     var lastValNow = -1;
 
     function smoothstep(t) {
@@ -406,8 +405,8 @@
     }
 
     function getBaseAmp() {
-      if (isHorizontal) return 3.0;
-      return (hovered || dragging) ? 5.4 : 4.2;
+      if (isHorizontal) return 2.6;
+      return (hovered || dragging) ? 4.4 : 3.4;
     }
 
     function readProgress() {
@@ -425,7 +424,6 @@
       railLeft = rect.left;
       isHorizontal = railW > railH;
       if (prevHorizontal !== isHorizontal) {
-        prevActiveEnd = null;
         rail.setAttribute('aria-orientation', isHorizontal ? 'horizontal' : 'vertical');
       }
       targetAmp = getBaseAmp();
@@ -450,7 +448,7 @@
     function draw(progress, amp) {
       if (maxScroll <= 1 || (isHorizontal ? railW <= 24 : railH <= 24)) return;
 
-      var wavelength = isHorizontal ? 24 : 26;
+      var wavelength = isHorizontal ? 40 : 48;
       var d = '';
       var i;
 
@@ -461,23 +459,17 @@
         var hSpan = Math.max(0, xEnd - xStart);
         var hActiveEnd = Math.min(xEnd, xStart + Math.max(8, hSpan * progress));
 
-        if (prevActiveEnd === null) prevActiveEnd = hActiveEnd;
-        if (!reducedMotion) {
-          phase += (hActiveEnd - prevActiveEnd) * 0.045;
-        }
-        prevActiveEnd = hActiveEnd;
-
         var hWaveLen = hActiveEnd - xStart;
         var hAmpScale = clamp((hWaveLen - 14) / 28, 0, 1);
-        var hSteps = Math.max(4, Math.ceil(hWaveLen / 3));
+        var hSteps = Math.max(4, Math.ceil(hWaveLen / 2.5));
 
         for (i = 0; i <= hSteps; i++) {
           var hu = i / hSteps;
           var hx = xStart + hWaveLen * hu;
           var hDistStart = hx - xStart;
           var hDistEnd = hActiveEnd - hx;
-          var hEnv = Math.min(smoothstep(hDistStart / 16), smoothstep(hDistEnd / 16)) * hAmpScale;
-          var hy = cy + Math.sin((hDistStart / wavelength) * Math.PI * 2 + phase) * amp * hEnv;
+          var hEnv = Math.min(smoothstep(hDistStart / 22), smoothstep(hDistEnd / 22)) * hAmpScale;
+          var hy = cy + Math.sin((hDistStart / wavelength) * Math.PI * 2 - phase) * amp * hEnv;
           d += (i === 0 ? 'M' : 'L') + hx.toFixed(2) + ' ' + hy.toFixed(2) + ' ';
         }
         wave.setAttribute('d', d.trim());
@@ -504,23 +496,17 @@
         var span = Math.max(0, yEnd - yStart);
         var activeEnd = Math.min(yEnd, yStart + Math.max(8, span * progress));
 
-        if (prevActiveEnd === null) prevActiveEnd = activeEnd;
-        if (!reducedMotion) {
-          phase += (activeEnd - prevActiveEnd) * 0.045;
-        }
-        prevActiveEnd = activeEnd;
-
         var waveLen = activeEnd - yStart;
         var ampScale = clamp((waveLen - 14) / 28, 0, 1);
-        var steps = Math.max(4, Math.ceil(waveLen / 3));
+        var steps = Math.max(4, Math.ceil(waveLen / 2.5));
 
         for (i = 0; i <= steps; i++) {
           var u = i / steps;
           var y = yStart + waveLen * u;
           var distStart = y - yStart;
           var distEnd = activeEnd - y;
-          var env = Math.min(smoothstep(distStart / 16), smoothstep(distEnd / 16)) * ampScale;
-          var x = cx + Math.sin((distStart / wavelength) * Math.PI * 2 + phase) * amp * env;
+          var env = Math.min(smoothstep(distStart / 22), smoothstep(distEnd / 22)) * ampScale;
+          var x = cx + Math.sin((distStart / wavelength) * Math.PI * 2 - phase) * amp * env;
           d += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2) + ' ';
         }
         wave.setAttribute('d', d.trim());
@@ -549,14 +535,28 @@
       }
     }
 
+    function needsWaveLoop() {
+      return !document.hidden && !reducedMotion && maxScroll > 1 &&
+        (currentProgress > 0.001 || targetProgress > 0.001);
+    }
+
     function tick(now) {
+      if (document.hidden) {
+        rafId = 0;
+        lastTime = 0;
+        return;
+      }
       var dt = lastTime ? Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000)) : 0.016;
       lastTime = now;
+
+      if (!reducedMotion) {
+        phase = (phase + dt * 2.4) % (Math.PI * 2);
+      }
 
       if (dragging || reducedMotion) {
         currentProgress = targetProgress;
       } else {
-        currentProgress += (targetProgress - currentProgress) * (1 - Math.exp(-22 * dt));
+        currentProgress += (targetProgress - currentProgress) * (1 - Math.exp(-13 * dt));
       }
 
       if (reducedMotion) {
@@ -569,7 +569,7 @@
         Math.abs(targetProgress - currentProgress) < 0.00025 &&
         Math.abs(targetAmp - currentAmp) < 0.01;
 
-      if (settled) {
+      if (settled && !needsWaveLoop()) {
         currentProgress = targetProgress;
         currentAmp = targetAmp;
         draw(currentProgress, currentAmp);
@@ -583,7 +583,7 @@
     }
 
     function startLoop() {
-      if (!rafId) {
+      if (!rafId && !document.hidden) {
         lastTime = 0;
         rafId = requestAnimationFrame(tick);
       }
@@ -688,9 +688,22 @@
       ro.observe(document.body);
     }
 
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        lastTime = 0;
+      } else if (needsWaveLoop()) {
+        startLoop();
+      }
+    });
+
     measure();
     currentProgress = targetProgress;
     draw(currentProgress, currentAmp);
+    startLoop();
   }
 
   /* ── Reveal On Scroll ───────────────────────────────────────── */
