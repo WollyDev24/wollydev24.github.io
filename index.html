@@ -1807,8 +1807,8 @@
               <span class="metric-label">Featured Projects</span>
             </div>
             <div class="metric-cell">
-              <span class="metric-num">DE</span>
-              <span class="metric-label">Based in Germany</span>
+              <span class="metric-num" id="gh-stars-count">78</span>
+              <span class="metric-label">GitHub Stars</span>
             </div>
             <div class="metric-cell">
               <span class="metric-num">OSS</span>
@@ -3459,6 +3459,84 @@
       if (snowEnabled) {
         startSnow();
       }
+    })();
+
+    /* ── Live GitHub Stars Counter (15-min localStorage cache) ── */
+    (function () {
+      var el = document.getElementById('gh-stars-count');
+      if (!el) return;
+
+      var CACHE_KEY = 'wolly-gh-stars';
+      var TTL_MS = 900000;
+
+      function formatStars(n) {
+        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+        if (n < 10) return '0' + n;
+        return String(n);
+      }
+
+      function applyCount(count, repoCount) {
+        el.textContent = formatStars(count);
+        if (typeof repoCount === 'number' && repoCount > 0) {
+          el.title = count + ' GitHub stars across ' + repoCount + ' public repos';
+        }
+      }
+
+      var cached = null;
+      try {
+        var raw = localStorage.getItem(CACHE_KEY);
+        if (raw) cached = JSON.parse(raw);
+      } catch (e) {}
+
+      if (cached && typeof cached.count === 'number' && isFinite(cached.count) && cached.count >= 0) {
+        applyCount(cached.count, cached.repos);
+        if (typeof cached.ts === 'number' && Date.now() - cached.ts < TTL_MS) {
+          return;
+        }
+      }
+
+      if (typeof fetch !== 'function') return;
+
+      var total = 0;
+      var repoCount = 0;
+
+      function fetchPage(page) {
+        if (page > 5) {
+          finish();
+          return;
+        }
+        fetch('https://api.github.com/users/WollyDev24/repos?per_page=100&type=owner&page=' + page)
+          .then(function (res) {
+            if (!res.ok) return null;
+            return res.json();
+          })
+          .then(function (repos) {
+            if (!Array.isArray(repos)) return;
+            repoCount += repos.length;
+            for (var i = 0; i < repos.length; i++) {
+              total += repos[i].stargazers_count || 0;
+            }
+            if (repos.length === 100) {
+              fetchPage(page + 1);
+            } else {
+              finish();
+            }
+          })
+          .catch(function () {});
+      }
+
+      function finish() {
+        applyCount(total, repoCount);
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({
+            count: total,
+            repos: repoCount,
+            ts: Date.now()
+          }));
+        } catch (e) {}
+      }
+
+      fetchPage(1);
     })();
   </script>
 </body>
