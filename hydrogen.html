@@ -164,6 +164,44 @@
       pointer-events: none;
     }
 
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .panel-header-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .btn-minimize {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn-minimize:hover {
+      border-color: var(--accent);
+      background: rgba(92, 200, 255, 0.16);
+    }
+
+    .mobile-nav-bar {
+      display: none;
+    }
+
     .panel-scroll {
       flex: 1;
       overflow-y: auto;
@@ -541,6 +579,42 @@
       .hint-bar {
         display: none;
       }
+      .mobile-nav-bar {
+        position: fixed;
+        left: 10px;
+        bottom: 12px;
+        z-index: 12;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--panel-bg);
+        border: 1px solid var(--panel-border);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition: bottom 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      body.mobile-panel-open .mobile-nav-bar {
+        bottom: calc(44dvh + 10px);
+      }
+      .nav-pill-btn {
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .nav-pill-btn.active {
+        background: var(--accent-glow);
+        color: #ffffff;
+      }
+      .nav-pill-btn:active {
+        background: rgba(255, 255, 255, 0.14);
+      }
     }
   </style>
 </head>
@@ -559,11 +633,23 @@
     </div>
   </div>
 
-  <div class="hint-bar">Drag to orbit · Scroll to zoom · Space to drop · Double-click to reset view</div>
+  <div class="hint-bar">Left-drag to orbit · Middle-drag to pan · Scroll to zoom · Space to drop · Double-click to reset</div>
+
+  <div class="mobile-nav-bar" id="mobile-nav-bar">
+    <button class="nav-pill-btn active" id="btn-touch-orbit" type="button">Orbit</button>
+    <button class="nav-pill-btn" id="btn-touch-pan" type="button">Pan</button>
+    <button class="nav-pill-btn" id="btn-zoom-in" type="button">+</button>
+    <button class="nav-pill-btn" id="btn-zoom-out" type="button">−</button>
+    <button class="nav-pill-btn" id="btn-cam-reset" type="button">Reset</button>
+  </div>
 
   <button class="panel-toggle" id="panel-toggle" type="button">Controls</button>
 
   <aside class="control-panel" id="control-panel">
+    <div class="panel-header">
+      <span class="panel-header-title">Controls</span>
+      <button class="btn-minimize" id="btn-minimize" type="button" title="Minimize menu">— Minimize</button>
+    </div>
     <div class="panel-scroll">
       <!-- Material Presets -->
       <div class="section">

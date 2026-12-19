@@ -1161,64 +1161,175 @@
   resize();
 
   // ---------------------------------------------------------------------------
-  // 6. Orbit Camera Interaction
+  // 6. Orbit, Pan & Zoom Camera Interaction (Desktop + Multi-touch Mobile)
   // ---------------------------------------------------------------------------
   const cam = {
     yaw: 0.24,
     pitch: 0.14,
     dist: 3.45,
-    dragging: false,
+    target: [0, 0, 0],
+    touchMode: 'orbit', // 'orbit' | 'pan'
+    activeButton: -1,
     lastX: 0,
     lastY: 0,
+    pointers: new Map(),
+    prevPinchDist: 0,
+    prevMid: null,
   };
 
-  canvas.addEventListener('pointerdown', (e) => {
-    cam.dragging = true;
-    cam.lastX = e.clientX;
-    cam.lastY = e.clientY;
-    canvas.setPointerCapture(e.pointerId);
-  });
-
-  canvas.addEventListener('pointermove', (e) => {
-    if (!cam.dragging) return;
-    const dx = e.clientX - cam.lastX;
-    const dy = e.clientY - cam.lastY;
-    cam.lastX = e.clientX;
-    cam.lastY = e.clientY;
-    cam.yaw -= dx * 0.0065;
-    cam.pitch = Math.max(-1.25, Math.min(1.25, cam.pitch + dy * 0.0065));
-  });
-
-  canvas.addEventListener('pointerup', (e) => {
-    cam.dragging = false;
-    canvas.releasePointerCapture(e.pointerId);
-  });
-
-  canvas.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    cam.dist = Math.max(1.85, Math.min(7.5, cam.dist + e.deltaY * 0.0025));
-  }, { passive: false });
-
-  canvas.addEventListener('dblclick', () => {
+  function resetCamera() {
     cam.yaw = 0.24;
     cam.pitch = 0.14;
     cam.dist = 3.45;
+    cam.target = [0, 0, 0];
+  }
+
+  function panCamera(dx, dy) {
+    // Camera forward vector from target->pos is (cos(p)*sin(y), sin(p), cos(p)*cos(y)),
+    // so view dir ww = -posOffsetNorm. Compute right (uu) & up (vv) in world space:
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
+    const wx = -cp * sy, wy = -sp, wz = -cp * cy;
+    // right = normalize(cross(ww, (0,1,0))) = normalize((-wz, 0, wx))
+    const rl = Math.hypot(wz, wx) || 1;
+    const rx = -wz / rl, rz = wx / rl;
+    // up = cross(right, ww)
+    const ux = -rz * wy;
+    const uy = rz * wx - rx * wz;
+    const uz = rx * wy;
+
+    const scale = cam.dist / Math.max(canvas.clientHeight || 500, 300) * 1.15;
+    cam.target[0] -= (rx * dx - ux * dy) * scale;
+    cam.target[1] -= (-uy * dy) * scale;
+    cam.target[2] -= (rz * dx - uz * dy) * scale;
+  }
+
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('auxclick', (e) => {
+    if (e.button === 1) e.preventDefault();
   });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.button === 1) e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    cam.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (cam.pointers.size === 1) {
+      cam.activeButton = e.button;
+      cam.lastX = e.clientX;
+      cam.lastY = e.clientY;
+    } else if (cam.pointers.size === 2) {
+      const pts = Array.from(cam.pointers.values());
+      cam.prevPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      cam.prevMid = { x: (pts[0].x + pts[1].x) * 0.5, y: (pts[0].y + pts[1].y) * 0.5 };
+    }
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!cam.pointers.has(e.pointerId)) return;
+    cam.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (cam.pointers.size === 2) {
+      // Multi-touch: 2-finger pinch to zoom + 2-finger drag to pan
+      const pts = Array.from(cam.pointers.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const mid = { x: (pts[0].x + pts[1].x) * 0.5, y: (pts[0].y + pts[1].y) * 0.5 };
+      if (cam.prevPinchDist > 1 && dist > 1) {
+        cam.dist = Math.max(1.2, Math.min(10.0, cam.dist * (cam.prevPinchDist / dist)));
+      }
+      if (cam.prevMid) {
+        panCamera(mid.x - cam.prevMid.x, mid.y - cam.prevMid.y);
+      }
+      cam.prevPinchDist = dist;
+      cam.prevMid = mid;
+      return;
+    }
+
+    if (cam.pointers.size === 1) {
+      const dx = e.clientX - cam.lastX;
+      const dy = e.clientY - cam.lastY;
+      cam.lastX = e.clientX;
+      cam.lastY = e.clientY;
+
+      const shouldPan =
+        cam.activeButton === 1 ||
+        cam.activeButton === 2 ||
+        e.shiftKey ||
+        (e.pointerType === 'touch' && cam.touchMode === 'pan');
+
+      if (shouldPan) {
+        panCamera(dx, dy);
+      } else {
+        cam.yaw -= dx * 0.0065;
+        cam.pitch = Math.max(-1.25, Math.min(1.25, cam.pitch + dy * 0.0065));
+      }
+    }
+  });
+
+  function endPointer(e) {
+    cam.pointers.delete(e.pointerId);
+    if (cam.pointers.size === 1) {
+      const rem = Array.from(cam.pointers.values())[0];
+      cam.lastX = rem.x;
+      cam.lastY = rem.y;
+    } else if (cam.pointers.size === 0) {
+      cam.activeButton = -1;
+      cam.prevMid = null;
+      cam.prevPinchDist = 0;
+    }
+  }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    cam.dist = Math.max(1.2, Math.min(10.0, cam.dist + e.deltaY * 0.0028));
+  }, { passive: false });
+
+  canvas.addEventListener('dblclick', resetCamera);
+
+  // Mobile nav bar controls
+  const btnTouchOrbit = document.getElementById('btn-touch-orbit');
+  const btnTouchPan = document.getElementById('btn-touch-pan');
+  if (btnTouchOrbit && btnTouchPan) {
+    btnTouchOrbit.addEventListener('click', () => {
+      cam.touchMode = 'orbit';
+      btnTouchOrbit.classList.add('active');
+      btnTouchPan.classList.remove('active');
+    });
+    btnTouchPan.addEventListener('click', () => {
+      cam.touchMode = 'pan';
+      btnTouchPan.classList.add('active');
+      btnTouchOrbit.classList.remove('active');
+    });
+  }
+  document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
+    cam.dist = Math.max(1.2, cam.dist * 0.82);
+  });
+  document.getElementById('btn-zoom-out')?.addEventListener('click', () => {
+    cam.dist = Math.min(10.0, cam.dist * 1.22);
+  });
+  document.getElementById('btn-cam-reset')?.addEventListener('click', resetCamera);
 
   // ---------------------------------------------------------------------------
   // 7. Control Panel Wiring
   // ---------------------------------------------------------------------------
   const panel = document.getElementById('control-panel');
   const panelToggle = document.getElementById('panel-toggle');
+  const btnMinimize = document.getElementById('btn-minimize');
   function syncPanelState() {
     const collapsed = panel.classList.contains('collapsed');
     document.body.classList.toggle('mobile-panel-open', !collapsed);
-    panelToggle.textContent = collapsed ? 'Controls' : 'Hide';
+    panelToggle.style.display = collapsed ? 'inline-flex' : 'none';
     resize();
   }
   syncPanelState();
   panelToggle.addEventListener('click', () => {
-    panel.classList.toggle('collapsed');
+    panel.classList.remove('collapsed');
+    syncPanelState();
+  });
+  btnMinimize.addEventListener('click', () => {
+    panel.classList.add('collapsed');
     syncPanelState();
   });
 
@@ -1715,9 +1826,9 @@
 
     const aspect = canvas.width / Math.max(1, canvas.height);
     const effDist = aspect < 1.0 ? cam.dist / Math.max(aspect, 0.56) : cam.dist;
-    const cx = effDist * Math.cos(cam.pitch) * Math.sin(cam.yaw);
-    const cy = effDist * Math.sin(cam.pitch);
-    const cz = effDist * Math.cos(cam.pitch) * Math.cos(cam.yaw);
+    const cx = cam.target[0] + effDist * Math.cos(cam.pitch) * Math.sin(cam.yaw);
+    const cy = cam.target[1] + effDist * Math.sin(cam.pitch);
+    const cz = cam.target[2] + effDist * Math.cos(cam.pitch) * Math.cos(cam.yaw);
 
     // Pass 1: Raymarched SDF -> 16-bit HDR FBO (or screen if fallback)
     gl.bindFramebuffer(gl.FRAMEBUFFER, canRenderFloatFBO ? hdrFbo : null);
@@ -1736,7 +1847,7 @@
     gl.uniform2f(uLoc.uResolution, canvas.width, canvas.height);
     gl.uniform1f(uLoc.uTime, t);
     gl.uniform3f(uLoc.uCamPos, cx, cy, cz);
-    gl.uniform3f(uLoc.uCamTarget, 0.0, 0.0, 0.0);
+    gl.uniform3f(uLoc.uCamTarget, cam.target[0], cam.target[1], cam.target[2]);
 
     gl.uniform1f(uLoc.uIor, state.ior);
     gl.uniform1f(uLoc.uDispersion, state.dispersion);
