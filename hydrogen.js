@@ -1147,8 +1147,10 @@
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-    const w = Math.max(1, Math.floor(window.innerWidth * dpr));
-    const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    const cw = canvas.clientWidth || window.innerWidth;
+    const ch = canvas.clientHeight || window.innerHeight;
+    const w = Math.max(1, Math.floor(cw * dpr));
+    const h = Math.max(1, Math.floor(ch * dpr));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -1208,8 +1210,16 @@
   // ---------------------------------------------------------------------------
   const panel = document.getElementById('control-panel');
   const panelToggle = document.getElementById('panel-toggle');
+  function syncPanelState() {
+    const collapsed = panel.classList.contains('collapsed');
+    document.body.classList.toggle('mobile-panel-open', !collapsed);
+    panelToggle.textContent = collapsed ? 'Controls' : 'Hide';
+    resize();
+  }
+  syncPanelState();
   panelToggle.addEventListener('click', () => {
     panel.classList.toggle('collapsed');
+    syncPanelState();
   });
 
   const sliderMap = [
@@ -1681,6 +1691,7 @@
   let lastFrameTime = performance.now();
 
   function render(now) {
+    resize();
     const dt = (now - lastFrameTime) * 0.001;
     lastFrameTime = now;
     const t = now * 0.001;
@@ -1702,9 +1713,11 @@
     const ly = Math.sin(el);
     const lz = Math.cos(el) * Math.cos(az);
 
-    const cx = cam.dist * Math.cos(cam.pitch) * Math.sin(cam.yaw);
-    const cy = cam.dist * Math.sin(cam.pitch);
-    const cz = cam.dist * Math.cos(cam.pitch) * Math.cos(cam.yaw);
+    const aspect = canvas.width / Math.max(1, canvas.height);
+    const effDist = aspect < 1.0 ? cam.dist / Math.max(aspect, 0.56) : cam.dist;
+    const cx = effDist * Math.cos(cam.pitch) * Math.sin(cam.yaw);
+    const cy = effDist * Math.sin(cam.pitch);
+    const cz = effDist * Math.cos(cam.pitch) * Math.cos(cam.yaw);
 
     // Pass 1: Raymarched SDF -> 16-bit HDR FBO (or screen if fallback)
     gl.bindFramebuffer(gl.FRAMEBUFFER, canRenderFloatFBO ? hdrFbo : null);
