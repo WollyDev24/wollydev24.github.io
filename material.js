@@ -369,7 +369,8 @@
           '<line id="m3e-scroll-track" />' +
           '<circle id="m3e-scroll-stop" r="2.5" />' +
           '<path id="m3e-scroll-wave" />' +
-        '</svg>';
+        '</svg>' +
+        '<div id="m3e-scroll-thumb" class="m3e-scroll-thumb"></div>';
       document.body.appendChild(rail);
     }
 
@@ -377,6 +378,7 @@
     var track = document.getElementById('m3e-scroll-track');
     var stopDot = document.getElementById('m3e-scroll-stop');
     var wave = document.getElementById('m3e-scroll-wave');
+    var thumb = document.getElementById('m3e-scroll-thumb');
     if (!svg || !track || !stopDot || !wave) return;
 
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -405,8 +407,8 @@
     }
 
     function getBaseAmp() {
-      if (isHorizontal) return 2.6;
-      return (hovered || dragging) ? 4.4 : 3.4;
+      if (isHorizontal) return 3.2;
+      return (hovered || dragging) ? 4.8 : 4.2;
     }
 
     function readProgress() {
@@ -448,7 +450,7 @@
     function draw(progress, amp) {
       if (maxScroll <= 1 || (isHorizontal ? railW <= 24 : railH <= 24)) return;
 
-      var wavelength = isHorizontal ? 40 : 48;
+      var wavelength = 24;
       var d = '';
       var i;
 
@@ -488,7 +490,11 @@
 
         stopDot.setAttribute('cx', xEnd.toFixed(2));
         stopDot.setAttribute('cy', cy.toFixed(2));
-        stopDot.style.opacity = progress >= 0.99 ? '0' : '1';
+        stopDot.style.opacity = '0';
+        if (thumb) {
+          thumb.style.left = hActiveEnd.toFixed(2) + 'px';
+          thumb.style.top = '50%';
+        }
       } else {
         var cx = railW * 0.5;
         var yStart = 6;
@@ -525,7 +531,11 @@
 
         stopDot.setAttribute('cx', cx.toFixed(2));
         stopDot.setAttribute('cy', yEnd.toFixed(2));
-        stopDot.style.opacity = progress >= 0.99 ? '0' : '1';
+        stopDot.style.opacity = '0';
+        if (thumb) {
+          thumb.style.left = '50%';
+          thumb.style.top = activeEnd.toFixed(2) + 'px';
+        }
       }
 
       var pct = Math.round(progress * 100);

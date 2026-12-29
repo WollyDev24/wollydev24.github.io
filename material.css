@@ -306,29 +306,54 @@ img { max-width: 100%; display: block; }
 }
 
 #m3e-scroll-track {
-  stroke: var(--md-sys-color-surface-container-highest);
-  stroke-width: 4;
+  stroke: var(--md-sys-color-outline-variant);
+  stroke-width: 3;
   stroke-linecap: round;
+  opacity: 0.55;
   transition: stroke var(--md-spring-default-effects), opacity var(--md-spring-fast-effects);
 }
 
 #m3e-scroll-stop {
   fill: var(--md-sys-color-primary);
+  opacity: 0;
   transition: fill var(--md-spring-default-effects), opacity var(--md-spring-fast-effects);
 }
 
 #m3e-scroll-wave {
   fill: none;
   stroke: var(--md-sys-color-primary);
-  stroke-width: 4;
+  stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke var(--md-spring-default-effects), stroke-width var(--md-spring-fast-spatial);
 }
 
+.m3e-scroll-thumb {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 14px;
+  height: 6px;
+  border-radius: var(--md-sys-shape-full);
+  background: var(--md-sys-color-primary);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px var(--md-sys-color-surface);
+  pointer-events: none;
+  transition:
+    width var(--md-spring-fast-spatial),
+    height var(--md-spring-fast-spatial),
+    background-color var(--md-spring-default-effects);
+}
+
+.m3e-scrollbar:hover .m3e-scroll-thumb,
+.m3e-scrollbar.is-dragging .m3e-scroll-thumb {
+  width: 18px;
+  height: 8px;
+}
+
 .m3e-scrollbar:hover #m3e-scroll-wave,
 .m3e-scrollbar.is-dragging #m3e-scroll-wave {
-  stroke-width: 5;
+  stroke-width: 4;
 }
 
 /* ===== Layering Above Background ===== */
@@ -1186,6 +1211,17 @@ section {
   .m3e-scrollbar:hover #m3e-scroll-wave,
   .m3e-scrollbar.is-dragging #m3e-scroll-wave {
     stroke-width: 3.8;
+  }
+
+  .m3e-scroll-thumb {
+    width: 6px;
+    height: 14px;
+  }
+
+  .m3e-scrollbar:hover .m3e-scroll-thumb,
+  .m3e-scrollbar.is-dragging .m3e-scroll-thumb {
+    width: 8px;
+    height: 18px;
   }
 }
 
