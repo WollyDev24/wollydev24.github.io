@@ -34,16 +34,22 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     }
 
+    .icon-svg {
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* 3x2 balanced grid on desktop */
     .features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
     .feature {
       background-color: var(--md-sys-color-surface-container-low);
       border: 1px solid transparent;
       border-radius: var(--md-sys-shape-xl);
-      padding: 26px 24px;
+      padding: 28px 26px;
       transition:
         background-color var(--md-spring-fast-effects),
         border-color var(--md-spring-fast-effects),
@@ -65,7 +71,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
       margin-bottom: 18px;
     }
     .feature:nth-child(3n+2) .feature-icon {
@@ -85,25 +90,34 @@
     .feature p {
       font-size: 14px;
       color: var(--md-sys-color-on-surface-variant);
-      line-height: 1.55;
+      line-height: 1.6;
     }
     .feature code {
       font-family: var(--md-font-mono);
-      font-size: 0.9em;
+      font-size: 0.88em;
       padding: 1px 6px;
       border-radius: var(--md-sys-shape-xs);
       background-color: var(--md-sys-color-surface-container-highest);
       color: var(--md-sys-color-on-surface);
     }
 
+    /* 2-column split Quick Start layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
     .code-card {
       background-color: var(--md-sys-color-surface-container-low);
       border: 1px solid var(--md-sys-color-outline-variant);
       border-radius: var(--md-sys-shape-xl-inc);
-      padding: clamp(20px, 3vw, 32px);
+      padding: clamp(20px, 3vw, 30px);
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
     }
     .code-header {
       display: flex;
@@ -117,12 +131,14 @@
       color: var(--md-sys-color-on-surface);
     }
     .code-block {
-      position: relative;
+      flex: 1;
       background-color: var(--md-sys-color-surface-container-lowest);
       border: 1px solid var(--md-sys-color-outline-variant);
       border-radius: var(--md-sys-shape-lg);
       padding: 18px 20px;
       overflow-x: auto;
+      display: flex;
+      align-items: center;
     }
     .code-block pre {
       margin: 0;
@@ -153,35 +169,53 @@
     }
 
     .quick-links {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-top: 8px;
-    }
-    .quick-link {
-      text-decoration: none;
-      background-color: var(--md-sys-color-surface-container);
-      border: 1px solid transparent;
-      border-radius: var(--md-sys-shape-lg);
-      padding: 18px 20px;
-      color: var(--md-sys-color-on-surface);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .quick-link {
+      flex: 1;
+      text-decoration: none;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-xl);
+      padding: 18px 22px;
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       transition:
         background-color var(--md-spring-fast-effects),
         border-color var(--md-spring-fast-effects),
         transform var(--md-spring-fast-spatial);
     }
     .quick-link:hover {
-      background-color: var(--md-sys-color-surface-container-high);
+      background-color: var(--md-sys-color-surface-container);
       border-color: var(--md-sys-color-primary);
-      transform: translateY(-2px);
+      transform: translateX(4px);
     }
-    .quick-link strong { font-size: 15px; }
+    .quick-link-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .quick-link strong { font-size: 15.5px; color: var(--md-sys-color-on-surface); }
     .quick-link span { font-size: 13px; color: var(--md-sys-color-on-surface-variant); }
+    .quick-link-arrow {
+      color: var(--md-sys-color-primary);
+      flex-shrink: 0;
+    }
 
+    @media (max-width: 960px) {
+      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .split-layout { grid-template-columns: 1fr; }
+    }
     @media (max-width: 639px) {
+      .features { grid-template-columns: 1fr; }
       .feature { padding: 22px 20px; }
       .code-card { border-radius: var(--md-sys-shape-xl); }
     }
@@ -212,9 +246,18 @@
     <p class="tagline">A cozy, modular personal Telegram userbot built on <strong>Kurigram</strong> &mdash; with live plugin hot-swapping, clickable inline helper menus, and a growing optional plugin ecosystem.</p>
 
     <div class="hero-actions">
-      <a class="btn primary" href="wiki.html"><span class="msr filled sm" aria-hidden="true">&#xE873;</span> Read the Wiki</a>
-      <a class="btn secondary" href="https://github.com/WollyDev24/eepyUB" target="_blank" rel="noopener"><span class="msr sm" aria-hidden="true">&#xE86F;</span> Core Repo</a>
-      <a class="btn secondary" href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener"><span class="msr sm" aria-hidden="true">&#xE87B;</span> Plugins Repo</a>
+      <a class="btn primary" href="wiki.html">
+        <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Read the Wiki
+      </a>
+      <a class="btn secondary" href="https://github.com/WollyDev24/eepyUB" target="_blank" rel="noopener">
+        <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Core Repo
+      </a>
+      <a class="btn secondary" href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener">
+        <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+        Plugins Repo
+      </a>
     </div>
 
     <div class="hero-badges">
@@ -237,32 +280,44 @@
 
       <div class="features">
         <div class="feature reveal">
-          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE0E1;</span></div>
+          <div class="feature-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
           <h3>Kurigram Powered</h3>
           <p>Built on Kurigram (modern Pyrogram 2.x fork) with <code>kuricrypt</code> &amp; <code>uvloop</code> for fast, up-to-date MTProto support.</p>
         </div>
         <div class="feature reveal">
-          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE863;</span></div>
+          <div class="feature-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          </div>
           <h3>Live Hot-Swapping</h3>
           <p>Use <code>.load &lt;name&gt;</code>, <code>.reload &lt;name&gt;</code>, and <code>.unload &lt;name&gt;</code> with compile checks and zero handler leaks &mdash; no restart required.</p>
         </div>
         <div class="feature reveal">
-          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE5C3;</span></div>
+          <div class="feature-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
+          </div>
           <h3>Inline Helper Bot</h3>
           <p>Optional <code>@BotFather</code> helper unlocks clickable buttons for <code>.help</code>, <code>.plugins</code>, and <code>.moon</code>, locked to your user ID.</p>
         </div>
         <div class="feature reveal">
-          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE87B;</span></div>
+          <div class="feature-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
           <h3>Separate Plugins Repo</h3>
           <p>Optional extras live in <code>eepyUB-plugins</code>. Send <code>.load listenbrainz</code> or <code>.load moon</code> in Telegram to install live.</p>
         </div>
         <div class="feature reveal">
-          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE405;</span></div>
+          <div class="feature-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
           <h3>ListenBrainz Now Playing</h3>
           <p>Compact <code>.np</code> cards with 430&times;430 album covers, caption above media, clickable track links, genre hashtags, and play counts.</p>
         </div>
         <div class="feature reveal">
-          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE8B8;</span></div>
+          <div class="feature-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2" ry="2"/><rect x="2" y="13" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
+          </div>
           <h3>Systemd &amp; SSH Tooling</h3>
           <p>Ships with <code>deploy.sh</code> and <code>manage.sh</code> for smooth server syncs, log streaming, and persistent <code>systemd --user</code> hosting.</p>
         </div>
@@ -275,18 +330,20 @@
       <div class="section-head reveal">
         <span class="kicker">Quick Start</span>
         <h2>Up and running in a minute</h2>
-        <p>Install dependencies in a clean virtualenv, configure <code>.env</code>, and start the bot.</p>
+        <p>Install dependencies in a clean virtualenv, configure <code>.env</code>, and jump into the docs.</p>
       </div>
 
-      <div class="code-card reveal">
-        <div class="code-header">
-          <h3>Local Setup</h3>
-          <button class="copy-btn" type="button" data-copy-target="qs-code">
-            <span class="msr sm" aria-hidden="true">&#xE14D;</span> Copy
-          </button>
-        </div>
-        <div class="code-block">
-          <pre><code id="qs-code">git clone https://github.com/WollyDev24/eepyUB.git
+      <div class="split-layout reveal">
+        <div class="code-card">
+          <div class="code-header">
+            <h3>Local Setup</h3>
+            <button class="copy-btn" type="button" data-copy-target="qs-code">
+              <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+          <div class="code-block">
+            <pre><code id="qs-code">git clone https://github.com/WollyDev24/eepyUB.git
 cd eepyUB
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
@@ -296,24 +353,37 @@ chmod 600 .env
 # Add TG_API_ID and TG_API_HASH from https://my.telegram.org
 
 .venv/bin/python bot.py</code></pre>
+          </div>
         </div>
 
         <div class="quick-links">
           <a class="quick-link" href="wiki.html#commands">
-            <strong>Command Reference &rarr;</strong>
-            <span>Searchable list of core &amp; optional commands</span>
+            <div class="quick-link-body">
+              <strong>Command Reference</strong>
+              <span>Searchable list of core &amp; optional commands</span>
+            </div>
+            <svg class="icon-svg quick-link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
           <a class="quick-link" href="wiki.html#inline-helper">
-            <strong>Inline Helper Bot Setup &rarr;</strong>
-            <span>Enable clickable buttons with @BotFather</span>
+            <div class="quick-link-body">
+              <strong>Inline Helper Bot Setup</strong>
+              <span>Enable clickable buttons with @BotFather</span>
+            </div>
+            <svg class="icon-svg quick-link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
           <a class="quick-link" href="wiki.html#writing-plugins">
-            <strong>Writing Plugins &rarr;</strong>
-            <span>Build and hot-load custom commands</span>
+            <div class="quick-link-body">
+              <strong>Writing Plugins</strong>
+              <span>Build and hot-load custom commands</span>
+            </div>
+            <svg class="icon-svg quick-link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
           <a class="quick-link" href="wiki.html#deployment">
-            <strong>Systemd Deployment &rarr;</strong>
-            <span>Run eepyUB 24/7 on your Linux server</span>
+            <div class="quick-link-body">
+              <strong>Systemd Deployment</strong>
+              <span>Run eepyUB 24/7 on your Linux server</span>
+            </div>
+            <svg class="icon-svg quick-link-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </div>

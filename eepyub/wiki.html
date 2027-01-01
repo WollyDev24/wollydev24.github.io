@@ -137,6 +137,10 @@
       align-items: center;
       gap: 10px;
     }
+    .sec-icon {
+      color: var(--md-sys-color-primary);
+      flex-shrink: 0;
+    }
     .wiki-section h3 {
       font-size: 16px;
       color: var(--md-sys-color-on-surface);
@@ -320,7 +324,7 @@
       </header>
 
       <section class="wiki-section" id="getting-started">
-        <h2><span class="msr filled" aria-hidden="true">&#xE88A;</span> Getting Started</h2>
+        <h2><svg class="sec-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Getting Started</h2>
         <p><strong>eepyUB</strong> runs on Python 3.10+ using <code>kurigram[fast]</code> (with <code>kuricrypt</code> + <code>uvloop</code>), <code>python-dotenv</code>, and <code>pillow</code>.</p>
         <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>git clone https://github.com/WollyDev24/eepyUB.git
 cd eepyUB
@@ -344,7 +348,7 @@ TG_API_HASH=your_api_hash_here
       </section>
 
       <section class="wiki-section" id="inline-helper">
-        <h2><span class="msr filled" aria-hidden="true">&#xE5C3;</span> Inline Helper Bot</h2>
+        <h2><svg class="sec-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg> Inline Helper Bot</h2>
         <p>Regular Telegram user accounts cannot attach clickable inline buttons directly. Adding a tiny <code>@BotFather</code> helper bot unlocks buttons for <code>.help</code>, <code>.plugins</code>, and <code>.moon</code>, locked exclusively to your user ID.</p>
         <ol>
           <li>Open <code>@BotFather</code> on Telegram and run <code>/newbot</code>.</li>
@@ -355,7 +359,7 @@ TG_API_HASH=your_api_hash_here
       </section>
 
       <section class="wiki-section" id="commands">
-        <h2><span class="msr filled" aria-hidden="true">&#xE8EF;</span> Core Commands</h2>
+        <h2><svg class="sec-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Core Commands</h2>
         <p>Included out of the box in <a href="https://github.com/WollyDev24/eepyUB" target="_blank" rel="noopener">WollyDev24/eepyUB</a>.</p>
         <div class="table-wrap">
           <table class="searchable-table">
@@ -384,7 +388,7 @@ TG_API_HASH=your_api_hash_here
       </section>
 
       <section class="wiki-section" id="optional-plugins">
-        <h2><span class="msr filled" aria-hidden="true">&#xE87B;</span> Optional Plugins</h2>
+        <h2><svg class="sec-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Optional Plugins</h2>
         <p>Extras live in <a href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener">WollyDev24/eepyUB-plugins</a> and install live straight from Telegram &mdash; no restart required:</p>
         <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>.load afk
 .load fun
@@ -409,7 +413,7 @@ TG_API_HASH=your_api_hash_here
       </section>
 
       <section class="wiki-section" id="hotswap">
-        <h2><span class="msr filled" aria-hidden="true">&#xE863;</span> Hot-Swapping</h2>
+        <h2><svg class="sec-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> Hot-Swapping</h2>
         <p>eepyUB tracks every command, passive listener, and inline/callback handler per module so plugins can be swapped cleanly while the bot is running:</p>
         <ul>
           <li><strong>Dispatcher groups:</strong> All <code>@command</code> handlers live in <code>group=0</code> and passive <code>@on_event</code> listeners live in <code>group=1</code>, so listeners (like AFK) never swallow outgoing commands.</li>
@@ -419,7 +423,7 @@ TG_API_HASH=your_api_hash_here
       </section>
 
       <section class="wiki-section" id="writing-plugins">
-        <h2><span class="msr filled" aria-hidden="true">&#xE86F;</span> Writing Plugins</h2>
+        <h2><svg class="sec-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Writing Plugins</h2>
         <p>Drop a Python file in <code>plugins/&lt;name&gt;.py</code> using Kurigram&rsquo;s <code>pyrogram</code> namespace and the <code>@command</code> decorator:</p>
         <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>from pyrogram import Client, enums
 from pyrogram.types import LinkPreviewOptions, Message
@@ -443,7 +447,7 @@ async def hello_handler(client: Client, message: Message) -> None:
       </section>
 
       <section class="wiki-section" id="deployment">
-        <h2><span class="msr filled" aria-hidden="true">&#xE8B8;</span> Deployment &amp; Systemd</h2>
+        <h2><svg class="sec-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2" ry="2"/><rect x="2" y="13" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg> Deployment &amp; Systemd</h2>
         <p>Create <code>~/.config/systemd/user/tg-userbot.service</code> on your Linux server:</p>
         <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>[Unit]
 Description=eepyUB — Personal Telegram Userbot (Kurigram)
@@ -473,7 +477,7 @@ sudo loginctl enable-linger "$USER"</code></pre></div>
       </section>
 
       <section class="wiki-section" id="troubleshooting">
-        <h2><span class="msr filled" aria-hidden="true">&#xE8FD;</span> Troubleshooting</h2>
+        <h2><svg class="sec-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Troubleshooting</h2>
         <ul>
           <li><strong>2FA password rejected during login:</strong> Pasting into Python&rsquo;s hidden <code>getpass</code> prompt can inject bracketed-paste escape sequences in some terminals. Type the password manually or temporarily pass <code>hide_password=False</code>.</li>
           <li><strong><code>agy</code> asks to log in under systemd:</strong> Headless services have no desktop keyring. The <code>ai.py</code>, <code>plugin.py</code>, and <code>moon.py</code> plugins set <code>SSH_CONNECTION=1</code> when <code>DISPLAY</code>/<code>WAYLAND_DISPLAY</code> are unset so <code>agy</code> reads its headless credential store.</li>
