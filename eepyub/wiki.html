@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>💫 eepyUB Wiki — Documentation &amp; Reference</title>
+  <meta name="description" content="Complete documentation for eepyUB: setup, inline helper bot, core commands, optional plugins, hot-swapping, writing plugins, systemd deployment, and troubleshooting." />
+  <link rel="stylesheet" href="../material.css" />
+  <style>
+    .brand-emoji {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--md-sys-shape-md);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .wiki-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 108px clamp(16px, 3.5vw, 36px) 80px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .wiki-sidebar {
+      position: sticky;
+      top: 96px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-xl);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wiki-search {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--md-sys-shape-full);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: var(--md-font-sans);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color var(--md-spring-fast-effects);
+    }
+    .wiki-search:focus {
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .toc-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--md-sys-color-on-surface-variant);
+      padding: 0 10px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toc-list a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: var(--md-sys-shape-md);
+      color: var(--md-sys-color-on-surface-variant);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        color var(--md-spring-fast-effects);
+    }
+    .toc-list a:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .wiki-content {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .wiki-hero {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-xl-inc);
+      padding: clamp(24px, 3.5vw, 38px);
+    }
+    .wiki-hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: -0.025em;
+      color: var(--md-sys-color-on-surface);
+      margin-bottom: 10px;
+    }
+    .wiki-hero p {
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 15.5px;
+      max-width: 65ch;
+      line-height: 1.6;
+    }
+
+    .wiki-section {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid transparent;
+      border-radius: var(--md-sys-shape-xl);
+      padding: clamp(22px, 3vw, 32px);
+      scroll-margin-top: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .wiki-section:hover {
+      border-color: var(--md-sys-color-outline-variant);
+    }
+    .wiki-section h2 {
+      font-size: 22px;
+      letter-spacing: -0.015em;
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wiki-section h3 {
+      font-size: 16px;
+      color: var(--md-sys-color-on-surface);
+      margin-top: 4px;
+    }
+    .wiki-section p, .wiki-section li {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .wiki-section ul, .wiki-section ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wiki-section a {
+      color: var(--md-sys-color-primary);
+      text-decoration: none;
+    }
+    .wiki-section a:hover {
+      text-decoration: underline;
+    }
+    .wiki-section code {
+      font-family: var(--md-font-mono);
+      font-size: 0.88em;
+      padding: 1px 6px;
+      border-radius: var(--md-sys-shape-xs);
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .code-wrap {
+      position: relative;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-lg);
+      overflow: hidden;
+    }
+    .code-wrap pre {
+      margin: 0;
+      padding: 16px 18px;
+      padding-right: 78px;
+      overflow-x: auto;
+      font-family: var(--md-font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--md-sys-color-on-surface);
+    }
+    .code-wrap code {
+      background: transparent;
+      padding: 0;
+      font-size: inherit;
+    }
+    .copy-mini {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      appearance: none;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      border-radius: var(--md-sys-shape-full);
+      padding: 4px 11px;
+      font-family: var(--md-font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .copy-mini:hover {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .callout {
+      border-left: 4px solid var(--md-sys-color-primary);
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: 0 var(--md-sys-shape-md) var(--md-sys-shape-md) 0;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .callout.warn {
+      border-left-color: var(--md-sys-color-tertiary);
+    }
+    .callout strong {
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 520px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      vertical-align: top;
+    }
+    th {
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      font-weight: 600;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.hidden-row { display: none; }
+
+    .filter-status {
+      font-size: 12.5px;
+      color: var(--md-sys-color-on-surface-variant);
+      padding: 0 6px;
+      min-height: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .wiki-shell {
+        grid-template-columns: 1fr;
+        padding-top: 96px;
+      }
+      .wiki-sidebar {
+        position: static;
+      }
+      .toc-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .toc-list a {
+        background-color: var(--md-sys-color-surface-container);
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav-brand" href="/eepyub/">
+      <span class="brand-emoji" aria-hidden="true">💫</span>
+      <span class="brand-txt">eepyUB</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="index.html">Overview</a>
+      <a class="nav-link hide-tiny" href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener">Plugins</a>
+      <a class="nav-link hide-tiny" href="https://github.com/WollyDev24/eepyUB" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </nav>
+
+  <main class="wiki-shell">
+    <aside class="wiki-sidebar">
+      <input id="wiki-search" class="wiki-search" type="search" placeholder="Search commands &amp; docs..." aria-label="Search wiki" />
+      <div id="filter-status" class="filter-status"></div>
+      <div class="toc-title">Contents</div>
+      <ul class="toc-list">
+        <li><a href="#getting-started">Getting Started</a></li>
+        <li><a href="#inline-helper">Inline Helper Bot</a></li>
+        <li><a href="#commands">Core Commands</a></li>
+        <li><a href="#optional-plugins">Optional Plugins</a></li>
+        <li><a href="#hotswap">Hot-Swapping</a></li>
+        <li><a href="#writing-plugins">Writing Plugins</a></li>
+        <li><a href="#deployment">Deployment &amp; Systemd</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+      </ul>
+    </aside>
+
+    <div class="wiki-content">
+      <header class="wiki-hero">
+        <h1>💫 eepyUB Wiki</h1>
+        <p>Everything you need to install, customize, hot-swap plugins, and host <strong>eepyUB</strong> on Kurigram.</p>
+      </header>
+
+      <section class="wiki-section" id="getting-started">
+        <h2><span class="msr filled" aria-hidden="true">&#xE88A;</span> Getting Started</h2>
+        <p><strong>eepyUB</strong> runs on Python 3.10+ using <code>kurigram[fast]</code> (with <code>kuricrypt</code> + <code>uvloop</code>), <code>python-dotenv</code>, and <code>pillow</code>.</p>
+        <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>git clone https://github.com/WollyDev24/eepyUB.git
+cd eepyUB
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+cp .env.example .env
+chmod 600 .env</code></pre></div>
+        <p>Edit <code>.env</code> with your credentials from <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a>:</p>
+        <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>TG_API_ID=12345678
+TG_API_HASH=your_api_hash_here
+
+# Optional: enable clickable inline buttons via @BotFather
+# TG_HELPER_BOT_TOKEN=123456:ABC-DEF...
+
+# Optional: used by deploy.sh / manage.sh from your laptop
+# REMOTE_HOST=user@your-server</code></pre></div>
+        <p>Run interactively once to authenticate (creates <code>my_userbot_kuri.session</code> with <code>chmod 600</code>):</p>
+        <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>.venv/bin/python bot.py</code></pre></div>
+        <div class="callout warn"><strong>Single session rule:</strong> Never run two instances with the same <code>.session</code> file simultaneously &mdash; Telegram will revoke it with <code>AuthKeyDuplicatedError</code>.</div>
+      </section>
+
+      <section class="wiki-section" id="inline-helper">
+        <h2><span class="msr filled" aria-hidden="true">&#xE5C3;</span> Inline Helper Bot</h2>
+        <p>Regular Telegram user accounts cannot attach clickable inline buttons directly. Adding a tiny <code>@BotFather</code> helper bot unlocks buttons for <code>.help</code>, <code>.plugins</code>, and <code>.moon</code>, locked exclusively to your user ID.</p>
+        <ol>
+          <li>Open <code>@BotFather</code> on Telegram and run <code>/newbot</code>.</li>
+          <li>Enable inline mode with <code>/setinline</code> on that bot.</li>
+          <li>Add <code>TG_HELPER_BOT_TOKEN=...</code> to your <code>.env</code> (keep <code>chmod 600</code>).</li>
+          <li>Restart eepyUB. If inline bots are disabled in a specific chat, commands automatically fall back to plain HTML cards.</li>
+        </ol>
+      </section>
+
+      <section class="wiki-section" id="commands">
+        <h2><span class="msr filled" aria-hidden="true">&#xE8EF;</span> Core Commands</h2>
+        <p>Included out of the box in <a href="https://github.com/WollyDev24/eepyUB" target="_blank" rel="noopener">WollyDev24/eepyUB</a>.</p>
+        <div class="table-wrap">
+          <table class="searchable-table">
+            <thead>
+              <tr><th>Command</th><th>File</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.about</code></td><td><code>about.py</code></td><td>Show 💫 eepyUB info, uptime, command count, Kurigram &amp; Python versions</td></tr>
+              <tr><td><code>.help [page|query]</code></td><td><code>help.py</code></td><td>Paginated help menu with inline buttons, search, and <code>.p</code>/<code>.n</code> reply navigation</td></tr>
+              <tr><td><code>.host</code></td><td><code>host.py</code></td><td>Show hostname, OS, kernel, Python version, uptime, load average &amp; RAM</td></tr>
+              <tr><td><code>.id</code> / <code>.whois [target]</code></td><td><code>id.py</code></td><td>Show chat/user/message IDs and account or chat details</td></tr>
+              <tr><td><code>.kang [emoji|pack|help]</code></td><td><code>kang.py</code></td><td>Steal stickers/images into your pack and manage packs via <code>@Stickers</code></td></tr>
+              <tr><td><code>.load &lt;name&gt;</code></td><td><code>plugins_mgr.py</code></td><td>Hot-load or reload a plugin (auto-fetches from <code>eepyUB-plugins</code> if missing)</td></tr>
+              <tr><td><code>.logs [lines]</code></td><td><code>logs.py</code></td><td>Show recent <code>tg-userbot.service</code> journal logs</td></tr>
+              <tr><td><code>.ping</code></td><td><code>ping.py</code></td><td>Measure round-trip message edit latency in ms</td></tr>
+              <tr><td><code>.plugins</code></td><td><code>plugins_mgr.py</code></td><td>Interactive inline manager to inspect, enable, disable, delete, or restart</td></tr>
+              <tr><td><code>.reload &lt;name&gt;</code></td><td><code>plugins_mgr.py</code></td><td>Hot-reload a local plugin from disk (compile-checked before swapping)</td></tr>
+              <tr><td><code>.save</code> / <code>.quote</code></td><td><code>save.py</code></td><td>Forward or copy a replied message into Saved Messages</td></tr>
+              <tr><td><code>.sh &lt;cmd&gt;</code></td><td><code>sh.py</code></td><td>Execute a shell command on the host machine</td></tr>
+              <tr><td><code>.tr [lang] &lt;text&gt;</code></td><td><code>translate.py</code></td><td>Translate text or a replied message (defaults to <code>en</code>)</td></tr>
+              <tr><td><code>.unload &lt;name&gt;</code></td><td><code>plugins_mgr.py</code></td><td>Detach and unload a plugin live without restarting</td></tr>
+              <tr><td><code>.wiki &lt;query&gt;</code> / <code>.dict &lt;term&gt;</code></td><td><code>wiki.py</code></td><td>Wikipedia summaries &amp; Urban Dictionary HTML cards</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wiki-section" id="optional-plugins">
+        <h2><span class="msr filled" aria-hidden="true">&#xE87B;</span> Optional Plugins</h2>
+        <p>Extras live in <a href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener">WollyDev24/eepyUB-plugins</a> and install live straight from Telegram &mdash; no restart required:</p>
+        <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>.load afk
+.load fun
+.load listenbrainz
+.load moon</code></pre></div>
+        <div class="table-wrap">
+          <table class="searchable-table">
+            <thead>
+              <tr><th>Plugin</th><th>Commands</th><th>Requirements</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>afk.py</code></td><td><code>.afk [reason]</code></td><td>None</td><td>Persistent AFK auto-reply mode (disables automatically on your next message)</td></tr>
+              <tr><td><code>ai.py</code></td><td><code>.ai &lt;question&gt;</code></td><td><code>agy</code> CLI</td><td>Ask Antigravity AI a question in HTML card style (auto-cleans its conversation)</td></tr>
+              <tr><td><code>animations.py</code></td><td><code>.bombs</code>, <code>.gangster</code>, <code>.charge</code>, emoji loops</td><td>None</td><td>Frame-based and rotating emoji animations</td></tr>
+              <tr><td><code>fun.py</code></td><td><code>.bonk</code>, <code>.hug</code>, <code>.sleep</code>, <code>.slap</code>, <code>.pat</code>, <code>.poke</code>, <code>.boop</code>, <code>.yeet</code>, <code>.highfive</code>, <code>.shrug</code></td><td>None</td><td>Social/fun action commands (supports replies &amp; custom names)</td></tr>
+              <tr><td><code>listenbrainz.py</code></td><td><code>.lbset</code>, <code>.np</code>, <code>.lbrecent</code></td><td><code>pillow</code></td><td>Now playing card with 430&times;430 cover art, caption above media, genre tags &amp; play count</td></tr>
+              <tr><td><code>moon.py</code></td><td><code>.moon [query]</code>, <code>.port &lt;mod|url&gt;</code></td><td><code>agy</code> CLI</td><td>Browse &amp; port modules from <code>The-MoonTg-project/custom_modules</code> to Kurigram</td></tr>
+              <tr><td><code>plugin.py</code></td><td><code>.plugin &lt;desc&gt;</code></td><td><code>agy</code> CLI</td><td>Generate, validate, and deploy new plugins directly from Telegram</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wiki-section" id="hotswap">
+        <h2><span class="msr filled" aria-hidden="true">&#xE863;</span> Hot-Swapping</h2>
+        <p>eepyUB tracks every command, passive listener, and inline/callback handler per module so plugins can be swapped cleanly while the bot is running:</p>
+        <ul>
+          <li><strong>Dispatcher groups:</strong> All <code>@command</code> handlers live in <code>group=0</code> and passive <code>@on_event</code> listeners live in <code>group=1</code>, so listeners (like AFK) never swallow outgoing commands.</li>
+          <li><strong>Safe reloads:</strong> <code>.load</code> and <code>.reload</code> run <code>py_compile</code> <em>before</em> unloading the currently active version &mdash; a syntax error leaves your running plugin intact.</li>
+          <li><strong>Protected core:</strong> Infrastructure modules (<code>__init__</code>, <code>registry</code>, <code>inline</code>, <code>plugins_mgr</code>, <code>help</code>) cannot be unloaded.</li>
+        </ul>
+      </section>
+
+      <section class="wiki-section" id="writing-plugins">
+        <h2><span class="msr filled" aria-hidden="true">&#xE86F;</span> Writing Plugins</h2>
+        <p>Drop a Python file in <code>plugins/&lt;name&gt;.py</code> using Kurigram&rsquo;s <code>pyrogram</code> namespace and the <code>@command</code> decorator:</p>
+        <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>from pyrogram import Client, enums
+from pyrogram.types import LinkPreviewOptions, Message
+
+from .registry import command
+
+
+@command(
+    name="hello",
+    pattern=r"^\.\s*hello$",
+    usage=".hello",
+    description="Reply with a greeting.",
+)
+async def hello_handler(client: Client, message: Message) -> None:
+    await message.edit_text(
+        "<b>Hello!</b>",
+        parse_mode=enums.ParseMode.HTML,
+        link_preview_options=LinkPreviewOptions(is_disabled=True),
+    )</code></pre></div>
+        <p>Run <code>.load hello</code> in Telegram to activate it immediately. For inline buttons, import <code>@inline_query</code>, <code>@callback_query</code>, and <code>send_inline</code> from <code>.inline</code>. See <a href="https://github.com/WollyDev24/eepyUB/blob/main/AGENT.md" target="_blank" rel="noopener">AGENT.md</a> for full conventions.</p>
+      </section>
+
+      <section class="wiki-section" id="deployment">
+        <h2><span class="msr filled" aria-hidden="true">&#xE8B8;</span> Deployment &amp; Systemd</h2>
+        <p>Create <code>~/.config/systemd/user/tg-userbot.service</code> on your Linux server:</p>
+        <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>[Unit]
+Description=eepyUB — Personal Telegram Userbot (Kurigram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/UserBotTG
+EnvironmentFile=%h/UserBotTG/.env
+ExecStart=%h/UserBotTG/.venv/bin/python %h/UserBotTG/bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target</code></pre></div>
+        <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>systemctl --user daemon-reload
+systemctl --user enable --now tg-userbot.service
+sudo loginctl enable-linger "$USER"</code></pre></div>
+        <p>Control the service locally or over SSH (reads <code>REMOTE_HOST</code> from <code>.env</code>) with <code>./manage.sh</code>:</p>
+        <div class="code-wrap"><button class="copy-mini" type="button">Copy</button><pre><code>./manage.sh status
+./manage.sh logs 50
+./manage.sh follow
+./manage.sh restart
+./manage.sh deploy
+./manage.sh pull</code></pre></div>
+      </section>
+
+      <section class="wiki-section" id="troubleshooting">
+        <h2><span class="msr filled" aria-hidden="true">&#xE8FD;</span> Troubleshooting</h2>
+        <ul>
+          <li><strong>2FA password rejected during login:</strong> Pasting into Python&rsquo;s hidden <code>getpass</code> prompt can inject bracketed-paste escape sequences in some terminals. Type the password manually or temporarily pass <code>hide_password=False</code>.</li>
+          <li><strong><code>agy</code> asks to log in under systemd:</strong> Headless services have no desktop keyring. The <code>ai.py</code>, <code>plugin.py</code>, and <code>moon.py</code> plugins set <code>SSH_CONNECTION=1</code> when <code>DISPLAY</code>/<code>WAYLAND_DISPLAY</code> are unset so <code>agy</code> reads its headless credential store.</li>
+          <li><strong>Inline buttons fall back to text:</strong> Confirm <code>TG_HELPER_BOT_TOKEN=</code> is prefixed properly in <code>.env</code>, <code>/setinline</code> is enabled in <code>@BotFather</code>, and inline bots are allowed in that chat.</li>
+          <li><strong>Permissions hygiene:</strong> Keep <code>chmod 600</code> on <code>.env</code> and all <code>*.session*</code> files, and never copy your laptop&rsquo;s <code>.venv/</code> to the server.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="row">
+      <a href="/">&#8592; WollyDev24</a>
+      <a href="index.html">Overview</a>
+      <a href="https://github.com/WollyDev24/eepyUB" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener">Plugins</a>
+    </div>
+    <span>&copy; 2027 WollyDev24 &middot; 💫 eepyUB Wiki</span>
+  </footer>
+
+  <script src="../material.js"></script>
+  <script>
+    document.querySelectorAll('.copy-mini').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.parentElement.querySelector('code');
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+        } catch {
+          btn.textContent = 'Failed';
+        }
+      });
+    });
+
+    const searchInput = document.getElementById('wiki-search');
+    const filterStatus = document.getElementById('filter-status');
+    const rows = Array.from(document.querySelectorAll('.searchable-table tbody tr'));
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) {
+        rows.forEach((r) => r.classList.remove('hidden-row'));
+        filterStatus.textContent = '';
+        return;
+      }
+      let shown = 0;
+      rows.forEach((r) => {
+        const match = r.textContent.toLowerCase().includes(q);
+        r.classList.toggle('hidden-row', !match);
+        if (match) shown += 1;
+      });
+      filterStatus.textContent = `${shown} matching command row${shown === 1 ? '' : 's'}`;
+    });
+  </script>
+</body>
+</html>

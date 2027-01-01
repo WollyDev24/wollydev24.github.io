@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>💫 eepyUB — Modular Telegram Userbot</title>
+  <meta name="description" content="eepyUB is a modular personal Telegram userbot built with Kurigram, featuring live plugin hot-swapping, inline helper bot menus, and an optional AI/Moon plugin ecosystem." />
+  <link rel="stylesheet" href="../material.css" />
+  <style>
+    .brand-emoji {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--md-sys-shape-md);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .hero-emoji {
+      width: 104px;
+      height: 104px;
+      border-radius: var(--md-sys-shape-xl-inc);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .feature {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid transparent;
+      border-radius: var(--md-sys-shape-xl);
+      padding: 26px 24px;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        border-color var(--md-spring-fast-effects),
+        border-radius var(--md-spring-default-spatial),
+        transform var(--md-spring-default-spatial);
+    }
+    .feature:hover {
+      transform: translateY(-4px);
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-outline-variant);
+      border-radius: 34px;
+    }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--md-sys-shape-lg);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+    .feature:nth-child(3n+2) .feature-icon {
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+    .feature:nth-child(3n+3) .feature-icon {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+    .feature h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+      color: var(--md-sys-color-on-surface);
+    }
+    .feature p {
+      font-size: 14px;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.55;
+    }
+    .feature code {
+      font-family: var(--md-font-mono);
+      font-size: 0.9em;
+      padding: 1px 6px;
+      border-radius: var(--md-sys-shape-xs);
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .code-card {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-xl-inc);
+      padding: clamp(20px, 3vw, 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .code-header h3 {
+      font-size: 18px;
+      color: var(--md-sys-color-on-surface);
+    }
+    .code-block {
+      position: relative;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-lg);
+      padding: 18px 20px;
+      overflow-x: auto;
+    }
+    .code-block pre {
+      margin: 0;
+      font-family: var(--md-font-mono);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--md-sys-color-on-surface);
+    }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      border-radius: var(--md-sys-shape-full);
+      padding: 6px 14px;
+      font-family: var(--md-font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color var(--md-spring-fast-effects);
+    }
+    .copy-btn:hover {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .quick-link {
+      text-decoration: none;
+      background-color: var(--md-sys-color-surface-container);
+      border: 1px solid transparent;
+      border-radius: var(--md-sys-shape-lg);
+      padding: 18px 20px;
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        border-color var(--md-spring-fast-effects),
+        transform var(--md-spring-fast-spatial);
+    }
+    .quick-link:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      border-color: var(--md-sys-color-primary);
+      transform: translateY(-2px);
+    }
+    .quick-link strong { font-size: 15px; }
+    .quick-link span { font-size: 13px; color: var(--md-sys-color-on-surface-variant); }
+
+    @media (max-width: 639px) {
+      .feature { padding: 22px 20px; }
+      .code-card { border-radius: var(--md-sys-shape-xl); }
+    }
+    @media (hover: none) {
+      .feature:hover, .quick-link:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav-brand" href="/eepyub/">
+      <span class="brand-emoji" aria-hidden="true">💫</span>
+      <span class="brand-txt">eepyUB</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link hide-small" href="#features">Features</a>
+      <a class="nav-link hide-small" href="#quickstart">Quick Start</a>
+      <a class="nav-link" href="wiki.html">Wiki</a>
+      <a class="nav-link hide-tiny" href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener">Plugins</a>
+      <a class="nav-link hide-tiny" href="https://github.com/WollyDev24/eepyUB" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-emoji" aria-hidden="true">💫</div>
+    <h1>eepyUB</h1>
+    <p class="tagline">A cozy, modular personal Telegram userbot built on <strong>Kurigram</strong> &mdash; with live plugin hot-swapping, clickable inline helper menus, and a growing optional plugin ecosystem.</p>
+
+    <div class="hero-actions">
+      <a class="btn primary" href="wiki.html"><span class="msr filled sm" aria-hidden="true">&#xE873;</span> Read the Wiki</a>
+      <a class="btn secondary" href="https://github.com/WollyDev24/eepyUB" target="_blank" rel="noopener"><span class="msr sm" aria-hidden="true">&#xE86F;</span> Core Repo</a>
+      <a class="btn secondary" href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener"><span class="msr sm" aria-hidden="true">&#xE87B;</span> Plugins Repo</a>
+    </div>
+
+    <div class="hero-badges">
+      <span class="chip">Kurigram 2.2</span>
+      <span class="chip">Python 3.10+</span>
+      <span class="chip">Hot-Swappable</span>
+      <span class="chip">Inline Buttons</span>
+      <span class="chip">Systemd Ready</span>
+      <span class="chip">Open Source</span>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Features</span>
+        <h2>Lightweight core, expressive plugins</h2>
+        <p>Keep only the essentials in core and load extras live from Telegram whenever you want.</p>
+      </div>
+
+      <div class="features">
+        <div class="feature reveal">
+          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE0E1;</span></div>
+          <h3>Kurigram Powered</h3>
+          <p>Built on Kurigram (modern Pyrogram 2.x fork) with <code>kuricrypt</code> &amp; <code>uvloop</code> for fast, up-to-date MTProto support.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE863;</span></div>
+          <h3>Live Hot-Swapping</h3>
+          <p>Use <code>.load &lt;name&gt;</code>, <code>.reload &lt;name&gt;</code>, and <code>.unload &lt;name&gt;</code> with compile checks and zero handler leaks &mdash; no restart required.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE5C3;</span></div>
+          <h3>Inline Helper Bot</h3>
+          <p>Optional <code>@BotFather</code> helper unlocks clickable buttons for <code>.help</code>, <code>.plugins</code>, and <code>.moon</code>, locked to your user ID.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE87B;</span></div>
+          <h3>Separate Plugins Repo</h3>
+          <p>Optional extras live in <code>eepyUB-plugins</code>. Send <code>.load listenbrainz</code> or <code>.load moon</code> in Telegram to install live.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE405;</span></div>
+          <h3>ListenBrainz Now Playing</h3>
+          <p>Compact <code>.np</code> cards with 430&times;430 album covers, caption above media, clickable track links, genre hashtags, and play counts.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-icon"><span class="msr lg filled" aria-hidden="true">&#xE8B8;</span></div>
+          <h3>Systemd &amp; SSH Tooling</h3>
+          <p>Ships with <code>deploy.sh</code> and <code>manage.sh</code> for smooth server syncs, log streaming, and persistent <code>systemd --user</code> hosting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Quick Start</span>
+        <h2>Up and running in a minute</h2>
+        <p>Install dependencies in a clean virtualenv, configure <code>.env</code>, and start the bot.</p>
+      </div>
+
+      <div class="code-card reveal">
+        <div class="code-header">
+          <h3>Local Setup</h3>
+          <button class="copy-btn" type="button" data-copy-target="qs-code">
+            <span class="msr sm" aria-hidden="true">&#xE14D;</span> Copy
+          </button>
+        </div>
+        <div class="code-block">
+          <pre><code id="qs-code">git clone https://github.com/WollyDev24/eepyUB.git
+cd eepyUB
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+cp .env.example .env
+chmod 600 .env
+# Add TG_API_ID and TG_API_HASH from https://my.telegram.org
+
+.venv/bin/python bot.py</code></pre>
+        </div>
+
+        <div class="quick-links">
+          <a class="quick-link" href="wiki.html#commands">
+            <strong>Command Reference &rarr;</strong>
+            <span>Searchable list of core &amp; optional commands</span>
+          </a>
+          <a class="quick-link" href="wiki.html#inline-helper">
+            <strong>Inline Helper Bot Setup &rarr;</strong>
+            <span>Enable clickable buttons with @BotFather</span>
+          </a>
+          <a class="quick-link" href="wiki.html#writing-plugins">
+            <strong>Writing Plugins &rarr;</strong>
+            <span>Build and hot-load custom commands</span>
+          </a>
+          <a class="quick-link" href="wiki.html#deployment">
+            <strong>Systemd Deployment &rarr;</strong>
+            <span>Run eepyUB 24/7 on your Linux server</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="row">
+      <a href="/">&#8592; WollyDev24</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="https://github.com/WollyDev24/eepyUB" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener">Plugins</a>
+    </div>
+    <span>&copy; 2027 WollyDev24 &middot; 💫 eepyUB</span>
+  </footer>
+
+  <script src="../material.js"></script>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.dataset.copyTarget);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent);
+          const prev = btn.innerHTML;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.innerHTML = prev; }, 1600);
+        } catch {
+          btn.textContent = 'Failed';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
