@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>💫 eepyUB Plugins — Optional Plugin Directory</title>
+  <meta name="description" content="Browse and install optional plugins for eepyUB live from Telegram with .load <name>." />
+  <link rel="stylesheet" href="../material.css" />
+  <style>
+    .brand-emoji {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--md-sys-shape-md);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-svg {
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .plugins-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 108px clamp(16px, 3.5vw, 36px) 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .plugins-hero {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-xl-inc);
+      padding: clamp(24px, 3.5vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .plugins-hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: -0.025em;
+      color: var(--md-sys-color-on-surface);
+    }
+    .plugins-hero p {
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 15.5px;
+      max-width: 68ch;
+      line-height: 1.6;
+    }
+    .plugins-hero code {
+      font-family: var(--md-font-mono);
+      font-size: 0.9em;
+      padding: 2px 7px;
+      border-radius: var(--md-sys-shape-xs);
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      max-width: 420px;
+      padding: 11px 16px;
+      border-radius: var(--md-sys-shape-full);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      font-family: var(--md-font-sans);
+      font-size: 14px;
+      outline: none;
+      transition: border-color var(--md-spring-fast-effects);
+    }
+    .search-input:focus {
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-chip {
+      appearance: none;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface-variant);
+      border-radius: var(--md-sys-shape-full);
+      padding: 7px 16px;
+      font-family: var(--md-font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        color var(--md-spring-fast-effects),
+        border-color var(--md-spring-fast-effects);
+    }
+    .filter-chip:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+    }
+    .filter-chip.active {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--md-sys-color-primary);
+    }
+
+    .plugin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .plugin-card {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid transparent;
+      border-radius: var(--md-sys-shape-xl);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition:
+        background-color var(--md-spring-fast-effects),
+        border-color var(--md-spring-fast-effects),
+        border-radius var(--md-spring-default-spatial),
+        transform var(--md-spring-default-spatial);
+    }
+    .plugin-card:hover {
+      transform: translateY(-4px);
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-outline-variant);
+      border-radius: 32px;
+    }
+    .plugin-card.hidden-card {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--md-sys-shape-lg);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .plugin-card[data-category="ai"] .card-icon {
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+    .plugin-card[data-category="music"] .card-icon {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+    .mini-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--md-sys-shape-full);
+      background-color: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+    .mini-chip.req {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .plugin-card h2 {
+      font-size: 19px;
+      letter-spacing: -0.015em;
+      color: var(--md-sys-color-on-surface);
+    }
+    .plugin-card p {
+      font-size: 13.8px;
+      line-height: 1.55;
+      color: var(--md-sys-color-on-surface-variant);
+      flex: 1;
+    }
+
+    .cmd-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cmd-badge {
+      font-family: var(--md-font-mono);
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: var(--md-sys-shape-sm);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .action-copy {
+      flex: 1;
+      appearance: none;
+      border: none;
+      border-radius: var(--md-sys-shape-full);
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      padding: 9px 14px;
+      font-family: var(--md-font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity var(--md-spring-fast-effects);
+    }
+    .action-copy:hover { opacity: 0.9; }
+    .action-src {
+      text-decoration: none;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      border-radius: var(--md-sys-shape-full);
+      padding: 8px 14px;
+      font-family: var(--md-font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .action-src:hover {
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-primary);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-xl);
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .empty-state.visible { display: block; }
+
+    @media (max-width: 1024px) {
+      .plugin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .plugin-grid { grid-template-columns: 1fr; }
+    }
+    @media (hover: none) {
+      .plugin-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav-brand" href="/eepyub/">
+      <span class="brand-emoji" aria-hidden="true">💫</span>
+      <span class="brand-txt">eepyUB</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="index.html">Overview</a>
+      <a class="nav-link" href="wiki.html">Wiki</a>
+      <a class="nav-link" href="plugins.html">Plugins</a>
+      <a class="nav-link hide-tiny" href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </nav>
+
+  <main class="plugins-shell">
+    <header class="plugins-hero">
+      <h1>💫 Optional Plugins</h1>
+      <p>Install any plugin from <a href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener" style="color:var(--md-sys-color-primary);text-decoration:none;">WollyDev24/eepyUB-plugins</a> live in Telegram &mdash; copy its <code>.load &lt;name&gt;</code> command and send it anywhere. Zero restarts required.</p>
+
+      <div class="toolbar">
+        <input id="plugin-search" class="search-input" type="search" placeholder="Search plugins or commands..." aria-label="Search plugins" />
+        <div class="filter-chips" role="group" aria-label="Filter plugins by category">
+          <button class="filter-chip active" type="button" data-filter="all">All (7)</button>
+          <button class="filter-chip" type="button" data-filter="ai">AI</button>
+          <button class="filter-chip" type="button" data-filter="music">Music</button>
+          <button class="filter-chip" type="button" data-filter="fun">Fun</button>
+          <button class="filter-chip" type="button" data-filter="utilities">Utilities</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="plugin-grid" id="plugin-grid">
+      <article class="plugin-card" data-category="utilities" data-search="afk away auto reply utilities">
+        <div class="card-top">
+          <div class="card-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </div>
+          <div class="card-tags">
+            <span class="mini-chip">Utilities</span>
+            <span class="mini-chip">Stdlib</span>
+          </div>
+        </div>
+        <h2>afk.py</h2>
+        <p>Persistent AFK auto-reply mode with 15-minute per-chat cooldown. Automatically turns off silently on your next outgoing message.</p>
+        <div class="cmd-list">
+          <span class="cmd-badge">.afk [reason]</span>
+        </div>
+        <div class="card-actions">
+          <button class="action-copy" type="button" data-cmd=".load afk">Copy .load afk</button>
+          <a class="action-src" href="https://github.com/WollyDev24/eepyUB-plugins/blob/main/afk.py" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="plugin-card" data-category="ai" data-search="ai antigravity agy question answer">
+        <div class="card-top">
+          <div class="card-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+          </div>
+          <div class="card-tags">
+            <span class="mini-chip">AI</span>
+            <span class="mini-chip req">agy CLI</span>
+          </div>
+        </div>
+        <h2>ai.py</h2>
+        <p>Ask Antigravity AI questions directly in Telegram (supports replies). Renders clean HTML blockquote cards and auto-cleans its conversation afterward.</p>
+        <div class="cmd-list">
+          <span class="cmd-badge">.ai &lt;question&gt;</span>
+        </div>
+        <div class="card-actions">
+          <button class="action-copy" type="button" data-cmd=".load ai">Copy .load ai</button>
+          <a class="action-src" href="https://github.com/WollyDev24/eepyUB-plugins/blob/main/ai.py" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="plugin-card" data-category="fun" data-search="animations bombs gangster charge emoji loops fun">
+        <div class="card-top">
+          <div class="card-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="card-tags">
+            <span class="mini-chip">Fun</span>
+            <span class="mini-chip">Stdlib</span>
+          </div>
+        </div>
+        <h2>animations.py</h2>
+        <p>Play frame-based and rotating emoji animations right in your outgoing messages with built-in FloodWait handling.</p>
+        <div class="cmd-list">
+          <span class="cmd-badge">.bombs</span>
+          <span class="cmd-badge">.gangster</span>
+          <span class="cmd-badge">.charge</span>
+          <span class="cmd-badge">.earth</span>
+          <span class="cmd-badge">.heart</span>
+        </div>
+        <div class="card-actions">
+          <button class="action-copy" type="button" data-cmd=".load animations">Copy .load animations</button>
+          <a class="action-src" href="https://github.com/WollyDev24/eepyUB-plugins/blob/main/animations.py" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="plugin-card" data-category="fun" data-search="fun bonk hug sleep slap pat poke boop yeet highfive shrug">
+        <div class="card-top">
+          <div class="card-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <div class="card-tags">
+            <span class="mini-chip">Fun</span>
+            <span class="mini-chip">Stdlib</span>
+          </div>
+        </div>
+        <h2>fun.py</h2>
+        <p>Playful social action commands that target replied users, custom names, or yourself when used without arguments.</p>
+        <div class="cmd-list">
+          <span class="cmd-badge">.bonk</span>
+          <span class="cmd-badge">.hug</span>
+          <span class="cmd-badge">.sleep</span>
+          <span class="cmd-badge">.boop</span>
+          <span class="cmd-badge">.yeet</span>
+          <span class="cmd-badge">.shrug</span>
+        </div>
+        <div class="card-actions">
+          <button class="action-copy" type="button" data-cmd=".load fun">Copy .load fun</button>
+          <a class="action-src" href="https://github.com/WollyDev24/eepyUB-plugins/blob/main/fun.py" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="plugin-card" data-category="music" data-search="listenbrainz music np lbset lbrecent cover plays lastfm">
+        <div class="card-top">
+          <div class="card-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <div class="card-tags">
+            <span class="mini-chip">Music</span>
+            <span class="mini-chip req">pillow</span>
+          </div>
+        </div>
+        <h2>listenbrainz.py</h2>
+        <p>Compact now-playing cards with 430&times;430 album covers, caption above media, clickable track links, genre hashtags, and cached play counts.</p>
+        <div class="cmd-list">
+          <span class="cmd-badge">.lbset &lt;user&gt;</span>
+          <span class="cmd-badge">.np [user]</span>
+          <span class="cmd-badge">.lbrecent</span>
+        </div>
+        <div class="card-actions">
+          <button class="action-copy" type="button" data-cmd=".load listenbrainz">Copy .load listenbrainz</button>
+          <a class="action-src" href="https://github.com/WollyDev24/eepyUB-plugins/blob/main/listenbrainz.py" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="plugin-card" data-category="ai" data-search="moon port custom_modules github browser kurigram agy ai">
+        <div class="card-top">
+          <div class="card-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </div>
+          <div class="card-tags">
+            <span class="mini-chip">AI</span>
+            <span class="mini-chip req">agy CLI</span>
+          </div>
+        </div>
+        <h2>moon.py</h2>
+        <p>Interactive inline browser for 166+ Moon-Userbot modules. Audits source code and ports selected modules cleanly to Kurigram via <code>agy</code>.</p>
+        <div class="cmd-list">
+          <span class="cmd-badge">.moon [query]</span>
+          <span class="cmd-badge">.port &lt;mod|url&gt;</span>
+        </div>
+        <div class="card-actions">
+          <button class="action-copy" type="button" data-cmd=".load moon">Copy .load moon</button>
+          <a class="action-src" href="https://github.com/WollyDev24/eepyUB-plugins/blob/main/moon.py" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="plugin-card" data-category="ai" data-search="plugin builder generator create deploy agy ai">
+        <div class="card-top">
+          <div class="card-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="card-tags">
+            <span class="mini-chip">AI</span>
+            <span class="mini-chip req">agy CLI</span>
+          </div>
+        </div>
+        <h2>plugin.py</h2>
+        <p>Describe a command in plain English and let Antigravity CLI write, validate, quarantine on error, and deploy it directly from Telegram.</p>
+        <div class="cmd-list">
+          <span class="cmd-badge">.plugin &lt;description&gt;</span>
+        </div>
+        <div class="card-actions">
+          <button class="action-copy" type="button" data-cmd=".load plugin">Copy .load plugin</button>
+          <a class="action-src" href="https://github.com/WollyDev24/eepyUB-plugins/blob/main/plugin.py" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+    </section>
+
+    <div id="empty-state" class="empty-state">
+      No plugins matched your filter. Try clearing the search or picking <strong>All</strong>.
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="row">
+      <a href="/">&#8592; WollyDev24</a>
+      <a href="index.html">Overview</a>
+      <a href="wiki.html">Wiki</a>
+      <a href="https://github.com/WollyDev24/eepyUB-plugins" target="_blank" rel="noopener">Plugins Repo</a>
+    </div>
+    <span>&copy; 2027 WollyDev24 &middot; 💫 eepyUB Plugins</span>
+  </footer>
+
+  <script src="../material.js"></script>
+  <script>
+    const searchInput = document.getElementById('plugin-search');
+    const chips = Array.from(document.querySelectorAll('.filter-chip'));
+    const cards = Array.from(document.querySelectorAll('.plugin-card'));
+    const emptyState = document.getElementById('empty-state');
+    let activeCategory = 'all';
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const catOk = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const textOk = !q || card.dataset.search.includes(q) || card.textContent.toLowerCase().includes(q);
+        const visible = catOk && textOk;
+        card.classList.toggle('hidden-card', !visible);
+        if (visible) shown += 1;
+      });
+      emptyState.classList.toggle('visible', shown === 0);
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    document.querySelectorAll('.action-copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const cmd = btn.dataset.cmd;
+        try {
+          await navigator.clipboard.writeText(cmd);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        } catch {
+          btn.textContent = 'Failed';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
