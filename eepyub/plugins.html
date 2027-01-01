@@ -311,7 +311,7 @@
       <div class="toolbar">
         <input id="plugin-search" class="search-input" type="search" placeholder="Search plugins or commands..." aria-label="Search plugins" />
         <div class="filter-chips" role="group" aria-label="Filter plugins by category">
-          <button class="filter-chip active" type="button" data-filter="all">All (7)</button>
+          <button class="filter-chip active" type="button" data-filter="all">All (8)</button>
           <button class="filter-chip" type="button" data-filter="ai">AI</button>
           <button class="filter-chip" type="button" data-filter="music">Music</button>
           <button class="filter-chip" type="button" data-filter="fun">Fun</button>
@@ -470,13 +470,34 @@
           </div>
         </div>
         <h2>plugin.py</h2>
-        <p>Describe a command in plain English and let Antigravity CLI write, validate, quarantine on error, and deploy it directly from Telegram.</p>
+        <p>Describe a command in plain English (optionally with a reference image!) and let Antigravity CLI write, validate, quarantine on error, and deploy it from Telegram.</p>
         <div class="cmd-list">
           <span class="cmd-badge">.plugin &lt;description&gt;</span>
         </div>
         <div class="card-actions">
           <button class="action-copy" type="button" data-cmd=".load plugin">Copy .load plugin</button>
           <a class="action-src" href="https://github.com/WollyDev24/eepyUB-plugins/blob/main/plugin.py" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+
+      <article class="plugin-card" data-category="fun" data-search="quote image q card avatar starfield pillow fun">
+        <div class="card-top">
+          <div class="card-icon">
+            <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+          </div>
+          <div class="card-tags">
+            <span class="mini-chip">Fun</span>
+            <span class="mini-chip req">pillow</span>
+          </div>
+        </div>
+        <h2>quote_image.py</h2>
+        <p>Reply to any message to generate a dark split-panel quote card featuring the author&rsquo;s faded avatar, starfield overlay, monospace quote, and attribution.</p>
+        <div class="cmd-list">
+          <span class="cmd-badge">.q [text]</span>
+        </div>
+        <div class="card-actions">
+          <button class="action-copy" type="button" data-cmd=".load quote_image">Copy .load quote_image</button>
+          <a class="action-src" href="https://github.com/WollyDev24/eepyUB-plugins/blob/main/quote_image.py" target="_blank" rel="noopener">Source</a>
         </div>
       </article>
     </section>
